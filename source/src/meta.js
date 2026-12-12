@@ -228,15 +228,15 @@ export const CITIES = [
     biz: { shake: { icon: '🍜', names: ['עגלת פאד תאי', 'דוכן פאד תאי', 'מסעדת נודלס', 'ארמון הפאד תאי'] } },
     attr: { icon: '🛕', names: ['סיורי טוק־טוק', 'דוכן סיורים', 'סוכנות טיולים', 'מרכז סיורי פרימיום'] } },
   { id: 'cnx', name: 'צ׳אנג מאי', street: 'שביל הג׳ונגל', img: 'assets/city_cnx2.webp', pin: [0.27, 0.155], f: 1.7, level: 6, ready: true, veh: '🚙',
-    spots: { shake: [0.27, 0.81], massage: [0.71, 0.7], stay: [0.22, 0.26], attr: [0.71, 0.47] }, sprites: true, travel: { kind: 'טיסה', icon: '✈️', baht: 180000, stars: 14 }, biz: { shake: { icon: '☕', names: ['עגלת קפה', 'בית קפה קטן', 'קפה הרים', 'רשת קפה'] }, massage: { icon: '🛵', names: ['קטנוע אחד', 'השכרת קטנועים', 'מוסך קטנועים', 'ממלכת הקטנועים'] }, stay: { icon: '⛺', names: ['אוהל פשוט', 'אוהלי גלמפינג', 'מחנה בתי עץ', 'כיפות בשמיים'] } }, attr: { icon: '🐘', names: ['פינת האכלה לפילים', 'מקלט פילים', 'שמורת הנהר', 'עמק הפילים המוזהב'] } },
+    spots: { shake: [0.27, 0.81], massage: [0.71, 0.7], stay: [0.22, 0.26], attr: [0.71, 0.47] }, sprites: true, travel: { kind: 'טיסה', icon: '✈️', baht: 180000, stars: 15 }, biz: { shake: { icon: '☕', names: ['עגלת קפה', 'בית קפה קטן', 'קפה הרים', 'רשת קפה'] }, massage: { icon: '🛵', names: ['קטנוע אחד', 'השכרת קטנועים', 'מוסך קטנועים', 'ממלכת הקטנועים'] }, stay: { icon: '⛺', names: ['אוהל פשוט', 'אוהלי גלמפינג', 'מחנה בתי עץ', 'כיפות בשמיים'] } }, attr: { icon: '🐘', names: ['פינת האכלה לפילים', 'מקלט פילים', 'שמורת הנהר', 'עמק הפילים המוזהב'] } },
   { id: 'hkt', name: 'פוקט', street: 'רחוב בנגלה', img: 'assets/city_hkt.webp', pin: [0.17, 0.615], f: 2.9, level: 13, ready: true, veh: '🚐',
-    spots: { shake: [0.27, 0.81], massage: [0.71, 0.47], stay: [0.22, 0.26], attr: [0.71, 0.7] }, sprites: true, travel: { kind: 'טיסה', icon: '✈️', baht: 1600000, stars: 28 }, biz: { shake: { icon: '🥞', names: ['עגלת רוטי', 'דוכן רוטי', 'קפה רוטי על החוף', 'ארמון הרוטי'] }, massage: { icon: '🚤', names: ['סירת זנב ארוך', 'סירות טיולים', 'מרינת סירות מהירות', 'נמל הקטמרנים המלכותי'] }, stay: { icon: '🏖️', names: ['גסטהאוס על החוף', 'מלון חוף', 'וילות על הצוק', 'ריזורט גן עדן'] } }, attr: { icon: '🧗', names: ['אומגה קטנה', 'פארק אומגות', 'טיסה בג׳ונגל', 'הרפתקת השמיים המוזהבת'] } },
+    spots: { shake: [0.27, 0.81], massage: [0.71, 0.47], stay: [0.22, 0.26], attr: [0.71, 0.7] }, sprites: true, travel: { kind: 'טיסה', icon: '✈️', baht: 1600000, stars: 40 }, biz: { shake: { icon: '🥞', names: ['עגלת רוטי', 'דוכן רוטי', 'קפה רוטי על החוף', 'ארמון הרוטי'] }, massage: { icon: '🚤', names: ['סירת זנב ארוך', 'סירות טיולים', 'מרינת סירות מהירות', 'נמל הקטמרנים המלכותי'] }, stay: { icon: '🏖️', names: ['גסטהאוס על החוף', 'מלון חוף', 'וילות על הצוק', 'ריזורט גן עדן'] } }, attr: { icon: '🧗', names: ['אומגה קטנה', 'פארק אומגות', 'טיסה בג׳ונגל', 'הרפתקת השמיים המוזהבת'] } },
   { id: 'usm', name: 'קוסמוי', street: 'חוף למאי', img: 'assets/city_usm.webp', pin: [0.81, 0.715], f: 4.9, level: 20, ready: true, veh: '🏍️',
-    spots: { shake: [0.27, 0.81], massage: [0.71, 0.7], stay: [0.22, 0.26], attr: [0.71, 0.47] }, sprites: true, travel: { kind: 'טיסה', icon: '✈️', baht: 6000000, stars: 40 }, biz: { shake: { icon: '🥥', names: ['ערימת קוקוסים', 'דוכן קוקוסים', 'בר קוקוסים', 'חוות קוקוסים'] }, massage: { icon: '🌅', names: ['כיסא נוח', 'בר שקיעה', 'מרפסת שקיעה', 'מועדון שקיעה'] }, stay: { icon: '🛖', names: ['בונגלו פשוט', 'בונגלו על החוף', 'ריזורט בונגלו', 'וילות על המים'] } }, attr: { icon: '🚙', names: ['ג׳יפ אחד', 'סיורי ג׳יפים', 'ספארי ג׳יפים', 'צי ספארי בג׳ונגל'] } },
+    spots: { shake: [0.27, 0.81], massage: [0.71, 0.7], stay: [0.22, 0.26], attr: [0.71, 0.47] }, sprites: true, travel: { kind: 'טיסה', icon: '✈️', baht: 6000000, stars: 70 }, biz: { shake: { icon: '🥥', names: ['ערימת קוקוסים', 'דוכן קוקוסים', 'בר קוקוסים', 'חוות קוקוסים'] }, massage: { icon: '🌅', names: ['כיסא נוח', 'בר שקיעה', 'מרפסת שקיעה', 'מועדון שקיעה'] }, stay: { icon: '🛖', names: ['בונגלו פשוט', 'בונגלו על החוף', 'ריזורט בונגלו', 'וילות על המים'] } }, attr: { icon: '🚙', names: ['ג׳יפ אחד', 'סיורי ג׳יפים', 'ספארי ג׳יפים', 'צי ספארי בג׳ונגל'] } },
   { id: 'kpg', name: 'קופנגן', street: 'רחוב האד רין', img: 'assets/city_kpg.webp', pin: [0.76, 0.6], f: 8.4, level: 26, ready: true, veh: '🛵',
-    spots: { shake: [0.27, 0.81], massage: [0.71, 0.7], stay: [0.22, 0.26], attr: [0.71, 0.47] }, sprites: true, travel: { kind: 'מעבורת', icon: '⛴️', baht: 14000000, stars: 52 }, biz: { shake: { icon: '🥤', names: ['עגלת שייקים', 'דוכן שייקים', 'בר שייקים', 'רשת שייקים'] }, massage: { icon: '🧘', names: ['מזרן יוגה', 'סטודיו יוגה', 'מרכז יוגה', 'ריטריט יוגה'] }, stay: { icon: '🌴', names: ['ערסל בג׳ונגל', 'בונגלו בג׳ונגל', 'ריזורט בג׳ונגל', 'ריזורט על הצוק'] } }, attr: { icon: '🌕', names: ['דוכן משקאות על החוף', 'בר חוף', 'בר מסיבות', 'מסיבת ירח מלא'] } },
+    spots: { shake: [0.27, 0.81], massage: [0.71, 0.7], stay: [0.22, 0.26], attr: [0.71, 0.47] }, sprites: true, travel: { kind: 'מעבורת', icon: '⛴️', baht: 14000000, stars: 80 }, biz: { shake: { icon: '🥤', names: ['עגלת שייקים', 'דוכן שייקים', 'בר שייקים', 'רשת שייקים'] }, massage: { icon: '🧘', names: ['מזרן יוגה', 'סטודיו יוגה', 'מרכז יוגה', 'ריטריט יוגה'] }, stay: { icon: '🌴', names: ['ערסל בג׳ונגל', 'בונגלו בג׳ונגל', 'ריזורט בג׳ונגל', 'ריזורט על הצוק'] } }, attr: { icon: '🌕', names: ['דוכן משקאות על החוף', 'בר חוף', 'בר מסיבות', 'מסיבת ירח מלא'] } },
   { id: 'pty', name: 'פאטיה', street: 'רחוב ווקינג סטריט', img: 'assets/city_pty.webp', pin: [0.77, 0.47], f: 14, level: 32, ready: true, veh: '🏎️',
-    spots: { shake: [0.27, 0.81], massage: [0.71, 0.47], stay: [0.22, 0.26], attr: [0.71, 0.7] }, sprites: true, travel: { kind: 'טיסה', icon: '✈️', baht: 30000000, stars: 65 }, biz: { shake: { icon: '🏮', names: ['דוכן בשוק', 'שורת דוכנים', 'שוק אוכל', 'שוק לילה ענק'] }, massage: { icon: '🌊', names: ['אופנוע ים אחד', 'השכרת אופנועי ים', 'מרכז ספורט ימי', 'מועדון ספורט ימי'] }, stay: { icon: '🏙️', names: ['חדר מעל בר', 'מלון חוף', 'מגדל מלון', 'מגדל יוקרה על המפרץ'] } }, attr: { icon: '🥊', names: ['זירת אימון', 'מכון מואי תאי', 'זירת קרבות', 'אצטדיון מואי תאי'] } },
+    spots: { shake: [0.27, 0.81], massage: [0.71, 0.47], stay: [0.22, 0.26], attr: [0.71, 0.7] }, sprites: true, travel: { kind: 'טיסה', icon: '✈️', baht: 30000000, stars: 100 }, biz: { shake: { icon: '🏮', names: ['דוכן בשוק', 'שורת דוכנים', 'שוק אוכל', 'שוק לילה ענק'] }, massage: { icon: '🌊', names: ['אופנוע ים אחד', 'השכרת אופנועי ים', 'מרכז ספורט ימי', 'מועדון ספורט ימי'] }, stay: { icon: '🏙️', names: ['חדר מעל בר', 'מלון חוף', 'מגדל מלון', 'מגדל יוקרה על המפרץ'] } }, attr: { icon: '🥊', names: ['זירת אימון', 'מכון מואי תאי', 'זירת קרבות', 'אצטדיון מואי תאי'] } },
 ];
 
 // the time of day each passenger rides in (where the city has that sky)
@@ -257,7 +257,7 @@ const RIDERS = [
   { id: 'comp', icon: '💼', name: 'איש העסקים', goal: (c) => `להרוויח לפחות ${fmt(35000 * c.f)} ฿ בנסיעה אחת`, did: (g) => `הרווחת ${fmt(g.earnings)} ฿ בנסיעה אחת`, tip: 8000, met: (g) => g.earnings >= 35000 * (g.cityF || 1), pay: () => 1 },
   { id: 'gold', icon: '💰', name: 'צייד הזהב', goal: 'לאסוף את כל מטבעות הזהב הגדולים שבדרך', did: (g) => `אספת את כל ${g.bigCoins} מטבעות הזהב הגדולים שבדרך`, tip: 12000, met: (g) => g.won && g.bigMissed === 0 && g.bigCoins > 0, pay: () => 1 },
   { id: 'acro', icon: '🤹', name: 'האקרובטית', sx: 'f', goal: 'לקפוץ מ־10 רמפות בנסיעה אחת', did: (g) => `קפצת מ־${g.rampJumps} רמפות בנסיעה אחת`, tip: 8000, met: (g) => g.rampJumps >= 10, pay: () => 1 },
-  { id: 'vip', icon: '😎', name: 'נוסע VIP', goal: 'לאסוף 150 מטבעות ברצף בלי להתנגש', did: () => 'אספת 150 מטבעות ברצף בלי להתנגש', tip: 9000, met: (g) => (g.maxChain || 0) >= 150, pay: () => 1 },
+  { id: 'vip', icon: '😎', name: 'נוסע VIP', goal: 'לאסוף 300 מטבעות ברצף בלי להתנגש', did: () => 'אספת 300 מטבעות ברצף בלי להתנגש', tip: 9000, met: (g) => (g.maxChain || 0) >= 300, pay: () => 1 },
   { id: 'honey', icon: '💑', name: 'הזוג בירח הדבש', sx: 'p', rain: true, goal: (c) => (c && c.id === 'bkk' ? 'נסיעה רומנטית בגשם, עד סוף הרחוב בלי אף התנגשות' : 'להגיע לסוף הרחוב בלי אף התנגשות'), did: (g) => (g.rain ? 'עברת את כל הגשם בלי אף התנגשות' : 'הגעת לסוף הרחוב בלי אף התנגשות'), tip: 15000, met: (g) => g.won && g.hitsTaken === 0, pay: () => 1 },
 ];
 // the road routes that are not streets: the same passengers in beach words (Koh Samui) and jungle words (Chiang Mai)
@@ -273,7 +273,7 @@ const BEACH_RIDERS = {
   comp: { goal: (c) => `להרוויח לפחות ${fmt(35000 * c.f)} ฿ בנסיעה אחת על החוף`, did: (g) => `הרווחת ${fmt(g.earnings)} ฿ בנסיעה אחת על החוף` },
   gold: { goal: 'לאסוף את כל מטבעות הזהב הגדולים שעל החוף', did: (g) => `אספת את כל ${g.bigCoins} מטבעות הזהב הגדולים שעל החוף` },
   acro: { goal: 'לקפוץ מ־10 רמפות על החול בנסיעה אחת', did: (g) => `קפצת מ־${g.rampJumps} רמפות על החול בנסיעה אחת` },
-  vip: { goal: 'לאסוף 150 מטבעות ברצף בלי להיתקל באף אחד על החוף', did: () => 'אספת 150 מטבעות ברצף בלי להיתקל באף אחד' },
+  vip: { goal: 'לאסוף 300 מטבעות ברצף בלי להיתקל באף אחד על החוף', did: () => 'אספת 300 מטבעות ברצף בלי להיתקל באף אחד' },
   honey: { goal: 'נסיעה רומנטית לאורך החוף, עד הסוף בלי אף התנגשות', did: () => 'נסעתם לאורך כל החוף בלי אף התנגשות' },
 };
 const JUNGLE_RIDERS = {
@@ -288,7 +288,7 @@ const JUNGLE_RIDERS = {
   comp: { goal: (c) => `להרוויח לפחות ${fmt(35000 * c.f)} ฿ בנסיעה אחת בג׳ונגל`, did: (g) => `הרווחת ${fmt(g.earnings)} ฿ בנסיעה אחת בג׳ונגל` },
   gold: { goal: 'לאסוף את כל מטבעות הזהב הגדולים שבג׳ונגל', did: (g) => `אספת את כל ${g.bigCoins} מטבעות הזהב הגדולים שבג׳ונגל` },
   acro: { goal: 'לקפוץ מ־10 רמפות בשביל בנסיעה אחת', did: (g) => `קפצת מ־${g.rampJumps} רמפות בשביל בנסיעה אחת` },
-  vip: { goal: 'לאסוף 150 מטבעות ברצף בלי להיתקל בשום דבר בג׳ונגל', did: () => 'אספת 150 מטבעות ברצף בלי להיתקל בשום דבר' },
+  vip: { goal: 'לאסוף 300 מטבעות ברצף בלי להיתקל בשום דבר בג׳ונגל', did: () => 'אספת 300 מטבעות ברצף בלי להיתקל בשום דבר' },
   honey: { goal: 'נסיעה רומנטית בג׳ונגל, עד הסוף בלי אף התנגשות', did: () => 'עברתם את כל הג׳ונגל בלי אף התנגשות' },
 };
 const TRAIL_RIDERS = { usm: BEACH_RIDERS, cnx: JUNGLE_RIDERS };
@@ -316,7 +316,7 @@ const SEA_RIDERS = {
   comp: { goal: (c) => `להרוויח לפחות ${fmt(35000 * c.f)} ฿ בשייט אחד`, did: (g) => `הרווחת ${fmt(g.earnings)} ฿ בשייט אחד` },
   gold: { goal: 'לדוג את כל מטבעות הזהב הגדולים שבדרך', did: (g) => `דגת את כל ${g.bigCoins} מטבעות הזהב הגדולים שבדרך` },
   acro: { goal: 'לקפוץ מ־10 רמפות צפות בשייט אחד', did: (g) => `קפצת מ־${g.rampJumps} רמפות צפות בשייט אחד` },
-  vip: { goal: 'לאסוף 150 מטבעות ברצף בלי להיתקל בשום סירה', did: () => 'אספת 150 מטבעות ברצף בלי להיתקל בשום סירה' },
+  vip: { goal: 'לאסוף 300 מטבעות ברצף בלי להיתקל בשום סירה', did: () => 'אספת 300 מטבעות ברצף בלי להיתקל בשום סירה' },
   honey: { goal: 'שייט רומנטי עד הסוף בלי אף התנגשות', did: () => 'שייט רומנטי עד הסוף בלי אף התנגשות' },
 };
 // weather sets: each ride draws one, so the same street feels different from ride to ride
@@ -825,7 +825,7 @@ export class Meta {
   // reaches Chiang Mai after about 20 rides and the last city in about a month,
   // and rides stay a big share of the money. Prices climb faster than the city factor; passive income climbs much slower.
   cost(city, k, lv) { return Math.round((BIZ[k].cost[lv - 1] * Math.pow(city.f, 1.2)) / 500) * 500; }
-  rate(city, k, lv) { return lv > 0 ? Math.round((BIZ[k].rate[lv - 1] * 0.5 * Math.pow(city.f, 0.3)) / 10) * 10 : 0; }
+  rate(city, k, lv) { return lv > 0 ? Math.round((BIZ[k].rate[lv - 1] * 0.85 * Math.pow(city.f, 0.3)) / 10) * 10 : 0; } // econ_sim2 (Dec 12): a business pays itself back in about 12 hours (level 1) to 36 hours (level 4)
   buildMs(k, lv) { return BIZ[k].build[lv - 1] * MIN; }
   // money is shown and paid in round numbers: tens in the first cities, hundreds from Koh Samui on; the remainder keeps growing in the background
   step(city) { return city.f >= 4 ? 100 : 10; }
@@ -1166,7 +1166,7 @@ export class Meta {
     if (g.rushBonus) out.push({ label: g.cityEvent && g.cityEvent.id === 'party' ? '🌕 עברת את מסיבת הירח המלא בלי לגעת באש' : g.cityEvent && g.cityEvent.id === 'fireworks' ? '🎆 עברת את פסטיבל הזיקוקים בלי פגיעה' : `🚦 עברת את שעת העומס בלי לגעת באף רכב`, amount: 0, info: true });
     if (g.lanterns) out.push({ label: `🏮 תפסת ${g.lanterns} פנסים בפסטיבל`, amount: 0, info: true });
     // stars are the rare currency: a ride gives one for reaching the end and one more for a perfect 3-star ride
-    const earned = (g.won ? 1 : 0) + (stars === 3 ? 1 : 0) + (g.goldGot ? 3 : 0);
+    const earned = (g.won ? 1 : 0) + (stars === 3 ? 1 : 0) + (g.goldGot ? 1 : 0); // the gold card comes often: one star, not three
     out.push({ label: `${'★'.repeat(stars) || 'בלי כוכבים'} · ${xp} XP${earned ? ` · +${earned} כוכבים` : ''}`, amount: 0, info: true });
     this.save.meta.stars += earned;
     // first success with this passenger here: mark it and move on to the next one still waiting
@@ -2062,7 +2062,7 @@ export class Meta {
       <button class="alt" id="lBoss">🧪 מצב יוצר: 50 מיליון ฿ ורמה 40</button>
       <button class="alt" id="lFull">🧪 מצב בדיקה: השלם את העיר הנוכחית ל־100%</button></div>
       <button class="alt" id="lNew" style="border-color:#d43a5a;color:#d43a5a;box-shadow:0 4px 0 #d43a5a">משחק חדש מההתחלה</button>
-      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 12.12 · 20:10</p>`, () => {
+      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 12.12 · 20:45</p>`, () => {
       $('lBack').onclick = () => { this.sound.click(); this.openLevel(); };
       $('lSnd').onclick = () => { this.toggleSound(); this.openSettings(); };
       for (const d of document.querySelectorAll('.faq details')) d.addEventListener('toggle', () => { if (d.open) { this.sound.click(); for (const o of document.querySelectorAll('.faq details')) if (o !== d) o.open = false; setTimeout(() => { try { d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { d.scrollIntoView(false); } }, 60); } }); // an opened answer is always scrolled fully into view
