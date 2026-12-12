@@ -770,6 +770,7 @@ button:active,.bag:active,[role=button]:active{scale:.96}
 .rrow.lk{opacity:.55;filter:grayscale(.8)}
 #cityItems .coach.fbiz{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;width:min(250px,64vw)!important;max-width:none!important;animation:cfirst 1.3s ease-in-out infinite;pointer-events:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
 #cityItems .coach.fbiz::after{display:none}#cityItems .coach.fbiz img{width:100%;display:block}
+#chestTest{position:absolute;left:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 215px);z-index:60;display:none;flex-direction:column;gap:5px;direction:rtl}body[data-screen="world"] #chestTest,body[data-screen="cityScr"] #chestTest{display:flex}#chestTest button{border-radius:12px;color:#fff;font-weight:900;font-size:12px;padding:5px 8px;box-shadow:0 3px 0 rgba(0,0,0,.3)}#chestTest .ctm{background:linear-gradient(#ffcf3f,#f29d00);color:#0b2a6b;font-size:15px;padding:8px 10px}#chestTest div{display:flex;gap:4px}
 #chest{position:absolute;inset:0;z-index:73;display:grid;place-items:center;touch-action:manipulation;-webkit-user-select:none;user-select:none}#chest .cbg{position:absolute;inset:0;background:rgba(6,16,44,.74);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:cfade .3s ease both}
 #chest .cwrap{position:relative;width:min(300px,72vw);aspect-ratio:1;animation:cin .55s cubic-bezier(.2,1.25,.4,1) both;cursor:pointer}
 #chest .chalo{position:absolute;inset:-28%;background:radial-gradient(circle,rgba(255,214,90,.5) 0,rgba(255,196,60,.16) 38%,transparent 64%);animation:chal 2.6s ease-in-out infinite;pointer-events:none}
@@ -1707,10 +1708,10 @@ export class Meta {
     return true;
   }
   // rarity first (50 / 30 / 15 / 5), then one gift of that rarity; a rarity with nothing usable right now is skipped
-  drawGift() {
-    const m = this.save.meta, pool = PERKS.filter((p) => p.id !== m.lastGift && this.perkOk(p));
+  drawGift(force) {
+    const m = this.save.meta, pool = PERKS.filter((p) => p.id !== m.lastGift && this.perkOk(p) && (!force || p.r === force));
     const by = {}; for (const p of pool) (by[p.r] = by[p.r] || []).push(p);
-    const rs = Object.keys(RARITY).filter((r) => by[r]); if (!rs.length) return { perk: this.perk('money') };
+    const rs = Object.keys(RARITY).filter((r) => by[r]); if (!rs.length) return force ? this.drawGift() : { perk: this.perk('money') };
     let x = Math.random() * rs.reduce((a, r) => a + RARITY[r].w, 0), r = rs[0];
     for (const k of rs) { x -= RARITY[k].w; if (x <= 0) { r = k; break; } }
     const list = by[r], p = list[(Math.random() * list.length) | 0];
@@ -1755,6 +1756,14 @@ export class Meta {
     }
     this.persist();
     return out;
+  }
+  // creator chest tester: a button on the maps that opens a chest right away (random, or a chosen rarity)
+  chestTester() {
+    if ($('chestTest')) return;
+    const el = document.createElement('div'); el.id = 'chestTest';
+    el.innerHTML = `<button class="ctm" data-r="">🎁 תיבה</button><div>${Object.entries(RARITY).map(([k, v]) => `<button data-r="${k}" style="background:${v.col}">${v.name}</button>`).join('')}</div>`;
+    $('stage').appendChild(el);
+    for (const b of el.querySelectorAll('button')) b.onclick = (e) => { e.stopPropagation(); if ($('chest') || $('gift')) return; this.sound.click(); this.openChest(this.drawGift(b.dataset.r || undefined)); };
   }
   // stage 1-2: the closed chest; two taps open it. Every chest looks the same, whatever is inside
   openChest(card) {

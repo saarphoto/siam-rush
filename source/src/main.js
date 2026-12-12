@@ -628,7 +628,10 @@ async function boot() {
   const start = () => {
     if (started) return; started = true;
     sound.init(); sound.setMuted(save.muted); sound.click();
-    let boss = false; try { boss = new URLSearchParams(location.search).has('boss'); } catch (e) {}
+    let boss = false, chests = null; try { const q = new URLSearchParams(location.search); boss = q.has('boss'); chests = q.get('chests'); } catch (e) {}
+    // creator chest tester: ?chests=1 adds a button that opens a SIAM GIFT chest on demand (kept on this phone; ?chests=0 removes it)
+    if (chests != null) { try { if (chests === '0') localStorage.removeItem('tl_chests'); else localStorage.setItem('tl_chests', '1'); } catch (e) {} if (chests !== '0') boss = true; else history.replaceState(null, '', location.pathname); }
+    try { if (localStorage.getItem('tl_chests') === '1') meta.chestTester(); } catch (e) {}
     if (boss) { meta.creatorBoost(); history.replaceState(null, '', location.pathname); } // the creator link: no story, straight in with everything unlocked
     else if (!save.runs && !save.meta.intro) {
       // first visit: the title screen stays (with a loading bar) until the story's first picture is in, so the map never flashes in between
