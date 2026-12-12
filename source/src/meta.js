@@ -240,10 +240,10 @@ export const CITIES = [
 ];
 
 // the time of day each passenger rides in (where the city has that sky)
-const RIDER_SKY = { pack: 'day', aunt: 'day', shake: 'day', heavy: 'dusk', acct: 'dusk', scared: 'day', shanti: 'dusk', yoga: 'day', comp: 'night', gold: 'night', acro: 'night', vip: 'night', honey: 'rain' };
+const RIDER_SKY = { pack: 'day', aunt: 'day', shake: 'day', heavy: 'day', acct: 'dusk', scared: 'day', shanti: 'dusk', yoga: 'day', comp: 'night', gold: 'night', acro: 'night', vip: 'night', honey: 'rain' };
 // in Bangkok the passengers join a few at a time: four daytime ones at the start, a few more every level, the honeymoon couple last.
 // In every other city they are all there from the first visit
-const RIDER_LV = { pack: 1, shake: 1, aunt: 1, scared: 1, yoga: 2, heavy: 2, acct: 2, shanti: 3, comp: 3, gold: 3, acro: 4, vip: 4, honey: 5 };
+const RIDER_LV = { pack: 1, shake: 1, aunt: 1, heavy: 1, yoga: 2, acct: 2, shanti: 2, scared: 3, comp: 3, gold: 3, acro: 4, vip: 4, honey: 5 };
 // passengers, easiest first: the player picks one before each ride; pleasing each once in a city is a city goal
 const RIDERS = [
   { id: 'pack', icon: '🎒', name: 'התרמילאי הממהר', goal: 'להגיע לסוף הרחוב', did: () => 'הבאת אותו עד סוף הרחוב', tip: 5000, met: (g) => g.won, pay: () => 1 },
@@ -251,7 +251,7 @@ const RIDERS = [
   { id: 'shake', icon: '🥤', name: 'המכור לשייקים', goal: 'לשתות את שני השייקים שבדרך', did: () => 'שתית את שני השייקים שבדרך', tip: 3000, met: (g) => g.shakesTaken >= 2, pay: () => 1 },
   { id: 'heavy', icon: '🧳', name: 'התייר העמוס', goal: 'לאסוף את שני הלבבות שבדרך', did: () => 'אספת את שני הלבבות שבדרך', tip: 3500, met: (g) => g.heartsTaken >= 2, pay: () => 1 },
   { id: 'acct', icon: '🧮', name: 'רואה החשבון', goal: 'לאסוף 400 מטבעות בנסיעה אחת', did: (g) => `אספת ${fmt(g.coinsCollected)} מטבעות בנסיעה אחת`, tip: 6000, met: (g) => g.coinsCollected >= 400, pay: () => 1 },
-  { id: 'scared', icon: '😱', name: 'התייר הפחדן', goal: 'להגיע לסוף הרחוב בלי לשתות אף שייק', did: () => 'הגעת לסוף הרחוב בלי לשתות אף שייק', tip: 7000, met: (g) => g.won && g.shakesTaken === 0, pay: () => 1 },
+  { id: 'scared', icon: '🤧', name: 'התייר האלרגי', goal: 'להגיע לסוף בלי לגעת בשני הסטיקי רייס ובשני השייקים', did: () => 'עברת את כל הדרך בלי סטיקי רייס ובלי שייקים', tip: 7000, met: (g) => g.won && g.shakesTaken === 0 && !(g.stickyTaken > 0), pay: () => 1 },
   { id: 'shanti', icon: '🏝️', name: 'התייר השאנטי', goal: 'להגיע לסוף הרחוב בלי לאסוף אף מטבע זהב גדול', did: () => 'הגעת לסוף הרחוב בלי לאסוף אף מטבע זהב גדול', tip: 6500, met: (g) => g.won && g.bigCoins === 0, pay: () => 1 },
   { id: 'yoga', icon: '🧘', name: 'מדריכת היוגה', sx: 'f', goal: 'להגיע לסוף הרחוב עם שלושה לבבות מלאים', did: () => 'הגעת לסוף הרחוב עם שלושה לבבות מלאים', tip: 12000, met: (g) => g.won && g.hearts >= 3, pay: () => 1 },
   { id: 'comp', icon: '💼', name: 'איש העסקים', goal: (c) => `להרוויח לפחות ${fmt(35000 * c.f)} ฿ בנסיעה אחת`, did: (g) => `הרווחת ${fmt(g.earnings)} ฿ בנסיעה אחת`, tip: 8000, met: (g) => g.earnings >= 35000 * (g.cityF || 1), pay: () => 1 },
@@ -267,7 +267,7 @@ const BEACH_RIDERS = {
   shake: { goal: 'לשתות את שני שייקי הקוקוס שבדרך', did: () => 'שתית את שני שייקי הקוקוס שבדרך' },
   heavy: { goal: 'לאסוף את שני הלבבות שעל החוף', did: () => 'אספת את שני הלבבות שעל החוף' },
   acct: { goal: 'לאסוף 400 מטבעות בנסיעה אחת על החוף', did: (g) => `אספת ${fmt(g.coinsCollected)} מטבעות בנסיעה אחת על החוף` },
-  scared: { goal: 'להגיע לסוף החוף בלי לשתות אף שייק', did: () => 'הגעת לסוף החוף בלי לשתות אף שייק' },
+  scared: { goal: 'להגיע לסוף החוף בלי לגעת בסטיקי רייס ובשייקים', did: () => 'עברת את כל החוף בלי סטיקי רייס ובלי שייקים' },
   shanti: { goal: 'להגיע לסוף החוף בלי לאסוף אף מטבע זהב גדול', did: () => 'הגעת לסוף החוף בלי לאסוף אף מטבע זהב גדול' },
   yoga: { goal: 'להגיע לסוף החוף עם שלושה לבבות מלאים', did: () => 'הגעת לסוף החוף עם שלושה לבבות מלאים' },
   comp: { goal: (c) => `להרוויח לפחות ${fmt(35000 * c.f)} ฿ בנסיעה אחת על החוף`, did: (g) => `הרווחת ${fmt(g.earnings)} ฿ בנסיעה אחת על החוף` },
@@ -282,7 +282,7 @@ const JUNGLE_RIDERS = {
   shake: { goal: 'לשתות את שני השייקים שמחכים בשביל', did: () => 'שתית את שני השייקים שחיכו בשביל' },
   heavy: { goal: 'לאסוף את שני הלבבות שבשביל', did: () => 'אספת את שני הלבבות שבשביל' },
   acct: { goal: 'לאסוף 400 מטבעות בנסיעה אחת בג׳ונגל', did: (g) => `אספת ${fmt(g.coinsCollected)} מטבעות בנסיעה אחת בג׳ונגל` },
-  scared: { goal: 'לעבור את כל הג׳ונגל בלי לשתות אף שייק', did: () => 'עברת את כל הג׳ונגל בלי לשתות אף שייק' },
+  scared: { goal: 'לעבור את כל הג׳ונגל בלי לגעת בסטיקי רייס ובשייקים', did: () => 'עברת את כל הג׳ונגל בלי סטיקי רייס ובלי שייקים' },
   shanti: { goal: 'לעבור את כל הג׳ונגל בלי לאסוף אף מטבע זהב גדול', did: () => 'עברת את כל הג׳ונגל בלי לאסוף אף מטבע זהב גדול' },
   yoga: { goal: 'לעבור את כל הג׳ונגל עם שלושה לבבות מלאים', did: () => 'עברת את כל הג׳ונגל עם שלושה לבבות מלאים' },
   comp: { goal: (c) => `להרוויח לפחות ${fmt(35000 * c.f)} ฿ בנסיעה אחת בג׳ונגל`, did: (g) => `הרווחת ${fmt(g.earnings)} ฿ בנסיעה אחת בג׳ונגל` },
@@ -310,7 +310,7 @@ const SEA_RIDERS = {
   shake: { goal: 'לשתות את שני השייקים שצפים בדרך', did: () => 'שתית את שני השייקים שצפו בדרך' },
   heavy: { name: 'התייר עם המזוודות', goal: 'לאסוף את שני הלבבות שצפים בדרך', did: () => 'אספת את שני הלבבות שצפו בדרך' },
   acct: { goal: 'לאסוף 400 מטבעות בשייט אחד', did: (g) => `אספת ${fmt(g.coinsCollected)} מטבעות בשייט אחד` },
-  scared: { name: 'התייר שמפחד ממים', goal: 'לשוט עד הסוף בלי לשתות אף שייק', did: () => 'שטת עד הסוף בלי לשתות אף שייק' },
+  scared: { goal: 'לשוט עד הסוף בלי לגעת בסטיקי רייס ובשייקים', did: () => 'שטת עד הסוף בלי סטיקי רייס ובלי שייקים' },
   shanti: { goal: 'לשוט עד הסוף בלי לדוג אף מטבע זהב גדול', did: () => 'שטת עד הסוף בלי לדוג אף מטבע זהב גדול' },
   yoga: { goal: 'לשוט עד הסוף עם שלושה לבבות מלאים', did: () => 'שטת עד הסוף עם שלושה לבבות מלאים' },
   comp: { goal: (c) => `להרוויח לפחות ${fmt(35000 * c.f)} ฿ בשייט אחד`, did: (g) => `הרווחת ${fmt(g.earnings)} ฿ בשייט אחד` },
@@ -347,14 +347,16 @@ const CTA = {
 const GOALS = [
   { icon: '🛺', ic: 'flag', txt: (c) => `לסיים את ${c.street}`, done: (c) => `סיימת את ${c.street} עד הסוף!`, xp: 60, stars: 3 },
   { icon: '🏪', ic: 'shop', txt: () => 'לפתוח את כל ארבעת העסקים', done: (c) => `פתחת את כל ארבעת העסקים ב${c.name}!`, xp: 400, stars: 5 },
-  { icon: '🎫', ic: 'ticket', txt: () => 'לתפוס את כרטיס הזהב', done: () => 'תפסת את כרטיס הזהב!', xp: 100, stars: 4 },
+  { icon: '🎫', ic: 'ticket', txt: (c, cs) => `לתפוס 5 כרטיסי זהב${cs ? ` (${Math.min(5, cs.goldN || 0)}/5)` : ''}`, done: () => 'תפסת 5 כרטיסי זהב!', xp: 150, stars: 6 },
   { icon: '🧑‍🤝‍🧑', ic: 'person', txt: () => `לרצות את כל ${RIDERS.length} הנוסעים`, done: (c) => `כל ${RIDERS.length} הנוסעים ב${c.name} מרוצים!`, xp: 600, stars: 8 },
   // the water route is its own goal: finishing the canals is not finishing the street
   { icon: '🛶', ic: 'boat', txt: (c) => `לסיים את ${SEA[c.id] ? SEA[c.id].name : 'מסלול המים'}`, done: (c) => `סיימת את ${SEA[c.id] ? SEA[c.id].name : 'מסלול המים'} עד הסוף!`, xp: 60, stars: 3 },
+  { icon: '✏️', ic: 'person', only: 'bkk', txt: () => 'לבחור לעצמך שם בפרופיל', done: () => 'עכשיו כולם יודעים איך קוראים לך!', xp: 40, stars: 2 },
 ];
 // the order the goals are shown and chased in: street, water, businesses, golden ticket, all passengers
-const GOAL_ORDER = [0, 4, 1, 2, 3];
+const GOAL_ORDER = [5, 0, 4, 1, 2, 3];
 const nextGoal = (cs) => { const i = GOAL_ORDER.find((k) => !cs.goal[k]); return i === undefined ? -1 : i; };
+const goalOn = (c, i) => !GOALS[i].only || GOALS[i].only === c.id;
 
 const CSS = `
 .overlay.screen{padding:0;background:#0b2a6b;align-items:stretch;justify-content:stretch}
@@ -704,7 +706,7 @@ button:active,.bag:active,[role=button]:active{scale:.96}
 .rcpick{margin:2px 0 0;font:800 22px 'Rubik',sans-serif;color:#fff;background:linear-gradient(180deg,#2ee6c9,#0fa596);border-radius:14px;padding:6px 10px;display:inline-block}.rc-hint.strong{font-weight:800;color:#0b2a6b;font-size:15px;animation:tapb 1.2s ease-in-out infinite}
 .profhead .pav.big{padding:0!important;margin:0!important;background:#0b2a6b!important;box-sizing:border-box}
 .profhead .pav.big img{width:100%!important;height:100%!important;max-width:none!important;margin:0!important;object-fit:cover;border-radius:0!important;display:block}
-.tile.sndt{width:40px!important;height:40px!important;border-radius:12px!important}.tile.sndt small{display:none}.tile.sndt svg{width:22px;height:22px;margin-top:0;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}.sndt .snd-off,.sndt.off .snd-on,.sti.snd .snd-off,.sti.snd.off .snd-on{display:none}.sndt.off .snd-off,.sti.snd.off .snd-off{display:block}
+.tb2 .tile{width:42px!important;height:42px!important;border-radius:13px!important;display:flex!important;align-items:center;justify-content:center;padding:0!important;background:linear-gradient(180deg,#2ee6c9,#0d9488)!important;border:2px solid #fff!important;box-shadow:0 3px 0 #08605a,0 6px 10px rgba(0,0,0,.3)!important}.tb2 .tile small{display:none}.tb2 .tile .ic{width:24px!important;height:24px!important;margin:0!important}.tile.sndt svg{width:22px;height:22px;margin:0!important;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}.sndt .snd-off,.sndt.off .snd-on,.sti.snd .snd-off,.sti.snd.off .snd-on{display:none}.sndt.off .snd-off,.sti.snd.off .snd-off{display:block}
 .sett .sti{position:relative}.sett .sti .stplay{position:absolute;inset:0;margin:auto;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 6px rgba(0,0,0,.35)}.sett .sti .stplay::after{content:'';position:absolute;left:8px;top:6px;border-left:8px solid #0b2a6b;border-top:5px solid transparent;border-bottom:5px solid transparent}
 .sett .sti.snd svg{width:30px;height:30px}
 .rcard.locked{box-shadow:0 0 0 1.5px #3a4459,0 5px 0 #2a3247,0 9px 16px rgba(0,0,0,.4)!important;border-color:#8b97ab!important}.rcard.locked .art{filter:grayscale(.85) brightness(.55)!important}.rcard.locked b{opacity:.85}
@@ -733,6 +735,11 @@ button:active,.bag:active,[role=button]:active{scale:.96}
 #tour .nx{display:inline-flex!important;align-items:center;gap:8px;font-size:19px!important;padding:10px 20px!important;border-radius:18px!important;background:linear-gradient(180deg,#ffe36b,#ffc928 60%,#f2ae00)!important;box-shadow:0 5px 0 #b97f00,0 8px 14px rgba(0,0,0,.2)!important}
 #tour .nx .pl{width:0;height:0;border-right:11px solid #0b2a6b;border-top:8px solid transparent;border-bottom:8px solid transparent}
 #tour .dots i.on{background:#0b2a6b}#tour .sk{font-size:16px!important;color:#5a6a8a!important}
+.tb2{flex-direction:column!important;gap:8px!important;left:12px!important;right:auto!important;top:calc(env(safe-area-inset-top,0px) + 78px)!important;padding:6px;border-radius:18px;background:rgba(6,40,48,.28);backdrop-filter:blur(2px)}
+.tb2 .goalsbtn em{top:-7px!important;right:-7px!important;min-width:18px!important;height:18px!important;line-height:18px!important;font-size:11px!important}
+.tb2 .tile:active{transform:translateY(2px);box-shadow:0 1px 0 #08605a!important}
+.spem{font-size:64px!important;animation:gbx 1.2s ease-in-out infinite}
+.sheet.scrolly{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 56px)!important}.faq details{scroll-margin-bottom:70px}
 #tour .tapme{flex:1;text-align:center;font:800 18px 'Rubik',sans-serif;color:#0b2a6b;animation:tapb 1s ease-in-out infinite;padding:6px 0}
 @keyframes tapb{50%{transform:scale(1.07)}}
 #cele{position:absolute;inset:0;z-index:45;display:grid;place-items:center;direction:rtl;overflow:hidden}
@@ -770,8 +777,8 @@ button:active,.bag:active,[role=button]:active{scale:.96}
 #cityScr #coachRide{display:none!important}
 #cityScr[data-ob="0"] #riderBox{display:none}
 /* the level circle stays visible from the start: it opens the menu (story, test mode, new game) */
-#cityScr[data-ob="0"] [data-world],#cityScr[data-ob="1"] [data-world]{visibility:hidden}
-#cityScr[data-ob="0"] [data-goals],#cityScr[data-ob="1"] [data-goals]{display:none}
+
+
 #cityScr[data-ob="0"] #upBtn,#cityScr[data-ob="1"] #upBtn,#cityScr[data-ob="2"] #upBtn{display:none}
 #cityScr[data-ob="0"] .brow,#cityScr[data-ob="1"] .brow,#cityScr[data-ob="2"] .brow{grid-template-columns:1fr}
 .cta{display:block;margin:10px auto 0;font-size:15px;color:var(--navy);text-decoration:underline;background:none}
@@ -804,6 +811,7 @@ export class Meta {
     const m = this.save.meta;
     const c = (m.cities[id] = m.cities[id] || {});
     c.biz = c.biz || {}; c.goal = Array.isArray(c.goal) ? c.goal : []; while (c.goal.length < GOALS.length) c.goal.push(false); c.rd = c.rd || {};
+    GOALS.forEach((g, i) => { if (g.only && g.only !== id) c.goal[i] = true; }); // a mission that belongs to one city counts as done everywhere else
     for (const k of BIZ_ORDER) { const b = (c.biz[k] = c.biz[k] || { lv: 0, t: 0 }); b.lv = Math.max(0, Math.min(4, b.lv | 0)); }
     return c;
   }
@@ -876,7 +884,7 @@ export class Meta {
   openProgress(c = this.city()) {
     const p = this.parts(c), v = this.pct(c), cs = this.cs(c.id);
     const row = (icon, name, x) => `<div class="ppart"><span>${icon} ${name}</span><div class="bar"><i style="width:${(x[0] / x[1]) * 100}%"></i></div><b>${x[0]}/${x[1]}</b></div>`;
-    const goals = GOAL_ORDER.map((i) => [GOALS[i], i]).map(([g, i]) => `<div class="req"><span>${cs.goal[i] ? '✅' : g.icon} ${g.txt(c)}</span><b class="${cs.goal[i] ? 'ok' : ''}">${cs.goal[i] ? 'הושלם' : i === 3 ? `${this.ridersDone(c)}/${RIDERS.length}` : `+${g.stars} ${STAR} · ${g.xp} XP`}</b></div>`).join('');
+    const goals = GOAL_ORDER.filter((i) => goalOn(c, i)).map((i) => [GOALS[i], i]).map(([g, i]) => `<div class="req"><span>${cs.goal[i] ? '✅' : g.icon} ${g.txt(c, cs)}</span><b class="${cs.goal[i] ? 'ok' : ''}">${cs.goal[i] ? 'הושלם' : i === 3 ? `${this.ridersDone(c)}/${RIDERS.length}` : `+${g.stars} ${STAR} · ${g.xp} XP`}</b></div>`).join('');
     this.openSheet(`<div class="pp"><h3>${c.name} · ${v}%</h3><div class="ring" style="--p:${v}"><b>${v}%</b></div>
       <div class="pparts">${row('🏪', 'רמות עסקים', p.biz)}${row('😊', 'נוסעים מרוצים', p.rd)}${row('🎯', 'משימות העיר', p.goal)}</div>
       ${goals}
@@ -943,7 +951,7 @@ export class Meta {
   showLevelUp() {
     if (!this.pendingLevel || !['world', 'city'].includes(this.screen) || !document.body.dataset.screen.match(/world|cityScr/)) return;
     const l = this.pendingLevel; this.pendingLevel = 0;
-    const d = document.createElement('div'); d.className = 'toast lv'; d.innerHTML = `🎉 עלית לרמה ${l}! +3 ${STAR}`; $('stage').appendChild(d); setTimeout(() => d.remove(), 2300);
+    const d = document.createElement('div'); d.className = 'toast lv'; d.innerHTML = `🎉 עלית לרמה ${l}!`; $('stage').appendChild(d); setTimeout(() => d.remove(), 2300);
     this.sound.stageUp && this.sound.stageUp();
   }
   addStars(n) { this.save.meta.stars += n; this.persist(); this.setBars(); }
@@ -1185,7 +1193,7 @@ export class Meta {
       m.rider = pool[Math.floor(Math.random() * pool.length)].id; m.riderPicked = false;
     }
     if (g.won) this.claimGoal(c, this.onWater() ? 4 : 0, true);
-    if (g.goldGot) this.claimGoal(c, 2, true);
+    if (g.goldGot) { cs.goldN = (cs.goldN || 0) + 1; if (cs.goldN >= 5) this.claimGoal(c, 2, true); }
     return out;
   }
   claimGoal(c, i, quiet) {
@@ -1456,6 +1464,7 @@ export class Meta {
     };
     this.drawFog(0);
     this.dailyGift();
+    this.specialGift();
   }
   // what it takes to move on: level + ticket (baht and stars)
   openTravel(c) {
@@ -1521,6 +1530,42 @@ export class Meta {
         { el: bkk, t: 'המסע מתחיל בבנגקוק', x: 'כאן מרוויחים את הכסף הראשון ופותחים את העסקים הראשונים. שאר היעדים מחכים מתחת לעננים, ונפתחים ככל שמתקדמים.', tap: 'הקש על בנגקוק' },
       ], () => { seen.world = 1; this.persist(); });
     }, 700);
+  }
+  // special moments from SIAM TOURS, on top of the daily gift: real Thai holidays on their real dates (once a year each),
+  // and milestones of the player's own journey (once ever). One at a time, never over another window
+  specialGift() {
+    const m = this.save.meta, now = new Date(), y = now.getFullYear(), md = (now.getMonth() + 1) * 100 + now.getDate(), lvl = m.lvl;
+    const today = now.toDateString();
+    if (m.lastDay !== today) { m.lastDay = today; m.dayN = (m.dayN || 0) + 1; this.persist(); }
+    if (!this.save.runs) return;
+    const got = (m.sp = m.sp || {});
+    const sat2 = (() => { const d = new Date(y, 0, 1); let n = 0; while (true) { if (d.getDay() === 6 && ++n === 2) return d.getDate(); d.setDate(d.getDate() + 1); } })(); // Thai Children's Day: 2nd Saturday of January
+    const EV = [
+      { id: 'ny' + (md >= 1230 ? y + 1 : y), on: md >= 1230 || md <= 101, em: '🎆', t: 'שנה טובה מבנגקוק!', x: 'ספרת לאחור עם כל העיר וראית את הזיקוקים מעל נהר צ׳או פראיה.', b: 15000, st: 10 },
+      { id: 'kids' + y, on: md === 100 + sat2, em: '🎈', t: 'יום הילד בתאילנד', x: 'בכל הארץ חוגגים את הילדים, ו־SIAM TOURS מפנקים גם אותך.', b: 8000, st: 5 },
+      { id: 'val' + y, on: md === 214, em: '💘', t: 'ולנטיין בבנגקוק', x: 'הזוגות מציפים את העיר בפרחים, והטוק טוק שלך היה הכי מבוקש.', b: 10000, st: 5 },
+      { id: 'songkran' + y, on: md >= 413 && md <= 415, em: '💦', t: 'סונגקרן! ראש השנה התאילנדי', x: 'השתתפת במלחמת המים הכי גדולה בעולם, ברחוב קאו סאן כמובן.', b: 20000, st: 12 },
+      { id: 'hallo' + y, on: md === 1031, em: '🎃', t: 'ליל כל הקדושים בקאו סאן', x: 'הרחוב התמלא תחפושות, והנוסעים השאירו טיפים מפחידים.', b: 10000, st: 5 },
+      { id: 'xmas' + y, on: md >= 1224 && md <= 1225, em: '🎄', t: 'חג מולד בקניונים של בנגקוק', x: 'הקניונים נוצצים באורות, ומחכה לך מתנה מתחת לעץ.', b: 10000, st: 5 },
+      { id: 'd3', on: (m.dayN || 0) >= 3, em: '🧳', t: 'שלושה ימים בתאילנד!', x: 'כבר יש לך שגרה: טוק טוק בבוקר, פאד תאי בערב.', b: 6000, st: 4 },
+      { id: 'd7', on: (m.dayN || 0) >= 7, em: '🌴', t: 'שבוע שלם בתאילנד!', x: 'שבוע שלם של נסיעות, עסקים ושקיעות. ככה נראית חופשה אמיתית.', b: 15000, st: 8 },
+      { id: 'd30', on: (m.dayN || 0) >= 30, em: '🏝️', t: 'חודש בתאילנד!', x: 'אתה כבר כמעט מקומי. אפילו המוכרים בשוק מכירים אותך בשם.', b: 40000, st: 20 },
+      { id: 'r10', on: this.save.runs >= 10, em: '🛺', t: '10 נסיעות!', x: 'נהגי הטוק טוק בקאו סאן כבר מנופפים לך לשלום.', b: 8000, st: 5 },
+      { id: 'r50', on: this.save.runs >= 50, em: '🏁', t: '50 נסיעות!', x: 'אתה מכיר כל פינה ברחוב. מגיע לך בונוס של נהג ותיק.', b: 25000, st: 12 },
+      { id: 'r100', on: this.save.runs >= 100, em: '🏆', t: '100 נסיעות!', x: 'אגדה של הכביש. SIAM TOURS מורידים בפניך את הכובע.', b: 60000, st: 25 },
+    ];
+    const ev = EV.find((e) => e.on && !got[e.id]); if (!ev) return;
+    clearTimeout(this._spT); let tries = 0;
+    const go = () => {
+      if (!['world', 'city'].includes(this.screen) || got[ev.id]) return;
+      const busy = this.sheetOpen() || $('tour') || $('cele') || $('story') || $('howto') || ($('rideLoad') && $('rideLoad').classList.contains('on'));
+      if (busy) { if (++tries < 60) this._spT = setTimeout(go, 800); return; }
+      got[ev.id] = 1; const amt = ev.b * Math.max(1, lvl); this.save.wallet += amt; m.stars += ev.st; this.persist();
+      this.openSheet(`<div class="em spem">${ev.em}</div><h3>${ev.t}</h3><p class="line">${ev.x}</p><p class="line">+${fmt(amt)} ฿ · +${ev.st} ★</p><p class="small">מתנה מ־<img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS"></p><button class="big" id="spOk">קבל את המתנה!</button>`, () => {
+        $('spOk').onclick = () => { this.sound.gift && this.sound.gift(); this.setBars(); this.bump('.pill'); this.flyCoins($('spOk')); this.closeSheet(); };
+      });
+    };
+    this._spT = setTimeout(go, 1500);
   }
   dailyGift() {
     const m = this.save.meta, today = new Date().toDateString();
@@ -1602,6 +1647,7 @@ export class Meta {
     }
     this.show('cityScr'); if (this.fxCity) this.fxCity.setCity(c.id);
     if (!this.save.meta.cityIn) { this.save.meta.cityIn = 1; this.persist(); }
+    if (this.save.meta.pname && this.save.meta.pname !== 'המטייל' && !this.cs('bkk').goal[5]) this.claimGoal(this.city('bkk'), 5, true); // named before the mission existed
     if (this.onCityShown) this.onCityShown();
     $('cityView').classList.add('loading'); $('cityBg').onload = () => $('cityView').classList.remove('loading'); $('cityBg').src = c.img; if ($('cityBg').complete) $('cityView').classList.remove('loading');
     { const sea = !!SEA[c.id], lockd = sea && !this.seaOpen(c); // both route cards from the start; the water one opens after a few street rides
@@ -1620,6 +1666,7 @@ export class Meta {
     else this.maybeCta(c);
     this.maybeTour();
     this.maybeTip();
+    this.specialGift();
   }
   agentIntro(c) {
     this.sound.stageUp && this.sound.stageUp();
@@ -1928,7 +1975,7 @@ export class Meta {
   }
   openGoals() {
     const c = this.city(), cs = this.cs(c.id);
-    const rows = GOAL_ORDER.map((i) => [GOALS[i], i]).map(([g, i]) => `<div class="req"><span>${cs.goal[i] ? '✅' : g.icon} ${g.txt(c)}</span><b class="${cs.goal[i] ? 'ok' : ''}">${cs.goal[i] ? 'הושלם' : i === 3 ? `${this.ridersDone(c)}/${RIDERS.length}` : `+${g.stars} ${STAR} · ${g.xp} XP`}</b></div>`).join('');
+    const rows = GOAL_ORDER.filter((i) => goalOn(c, i)).map((i) => [GOALS[i], i]).map(([g, i]) => `<div class="req"><span>${cs.goal[i] ? '✅' : g.icon} ${g.txt(c, cs)}</span><b class="${cs.goal[i] ? 'ok' : ''}">${cs.goal[i] ? 'הושלם' : i === 3 ? `${this.ridersDone(c)}/${RIDERS.length}` : `+${g.stars} ${STAR} · ${g.xp} XP`}</b></div>`).join('');
     this.openSheet(`<div class="em">🎯</div><h3>משימות ב${c.name}</h3>${rows}<p class="small">כל משימה נותנת כוכבים ו־XP פעם אחת</p><button class="alt" id="gClose">סגור</button>`, () => { $('gClose').onclick = () => this.closeSheet(); });
   }
   // a picture of the last ride to send to friends (WhatsApp / Facebook), with a link to the game
@@ -1982,7 +2029,7 @@ export class Meta {
       `, () => {
       $('lSet').onclick = () => { this.sound.click(); this.openSettings(); };
       $('lX').onclick = () => { this.sound.click(); this.closeSheet(); };
-      $('pSave').onclick = () => { const v = $('pName').value.replace(/\s+/g, ' ').trim().slice(0, 14); m.pname = v || 'המטייל'; $('pName').value = m.pname; $('pName').blur(); this.persist(); this.setBars(); this.sound.click(); this.toast('✓ השם נשמר', 1300); };
+      $('pSave').onclick = () => { const v = $('pName').value.replace(/\s+/g, ' ').trim().slice(0, 14); m.pname = v || 'המטייל'; $('pName').value = m.pname; $('pName').blur(); this.persist(); this.setBars(); this.sound.click(); this.toast('✓ השם נשמר', 1300); if (m.pname !== 'המטייל') this.claimGoal(this.city('bkk'), 5); };
       for (const ev of ['keydown', 'keyup', 'keypress']) $('pName').addEventListener(ev, (e) => e.stopPropagation());
       $('pName').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('pSave').click(); } };
       for (const b of document.querySelectorAll('.avpick')) b.onclick = () => { m.avatar = b.dataset.av; this.persist(); this.setBars(); this.sound.click(); this.openLevel(); };
@@ -2015,10 +2062,10 @@ export class Meta {
       <button class="alt" id="lBoss">🧪 מצב יוצר: 50 מיליון ฿ ורמה 40</button>
       <button class="alt" id="lFull">🧪 מצב בדיקה: השלם את העיר הנוכחית ל־100%</button></div>
       <button class="alt" id="lNew" style="border-color:#d43a5a;color:#d43a5a;box-shadow:0 4px 0 #d43a5a">משחק חדש מההתחלה</button>
-      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 12.12 · 19:50</p>`, () => {
+      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 12.12 · 20:15</p>`, () => {
       $('lBack').onclick = () => { this.sound.click(); this.openLevel(); };
       $('lSnd').onclick = () => { this.toggleSound(); this.openSettings(); };
-      for (const d of document.querySelectorAll('.faq details')) d.addEventListener('toggle', () => { if (d.open) { this.sound.click(); for (const o of document.querySelectorAll('.faq details')) if (o !== d) o.open = false; } });
+      for (const d of document.querySelectorAll('.faq details')) d.addEventListener('toggle', () => { if (d.open) { this.sound.click(); for (const o of document.querySelectorAll('.faq details')) if (o !== d) o.open = false; setTimeout(() => { try { d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { d.scrollIntoView(false); } }, 60); } }); // an opened answer is always scrolled fully into view
       // test mode is hidden from players: five taps on the medal show or hide the test buttons (remembered on this device)
       let taps = 0; $('sEm').onclick = () => { if (++taps < 5) return; taps = 0; const on = $('lTools').style.display === 'none'; $('lTools').style.display = on ? 'flex' : 'none'; $('lTest').style.display = 'none'; try { localStorage.setItem('tl_test', on ? '1' : '0'); } catch (e) {} this.toast(on ? '🧪 מצב בדיקה פעיל' : 'מצב בדיקה כבוי', 1400); };
       $('lTools').onclick = () => { const o = $('lTest').style.display === 'none'; $('lTest').style.display = o ? 'contents' : 'none'; this.sound.click(); };
