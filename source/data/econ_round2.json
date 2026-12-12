@@ -1,0 +1,5668 @@
+{
+ "routes": {
+  "bkk-sea": {
+   "weak": {
+    "n": 30,
+    "earn_f1_mean": 846,
+    "p10": 355,
+    "p50": 745,
+    "p90": 1529,
+    "finish": 0.0,
+    "gold": 0.0,
+    "coins": 55,
+    "chain": 33,
+    "secs": 19
+   },
+   "avg": {
+    "n": 30,
+    "earn_f1_mean": 17636,
+    "p10": 8156,
+    "p50": 15405,
+    "p90": 31207,
+    "finish": 0.27,
+    "gold": 0.27,
+    "coins": 375,
+    "chain": 242,
+    "secs": 88
+   },
+   "strong": {
+    "n": 30,
+    "earn_f1_mean": 31006,
+    "p10": 12382,
+    "p50": 35320,
+    "p90": 50633,
+    "finish": 0.63,
+    "gold": 0.57,
+    "coins": 482,
+    "chain": 396,
+    "secs": 99
+   }
+  },
+  "bkk-street": {
+   "weak": {
+    "n": 30,
+    "earn_f1_mean": 1172,
+    "p10": 500,
+    "p50": 1120,
+    "p90": 1854,
+    "finish": 0.0,
+    "gold": 0.0,
+    "coins": 67,
+    "chain": 42,
+    "secs": 22
+   },
+   "avg": {
+    "n": 30,
+    "earn_f1_mean": 18842,
+    "p10": 6871,
+    "p50": 18095,
+    "p90": 33551,
+    "finish": 0.4,
+    "gold": 0.43,
+    "coins": 357,
+    "chain": 212,
+    "secs": 93
+   },
+   "strong": {
+    "n": 30,
+    "earn_f1_mean": 38319,
+    "p10": 33239,
+    "p50": 36565,
+    "p90": 47895,
+    "finish": 0.93,
+    "gold": 0.9,
+    "coins": 492,
+    "chain": 392,
+    "secs": 113
+   }
+  },
+  "cnx-sea": {
+   "weak": {
+    "n": 30,
+    "earn_f1_mean": 1173,
+    "p10": 355,
+    "p50": 862,
+    "p90": 2066,
+    "finish": 0.0,
+    "gold": 0.0,
+    "coins": 68,
+    "chain": 43,
+    "secs": 21
+   },
+   "avg": {
+    "n": 30,
+    "earn_f1_mean": 22970,
+    "p10": 8690,
+    "p50": 25400,
+    "p90": 40385,
+    "finish": 0.43,
+    "gold": 0.47,
+    "coins": 412,
+    "chain": 264,
+    "secs": 94
+   },
+   "strong": {
+    "n": 30,
+    "earn_f1_mean": 36328,
+    "p10": 13084,
+    "p50": 38094,
+    "p90": 51086,
+    "finish": 0.77,
+    "gold": 0.77,
+    "coins": 513,
+    "chain": 437,
+    "secs": 103
+   }
+  },
+  "cnx-street": {
+   "weak": {
+    "n": 30,
+    "earn_f1_mean": 1172,
+    "p10": 360,
+    "p50": 1044,
+    "p90": 2126,
+    "finish": 0.0,
+    "gold": 0.0,
+    "coins": 68,
+    "chain": 41,
+    "secs": 22
+   },
+   "avg": {
+    "n": 30,
+    "earn_f1_mean": 26829,
+    "p10": 8641,
+    "p50": 30794,
+    "p90": 36630,
+    "finish": 0.77,
+    "gold": 0.73,
+    "coins": 427,
+    "chain": 297,
+    "secs": 105
+   },
+   "strong": {
+    "n": 30,
+    "earn_f1_mean": 39751,
+    "p10": 36531,
+    "p50": 41374,
+    "p90": 43628,
+    "finish": 0.97,
+    "gold": 0.97,
+    "coins": 540,
+    "chain": 482,
+    "secs": 112
+   }
+  },
+  "hkt-sea": {
+   "weak": {
+    "n": 30,
+    "earn_f1_mean": 970,
+    "p10": 372,
+    "p50": 933,
+    "p90": 1797,
+    "finish": 0.0,
+    "gold": 0.0,
+    "coins": 59,
+    "chain": 39,
+    "secs": 20
+   },
+   "avg": {
+    "n": 30,
+    "earn_f1_mean": 22423,
+    "p10": 9788,
+    "p50": 23628,
+    "p90": 37264,
+    "finish": 0.43,
+    "gold": 0.47,
+    "coins": 406,
+    "chain": 266,
+    "secs": 93
+   },
+   "strong": {
+    "n": 30,
+    "earn_f1_mean": 41931,
+    "p10": 34787,
+    "p50": 46124,
+    "p90": 49631,
+    "finish": 0.93,
+    "gold": 0.9,
+    "coins": 541,
+    "chain": 473,
+    "secs": 109
+   }
+  },
+  "hkt-street": {
+   "weak": {
+    "n": 30,
+    "earn_f1_mean": 1024,
+    "p10": 368,
+    "p50": 959,
+    "p90": 1753,
+    "finish": 0.0,
+    "gold": 0.0,
+    "coins": 62,
+    "chain": 37,
+    "secs": 21
+   },
+   "avg": {
+    "n": 30,
+    "earn_f1_mean": 26961,
+    "p10": 16825,
+    "p50": 29019,
+    "p90": 34533,
+    "finish": 0.63,
+    "gold": 0.8,
+    "coins": 448,
+    "chain": 280,
+    "secs": 108
+   },
+   "strong": {
+    "n": 30,
+    "earn_f1_mean": 40465,
+    "p10": 34974,
+    "p50": 41928,
+    "p90": 43691,
+    "finish": 1.0,
+    "gold": 0.93,
+    "coins": 536,
+    "chain": 512,
+    "secs": 115
+   }
+  },
+  "kpg-sea": {
+   "weak": {
+    "n": 30,
+    "earn_f1_mean": 1124,
+    "p10": 389,
+    "p50": 881,
+    "p90": 2375,
+    "finish": 0.0,
+    "gold": 0.0,
+    "coins": 66,
+    "chain": 41,
+    "secs": 21
+   },
+   "avg": {
+    "n": 30,
+    "earn_f1_mean": 26176,
+    "p10": 8485,
+    "p50": 28744,
+    "p90": 39375,
+    "finish": 0.4,
+    "gold": 0.67,
+    "coins": 435,
+    "chain": 277,
+    "secs": 101
+   },
+   "strong": {
+    "n": 30,
+    "earn_f1_mean": 41109,
+    "p10": 35755,
+    "p50": 38940,
+    "p90": 49977,
+    "finish": 0.97,
+    "gold": 0.97,
+    "coins": 549,
+    "chain": 441,
+    "secs": 111
+   }
+  },
+  "kpg-street": {
+   "weak": {
+    "n": 30,
+    "earn_f1_mean": 1058,
+    "p10": 333,
+    "p50": 768,
+    "p90": 2135,
+    "finish": 0.0,
+    "gold": 0.0,
+    "coins": 64,
+    "chain": 39,
+    "secs": 21
+   },
+   "avg": {
+    "n": 30,
+    "earn_f1_mean": 29942,
+    "p10": 10867,
+    "p50": 31881,
+    "p90": 37814,
+    "finish": 0.67,
+    "gold": 0.77,
+    "coins": 460,
+    "chain": 267,
+    "secs": 107
+   },
+   "strong": {
+    "n": 30,
+    "earn_f1_mean": 48687,
+    "p10": 43588,
+    "p50": 49905,
+    "p90": 51310,
+    "finish": 1.0,
+    "gold": 0.97,
+    "coins": 565,
+    "chain": 550,
+    "secs": 115
+   }
+  },
+  "pty-sea": {
+   "weak": {
+    "n": 30,
+    "earn_f1_mean": 1020,
+    "p10": 363,
+    "p50": 907,
+    "p90": 1579,
+    "finish": 0.0,
+    "gold": 0.0,
+    "coins": 62,
+    "chain": 39,
+    "secs": 21
+   },
+   "avg": {
+    "n": 30,
+    "earn_f1_mean": 24537,
+    "p10": 7834,
+    "p50": 29282,
+    "p90": 40464,
+    "finish": 0.5,
+    "gold": 0.57,
+    "coins": 413,
+    "chain": 254,
+    "secs": 95
+   },
+   "strong": {
+    "n": 30,
+    "earn_f1_mean": 40707,
+    "p10": 32785,
+    "p50": 39507,
+    "p90": 50446,
+    "finish": 0.9,
+    "gold": 0.9,
+    "coins": 547,
+    "chain": 459,
+    "secs": 109
+   }
+  },
+  "pty-street": {
+   "weak": {
+    "n": 30,
+    "earn_f1_mean": 958,
+    "p10": 376,
+    "p50": 821,
+    "p90": 1619,
+    "finish": 0.0,
+    "gold": 0.0,
+    "coins": 57,
+    "chain": 36,
+    "secs": 20
+   },
+   "avg": {
+    "n": 30,
+    "earn_f1_mean": 27253,
+    "p10": 9666,
+    "p50": 29161,
+    "p90": 43259,
+    "finish": 0.4,
+    "gold": 0.7,
+    "coins": 438,
+    "chain": 260,
+    "secs": 102
+   },
+   "strong": {
+    "n": 30,
+    "earn_f1_mean": 46845,
+    "p10": 38053,
+    "p50": 48793,
+    "p90": 50844,
+    "finish": 1.0,
+    "gold": 0.93,
+    "coins": 560,
+    "chain": 525,
+    "secs": 115
+   }
+  },
+  "usm-sea": {
+   "weak": {
+    "n": 30,
+    "earn_f1_mean": 973,
+    "p10": 282,
+    "p50": 929,
+    "p90": 1582,
+    "finish": 0.0,
+    "gold": 0.0,
+    "coins": 60,
+    "chain": 38,
+    "secs": 20
+   },
+   "avg": {
+    "n": 30,
+    "earn_f1_mean": 25526,
+    "p10": 8641,
+    "p50": 22929,
+    "p90": 44263,
+    "finish": 0.5,
+    "gold": 0.5,
+    "coins": 424,
+    "chain": 286,
+    "secs": 98
+   },
+   "strong": {
+    "n": 30,
+    "earn_f1_mean": 42775,
+    "p10": 36343,
+    "p50": 45571,
+    "p90": 50163,
+    "finish": 0.97,
+    "gold": 0.93,
+    "coins": 547,
+    "chain": 479,
+    "secs": 111
+   }
+  },
+  "usm-street": {
+   "weak": {
+    "n": 30,
+    "earn_f1_mean": 1378,
+    "p10": 345,
+    "p50": 1082,
+    "p90": 2851,
+    "finish": 0.0,
+    "gold": 0.0,
+    "coins": 74,
+    "chain": 46,
+    "secs": 23
+   },
+   "avg": {
+    "n": 30,
+    "earn_f1_mean": 27268,
+    "p10": 10149,
+    "p50": 31684,
+    "p90": 38020,
+    "finish": 0.6,
+    "gold": 0.73,
+    "coins": 459,
+    "chain": 308,
+    "secs": 101
+   },
+   "strong": {
+    "n": 30,
+    "earn_f1_mean": 42320,
+    "p10": 38547,
+    "p50": 43939,
+    "p90": 45539,
+    "finish": 1.0,
+    "gold": 0.9,
+    "coins": 577,
+    "chain": 561,
+    "secs": 112
+   }
+  }
+ },
+ "riders": {
+  "pack": {
+   "weak": {
+    "success": 0.0,
+    "exp_tip": 0
+   },
+   "avg": {
+    "success": 0.5,
+    "exp_tip": 2500
+   },
+   "strong": {
+    "success": 0.92,
+    "exp_tip": 4611
+   }
+  },
+  "shake": {
+   "weak": {
+    "success": 0.0,
+    "exp_tip": 0
+   },
+   "avg": {
+    "success": 0.34,
+    "exp_tip": 1008
+   },
+   "strong": {
+    "success": 0.76,
+    "exp_tip": 2275
+   }
+  },
+  "aunt": {
+   "weak": {
+    "success": 0.0,
+    "exp_tip": 323
+   },
+   "avg": {
+    "success": 0.92,
+    "exp_tip": 2010
+   },
+   "strong": {
+    "success": 1.0,
+    "exp_tip": 2489
+   }
+  },
+  "heavy": {
+   "weak": {
+    "success": 0.0,
+    "exp_tip": 0
+   },
+   "avg": {
+    "success": 0.59,
+    "exp_tip": 2081
+   },
+   "strong": {
+    "success": 0.9,
+    "exp_tip": 3140
+   }
+  },
+  "yoga": {
+   "weak": {
+    "success": 0.0,
+    "exp_tip": 0
+   },
+   "avg": {
+    "success": 0.09,
+    "exp_tip": 1067
+   },
+   "strong": {
+    "success": 0.78,
+    "exp_tip": 9367
+   }
+  },
+  "acct": {
+   "weak": {
+    "success": 0.0,
+    "exp_tip": 0
+   },
+   "avg": {
+    "success": 0.69,
+    "exp_tip": 4117
+   },
+   "strong": {
+    "success": 0.93,
+    "exp_tip": 5567
+   }
+  },
+  "shanti": {
+   "weak": {
+    "success": 0.0,
+    "exp_tip": 0
+   },
+   "avg": {
+    "success": 0.5,
+    "exp_tip": 3250
+   },
+   "strong": {
+    "success": 0.92,
+    "exp_tip": 5994
+   }
+  },
+  "scared": {
+   "weak": {
+    "success": 0.0,
+    "exp_tip": 0
+   },
+   "avg": {
+    "success": 0.0,
+    "exp_tip": 0
+   },
+   "strong": {
+    "success": 0.0,
+    "exp_tip": 0
+   }
+  },
+  "comp": {
+   "weak": {
+    "success": 0.0,
+    "exp_tip": 0
+   },
+   "avg": {
+    "success": 0.22,
+    "exp_tip": 1756
+   },
+   "strong": {
+    "success": 0.86,
+    "exp_tip": 6867
+   }
+  },
+  "gold": {
+   "weak": {
+    "success": 0.0,
+    "exp_tip": 0
+   },
+   "avg": {
+    "success": 0.06,
+    "exp_tip": 700
+   },
+   "strong": {
+    "success": 0.35,
+    "exp_tip": 4167
+   }
+  },
+  "acro": {
+   "weak": {
+    "success": 0.01,
+    "exp_tip": 89
+   },
+   "avg": {
+    "success": 0.72,
+    "exp_tip": 5778
+   },
+   "strong": {
+    "success": 0.88,
+    "exp_tip": 7067
+   }
+  },
+  "vip": {
+   "weak": {
+    "success": 0.0,
+    "exp_tip": 0
+   },
+   "avg": {
+    "success": 0.34,
+    "exp_tip": 3100
+   },
+   "strong": {
+    "success": 0.89,
+    "exp_tip": 8050
+   }
+  },
+  "honey": {
+   "weak": {
+    "success": 0.0,
+    "exp_tip": 0
+   },
+   "avg": {
+    "success": 0.01,
+    "exp_tip": 208
+   },
+   "strong": {
+    "success": 0.5,
+    "exp_tip": 7458
+   }
+  }
+ },
+ "vip": {
+  "150": {
+   "weak": 0.01,
+   "avg": 0.89,
+   "strong": 1.0
+  },
+  "200": {
+   "weak": 0.0,
+   "avg": 0.72,
+   "strong": 0.99
+  },
+  "250": {
+   "weak": 0.0,
+   "avg": 0.53,
+   "strong": 0.98
+  },
+  "300": {
+   "weak": 0.0,
+   "avg": 0.34,
+   "strong": 0.89
+  }
+ },
+ "learning": {
+  "weak": {
+   "measured": 1172,
+   "assumed_start": 2344,
+   "assumed_after": 9376,
+   "rides_to_learn": 60
+  },
+  "avg": {
+   "measured": 18842,
+   "assumed_start": 9986,
+   "assumed_after": 24494,
+   "rides_to_learn": 60
+  },
+  "strong": {
+   "measured": 38319,
+   "assumed_start": 25291,
+   "assumed_after": 40235,
+   "rides_to_learn": 40
+  }
+ },
+ "upgrade_roi": [
+  {
+   "city": "bkk",
+   "biz": "shake",
+   "lv": 1,
+   "cost": 10000,
+   "add_per_h": 850,
+   "payback_h": 11.8
+  },
+  {
+   "city": "bkk",
+   "biz": "shake",
+   "lv": 2,
+   "cost": 25000,
+   "add_per_h": 1020,
+   "payback_h": 24.5
+  },
+  {
+   "city": "bkk",
+   "biz": "shake",
+   "lv": 3,
+   "cost": 60000,
+   "add_per_h": 2210,
+   "payback_h": 27.1
+  },
+  {
+   "city": "bkk",
+   "biz": "shake",
+   "lv": 4,
+   "cost": 140000,
+   "add_per_h": 4420,
+   "payback_h": 31.7
+  },
+  {
+   "city": "bkk",
+   "biz": "massage",
+   "lv": 1,
+   "cost": 30000,
+   "add_per_h": 2120,
+   "payback_h": 14.2
+  },
+  {
+   "city": "bkk",
+   "biz": "massage",
+   "lv": 2,
+   "cost": 75000,
+   "add_per_h": 2560,
+   "payback_h": 29.3
+  },
+  {
+   "city": "bkk",
+   "biz": "massage",
+   "lv": 3,
+   "cost": 170000,
+   "add_per_h": 5100,
+   "payback_h": 33.3
+  },
+  {
+   "city": "bkk",
+   "biz": "massage",
+   "lv": 4,
+   "cost": 380000,
+   "add_per_h": 10620,
+   "payback_h": 35.8
+  },
+  {
+   "city": "bkk",
+   "biz": "stay",
+   "lv": 1,
+   "cost": 60000,
+   "add_per_h": 3820,
+   "payback_h": 15.7
+  },
+  {
+   "city": "bkk",
+   "biz": "stay",
+   "lv": 2,
+   "cost": 150000,
+   "add_per_h": 4680,
+   "payback_h": 32.1
+  },
+  {
+   "city": "bkk",
+   "biz": "stay",
+   "lv": 3,
+   "cost": 350000,
+   "add_per_h": 10200,
+   "payback_h": 34.3
+  },
+  {
+   "city": "bkk",
+   "biz": "stay",
+   "lv": 4,
+   "cost": 800000,
+   "add_per_h": 22100,
+   "payback_h": 36.2
+  },
+  {
+   "city": "bkk",
+   "biz": "attr",
+   "lv": 1,
+   "cost": 50000,
+   "add_per_h": 2980,
+   "payback_h": 16.8
+  },
+  {
+   "city": "bkk",
+   "biz": "attr",
+   "lv": 2,
+   "cost": 120000,
+   "add_per_h": 3820,
+   "payback_h": 31.4
+  },
+  {
+   "city": "bkk",
+   "biz": "attr",
+   "lv": 3,
+   "cost": 280000,
+   "add_per_h": 8500,
+   "payback_h": 32.9
+  },
+  {
+   "city": "bkk",
+   "biz": "attr",
+   "lv": 4,
+   "cost": 600000,
+   "add_per_h": 17000,
+   "payback_h": 35.3
+  },
+  {
+   "city": "cnx",
+   "biz": "shake",
+   "lv": 1,
+   "cost": 19000,
+   "add_per_h": 1330,
+   "payback_h": 14.3
+  },
+  {
+   "city": "cnx",
+   "biz": "shake",
+   "lv": 2,
+   "cost": 47500,
+   "add_per_h": 1610,
+   "payback_h": 29.5
+  },
+  {
+   "city": "cnx",
+   "biz": "shake",
+   "lv": 3,
+   "cost": 113500,
+   "add_per_h": 3470,
+   "payback_h": 32.7
+  },
+  {
+   "city": "cnx",
+   "biz": "shake",
+   "lv": 4,
+   "cost": 264500,
+   "add_per_h": 6930,
+   "payback_h": 38.2
+  },
+  {
+   "city": "cnx",
+   "biz": "massage",
+   "lv": 1,
+   "cost": 56500,
+   "add_per_h": 3340,
+   "payback_h": 16.9
+  },
+  {
+   "city": "cnx",
+   "biz": "massage",
+   "lv": 2,
+   "cost": 142000,
+   "add_per_h": 4000,
+   "payback_h": 35.5
+  },
+  {
+   "city": "cnx",
+   "biz": "massage",
+   "lv": 3,
+   "cost": 321500,
+   "add_per_h": 8010,
+   "payback_h": 40.1
+  },
+  {
+   "city": "cnx",
+   "biz": "massage",
+   "lv": 4,
+   "cost": 718500,
+   "add_per_h": 16680,
+   "payback_h": 43.1
+  },
+  {
+   "city": "cnx",
+   "biz": "stay",
+   "lv": 1,
+   "cost": 113500,
+   "add_per_h": 6010,
+   "payback_h": 18.9
+  },
+  {
+   "city": "cnx",
+   "biz": "stay",
+   "lv": 2,
+   "cost": 283500,
+   "add_per_h": 7330,
+   "payback_h": 38.7
+  },
+  {
+   "city": "cnx",
+   "biz": "stay",
+   "lv": 3,
+   "cost": 661500,
+   "add_per_h": 16020,
+   "payback_h": 41.3
+  },
+  {
+   "city": "cnx",
+   "biz": "stay",
+   "lv": 4,
+   "cost": 1512500,
+   "add_per_h": 34690,
+   "payback_h": 43.6
+  },
+  {
+   "city": "cnx",
+   "biz": "attr",
+   "lv": 1,
+   "cost": 94500,
+   "add_per_h": 4670,
+   "payback_h": 20.2
+  },
+  {
+   "city": "cnx",
+   "biz": "attr",
+   "lv": 2,
+   "cost": 227000,
+   "add_per_h": 6010,
+   "payback_h": 37.8
+  },
+  {
+   "city": "cnx",
+   "biz": "attr",
+   "lv": 3,
+   "cost": 529500,
+   "add_per_h": 13340,
+   "payback_h": 39.7
+  },
+  {
+   "city": "cnx",
+   "biz": "attr",
+   "lv": 4,
+   "cost": 1134000,
+   "add_per_h": 26690,
+   "payback_h": 42.5
+  },
+  {
+   "city": "hkt",
+   "biz": "shake",
+   "lv": 1,
+   "cost": 36000,
+   "add_per_h": 2100,
+   "payback_h": 17.1
+  },
+  {
+   "city": "hkt",
+   "biz": "shake",
+   "lv": 2,
+   "cost": 89500,
+   "add_per_h": 2520,
+   "payback_h": 35.5
+  },
+  {
+   "city": "hkt",
+   "biz": "shake",
+   "lv": 3,
+   "cost": 215500,
+   "add_per_h": 5470,
+   "payback_h": 39.4
+  },
+  {
+   "city": "hkt",
+   "biz": "shake",
+   "lv": 4,
+   "cost": 502500,
+   "add_per_h": 10920,
+   "payback_h": 46.0
+  },
+  {
+   "city": "hkt",
+   "biz": "massage",
+   "lv": 1,
+   "cost": 107500,
+   "add_per_h": 5250,
+   "payback_h": 20.5
+  },
+  {
+   "city": "hkt",
+   "biz": "massage",
+   "lv": 2,
+   "cost": 269000,
+   "add_per_h": 6310,
+   "payback_h": 42.6
+  },
+  {
+   "city": "hkt",
+   "biz": "massage",
+   "lv": 3,
+   "cost": 610000,
+   "add_per_h": 12600,
+   "payback_h": 48.4
+  },
+  {
+   "city": "hkt",
+   "biz": "massage",
+   "lv": 4,
+   "cost": 1363500,
+   "add_per_h": 26270,
+   "payback_h": 51.9
+  },
+  {
+   "city": "hkt",
+   "biz": "stay",
+   "lv": 1,
+   "cost": 215500,
+   "add_per_h": 9460,
+   "payback_h": 22.8
+  },
+  {
+   "city": "hkt",
+   "biz": "stay",
+   "lv": 2,
+   "cost": 538000,
+   "add_per_h": 11550,
+   "payback_h": 46.6
+  },
+  {
+   "city": "hkt",
+   "biz": "stay",
+   "lv": 3,
+   "cost": 1256000,
+   "add_per_h": 25220,
+   "payback_h": 49.8
+  },
+  {
+   "city": "hkt",
+   "biz": "stay",
+   "lv": 4,
+   "cost": 2870500,
+   "add_per_h": 54630,
+   "payback_h": 52.5
+  },
+  {
+   "city": "hkt",
+   "biz": "attr",
+   "lv": 1,
+   "cost": 179500,
+   "add_per_h": 7350,
+   "payback_h": 24.4
+  },
+  {
+   "city": "hkt",
+   "biz": "attr",
+   "lv": 2,
+   "cost": 430500,
+   "add_per_h": 9460,
+   "payback_h": 45.5
+  },
+  {
+   "city": "hkt",
+   "biz": "attr",
+   "lv": 3,
+   "cost": 1004500,
+   "add_per_h": 21010,
+   "payback_h": 47.8
+  },
+  {
+   "city": "hkt",
+   "biz": "attr",
+   "lv": 4,
+   "cost": 2153000,
+   "add_per_h": 42020,
+   "payback_h": 51.2
+  },
+  {
+   "city": "usm",
+   "biz": "shake",
+   "lv": 1,
+   "cost": 67500,
+   "add_per_h": 3280,
+   "payback_h": 20.6
+  },
+  {
+   "city": "usm",
+   "biz": "shake",
+   "lv": 2,
+   "cost": 168500,
+   "add_per_h": 3940,
+   "payback_h": 42.8
+  },
+  {
+   "city": "usm",
+   "biz": "shake",
+   "lv": 3,
+   "cost": 404000,
+   "add_per_h": 8530,
+   "payback_h": 47.4
+  },
+  {
+   "city": "usm",
+   "biz": "shake",
+   "lv": 4,
+   "cost": 942500,
+   "add_per_h": 17070,
+   "payback_h": 55.2
+  },
+  {
+   "city": "usm",
+   "biz": "massage",
+   "lv": 1,
+   "cost": 202000,
+   "add_per_h": 8200,
+   "payback_h": 24.6
+  },
+  {
+   "city": "usm",
+   "biz": "massage",
+   "lv": 2,
+   "cost": 505000,
+   "add_per_h": 9850,
+   "payback_h": 51.3
+  },
+  {
+   "city": "usm",
+   "biz": "massage",
+   "lv": 3,
+   "cost": 1144500,
+   "add_per_h": 19690,
+   "payback_h": 58.1
+  },
+  {
+   "city": "usm",
+   "biz": "massage",
+   "lv": 4,
+   "cost": 2558500,
+   "add_per_h": 41020,
+   "payback_h": 62.4
+  },
+  {
+   "city": "usm",
+   "biz": "stay",
+   "lv": 1,
+   "cost": 404000,
+   "add_per_h": 14770,
+   "payback_h": 27.4
+  },
+  {
+   "city": "usm",
+   "biz": "stay",
+   "lv": 2,
+   "cost": 1010000,
+   "add_per_h": 18050,
+   "payback_h": 56.0
+  },
+  {
+   "city": "usm",
+   "biz": "stay",
+   "lv": 3,
+   "cost": 2356500,
+   "add_per_h": 39380,
+   "payback_h": 59.8
+  },
+  {
+   "city": "usm",
+   "biz": "stay",
+   "lv": 4,
+   "cost": 5386500,
+   "add_per_h": 85320,
+   "payback_h": 63.1
+  },
+  {
+   "city": "usm",
+   "biz": "attr",
+   "lv": 1,
+   "cost": 336500,
+   "add_per_h": 11490,
+   "payback_h": 29.3
+  },
+  {
+   "city": "usm",
+   "biz": "attr",
+   "lv": 2,
+   "cost": 808000,
+   "add_per_h": 14760,
+   "payback_h": 54.7
+  },
+  {
+   "city": "usm",
+   "biz": "attr",
+   "lv": 3,
+   "cost": 1885500,
+   "add_per_h": 32820,
+   "payback_h": 57.4
+  },
+  {
+   "city": "usm",
+   "biz": "attr",
+   "lv": 4,
+   "cost": 4040000,
+   "add_per_h": 65630,
+   "payback_h": 61.6
+  },
+  {
+   "city": "kpg",
+   "biz": "shake",
+   "lv": 1,
+   "cost": 128500,
+   "add_per_h": 5190,
+   "payback_h": 24.8
+  },
+  {
+   "city": "kpg",
+   "biz": "shake",
+   "lv": 2,
+   "cost": 321500,
+   "add_per_h": 6230,
+   "payback_h": 51.6
+  },
+  {
+   "city": "kpg",
+   "biz": "shake",
+   "lv": 3,
+   "cost": 771500,
+   "add_per_h": 13490,
+   "payback_h": 57.2
+  },
+  {
+   "city": "kpg",
+   "biz": "shake",
+   "lv": 4,
+   "cost": 1800000,
+   "add_per_h": 26980,
+   "payback_h": 66.7
+  },
+  {
+   "city": "kpg",
+   "biz": "massage",
+   "lv": 1,
+   "cost": 385500,
+   "add_per_h": 12970,
+   "payback_h": 29.7
+  },
+  {
+   "city": "kpg",
+   "biz": "massage",
+   "lv": 2,
+   "cost": 964500,
+   "add_per_h": 15570,
+   "payback_h": 61.9
+  },
+  {
+   "city": "kpg",
+   "biz": "massage",
+   "lv": 3,
+   "cost": 2185500,
+   "add_per_h": 31130,
+   "payback_h": 70.2
+  },
+  {
+   "city": "kpg",
+   "biz": "massage",
+   "lv": 4,
+   "cost": 4885500,
+   "add_per_h": 64860,
+   "payback_h": 75.3
+  },
+  {
+   "city": "kpg",
+   "biz": "stay",
+   "lv": 1,
+   "cost": 771500,
+   "add_per_h": 23350,
+   "payback_h": 33.0
+  },
+  {
+   "city": "kpg",
+   "biz": "stay",
+   "lv": 2,
+   "cost": 1928500,
+   "add_per_h": 28540,
+   "payback_h": 67.6
+  },
+  {
+   "city": "kpg",
+   "biz": "stay",
+   "lv": 3,
+   "cost": 4500000,
+   "add_per_h": 62260,
+   "payback_h": 72.3
+  },
+  {
+   "city": "kpg",
+   "biz": "stay",
+   "lv": 4,
+   "cost": 10285500,
+   "add_per_h": 134910,
+   "payback_h": 76.2
+  },
+  {
+   "city": "kpg",
+   "biz": "attr",
+   "lv": 1,
+   "cost": 643000,
+   "add_per_h": 18160,
+   "payback_h": 35.4
+  },
+  {
+   "city": "kpg",
+   "biz": "attr",
+   "lv": 2,
+   "cost": 1543000,
+   "add_per_h": 23350,
+   "payback_h": 66.1
+  },
+  {
+   "city": "kpg",
+   "biz": "attr",
+   "lv": 3,
+   "cost": 3600000,
+   "add_per_h": 51890,
+   "payback_h": 69.4
+  },
+  {
+   "city": "kpg",
+   "biz": "attr",
+   "lv": 4,
+   "cost": 7714000,
+   "add_per_h": 103770,
+   "payback_h": 74.3
+  },
+  {
+   "city": "pty",
+   "biz": "shake",
+   "lv": 1,
+   "cost": 237500,
+   "add_per_h": 8010,
+   "payback_h": 29.7
+  },
+  {
+   "city": "pty",
+   "biz": "shake",
+   "lv": 2,
+   "cost": 593500,
+   "add_per_h": 9610,
+   "payback_h": 61.8
+  },
+  {
+   "city": "pty",
+   "biz": "shake",
+   "lv": 3,
+   "cost": 1424000,
+   "add_per_h": 20830,
+   "payback_h": 68.4
+  },
+  {
+   "city": "pty",
+   "biz": "shake",
+   "lv": 4,
+   "cost": 3322500,
+   "add_per_h": 41650,
+   "payback_h": 79.8
+  },
+  {
+   "city": "pty",
+   "biz": "massage",
+   "lv": 1,
+   "cost": 712000,
+   "add_per_h": 20020,
+   "payback_h": 35.6
+  },
+  {
+   "city": "pty",
+   "biz": "massage",
+   "lv": 2,
+   "cost": 1780000,
+   "add_per_h": 24030,
+   "payback_h": 74.1
+  },
+  {
+   "city": "pty",
+   "biz": "massage",
+   "lv": 3,
+   "cost": 4034500,
+   "add_per_h": 48060,
+   "payback_h": 83.9
+  },
+  {
+   "city": "pty",
+   "biz": "massage",
+   "lv": 4,
+   "cost": 9018500,
+   "add_per_h": 100130,
+   "payback_h": 90.1
+  },
+  {
+   "city": "pty",
+   "biz": "stay",
+   "lv": 1,
+   "cost": 1424000,
+   "add_per_h": 36040,
+   "payback_h": 39.5
+  },
+  {
+   "city": "pty",
+   "biz": "stay",
+   "lv": 2,
+   "cost": 3560000,
+   "add_per_h": 44060,
+   "payback_h": 80.8
+  },
+  {
+   "city": "pty",
+   "biz": "stay",
+   "lv": 3,
+   "cost": 8306500,
+   "add_per_h": 96120,
+   "payback_h": 86.4
+  },
+  {
+   "city": "pty",
+   "biz": "stay",
+   "lv": 4,
+   "cost": 18986500,
+   "add_per_h": 208260,
+   "payback_h": 91.2
+  },
+  {
+   "city": "pty",
+   "biz": "attr",
+   "lv": 1,
+   "cost": 1186500,
+   "add_per_h": 28030,
+   "payback_h": 42.3
+  },
+  {
+   "city": "pty",
+   "biz": "attr",
+   "lv": 2,
+   "cost": 2848000,
+   "add_per_h": 36050,
+   "payback_h": 79.0
+  },
+  {
+   "city": "pty",
+   "biz": "attr",
+   "lv": 3,
+   "cost": 6645500,
+   "add_per_h": 80100,
+   "payback_h": 83.0
+  },
+  {
+   "city": "pty",
+   "biz": "attr",
+   "lv": 4,
+   "cost": 14240000,
+   "add_per_h": 160200,
+   "payback_h": 88.9
+  }
+ ],
+ "progress": {
+  "assumed|casual|6": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 5.0,
+    "p90": 5.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 16.0,
+    "p50": 17.0,
+    "p90": 18.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 34.0,
+    "p50": 35.0,
+    "p90": 36.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 55.0,
+    "p50": 57.0,
+    "p90": 58.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 82.9,
+    "p50": 84.0,
+    "p90": 86.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 83.0,
+    "p50": 84.0,
+    "p90": 86.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 84.0,
+    "p50": 86.0,
+    "p90": 89.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 125.0,
+    "p50": 127.0,
+    "p90": 129.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.929,
+   "tip_share": 0.001,
+   "src": {
+    "ride": 0.046,
+    "tip": 0.001,
+    "biz": 0.929,
+    "gold": 0.0,
+    "gift": 0.021,
+    "card": 0.003,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 459,
+    "gold": 542,
+    "lvl": 57,
+    "goal": 119,
+    "gift": 1820,
+    "card": 721,
+    "full": 18
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 31,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 965,
+    "stars_out": 330,
+    "stars_left": 634,
+    "check": 0,
+    "biz_share": 0.577,
+    "tip_share": 0.011,
+    "card_share": 0.022
+   }
+  },
+  "assumed|casual|8": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.0,
+    "p90": 5.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 15.0,
+    "p50": 16.0,
+    "p90": 17.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 31.0,
+    "p50": 32.0,
+    "p90": 33.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 50.0,
+    "p50": 51.0,
+    "p90": 52.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 73.0,
+    "p50": 74.0,
+    "p90": 76.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 73.0,
+    "p50": 74.0,
+    "p90": 76.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 75.0,
+    "p50": 77.0,
+    "p90": 80.1
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 112.0,
+    "p50": 114.0,
+    "p90": 116.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.948,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.034,
+    "tip": 0.0,
+    "biz": 0.948,
+    "gold": 0.0,
+    "gift": 0.015,
+    "card": 0.002,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 460,
+    "gold": 543,
+    "lvl": 57,
+    "goal": 119,
+    "gift": 1820,
+    "card": 723,
+    "full": 19
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 31,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 875,
+    "stars_out": 330,
+    "stars_left": 545,
+    "check": 0,
+    "biz_share": 0.636,
+    "tip_share": 0.011,
+    "card_share": 0.019
+   }
+  },
+  "assumed|casual|12": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 3.0,
+    "p50": 4.0,
+    "p90": 4.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 14.0,
+    "p50": 15.0,
+    "p90": 15.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 28.0,
+    "p50": 29.0,
+    "p90": 30.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 44.0,
+    "p50": 45.0,
+    "p90": 45.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 62.0,
+    "p50": 63.0,
+    "p90": 65.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 62.0,
+    "p50": 64.0,
+    "p90": 65.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 64.0,
+    "p50": 66.0,
+    "p90": 79.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 98.0,
+    "p50": 99.0,
+    "p90": 101.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.966,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.022,
+    "tip": 0.0,
+    "biz": 0.966,
+    "gold": 0.0,
+    "gift": 0.01,
+    "card": 0.002,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 459,
+    "gold": 541,
+    "lvl": 57,
+    "goal": 119,
+    "gift": 1820,
+    "card": 723,
+    "full": 19
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 30,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 765,
+    "stars_out": 330,
+    "stars_left": 434,
+    "check": 0,
+    "biz_share": 0.707,
+    "tip_share": 0.01,
+    "card_share": 0.016
+   }
+  },
+  "assumed|casual_weak|6": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 7.0,
+    "p50": 7.0,
+    "p90": 8.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 23.0,
+    "p50": 23.0,
+    "p90": 24.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 44.0,
+    "p50": 45.0,
+    "p90": 46.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 71.0,
+    "p50": 72.0,
+    "p90": 74.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 108.0,
+    "p50": 110.0,
+    "p90": 112.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 108.0,
+    "p50": 110.0,
+    "p90": 112.0
+   },
+   "all_routes": {
+    "n": 0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 156.0,
+    "p50": 159.0,
+    "p90": 162.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.961,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.013,
+    "tip": 0.0,
+    "biz": 0.961,
+    "gold": 0.0,
+    "gift": 0.022,
+    "card": 0.004,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 0,
+    "gold": 0,
+    "lvl": 54,
+    "goal": 32,
+    "gift": 1820,
+    "card": 722,
+    "full": 0
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 34,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 830,
+    "stars_out": 333,
+    "stars_left": 497,
+    "check": 0,
+    "biz_share": 0.77,
+    "tip_share": 0.003,
+    "card_share": 0.028
+   }
+  },
+  "assumed|casual_weak|8": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 6.0,
+    "p50": 7.0,
+    "p90": 7.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 20.0,
+    "p50": 21.0,
+    "p90": 22.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 38.0,
+    "p50": 39.0,
+    "p90": 40.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 60.0,
+    "p50": 61.0,
+    "p90": 63.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 89.0,
+    "p50": 91.0,
+    "p90": 92.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 89.0,
+    "p50": 91.0,
+    "p90": 92.0
+   },
+   "all_routes": {
+    "n": 0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 131.0,
+    "p50": 133.0,
+    "p90": 135.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.973,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.009,
+    "tip": 0.0,
+    "biz": 0.973,
+    "gold": 0.0,
+    "gift": 0.016,
+    "card": 0.003,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 0,
+    "gold": 0,
+    "lvl": 54,
+    "goal": 32,
+    "gift": 1820,
+    "card": 723,
+    "full": 0
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 33,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 698,
+    "stars_out": 333,
+    "stars_left": 366,
+    "check": 0,
+    "biz_share": 0.821,
+    "tip_share": 0.002,
+    "card_share": 0.022
+   }
+  },
+  "assumed|casual_weak|12": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 6.0,
+    "p50": 6.0,
+    "p90": 7.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 18.0,
+    "p50": 18.0,
+    "p90": 19.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 34.0,
+    "p50": 34.0,
+    "p90": 35.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 51.0,
+    "p50": 52.0,
+    "p90": 52.1
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 72.0,
+    "p50": 73.0,
+    "p90": 74.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 72.0,
+    "p50": 73.0,
+    "p90": 74.0
+   },
+   "all_routes": {
+    "n": 0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 107.0,
+    "p50": 108.0,
+    "p90": 109.1
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.983,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.005,
+    "tip": 0.0,
+    "biz": 0.983,
+    "gold": 0.0,
+    "gift": 0.01,
+    "card": 0.002,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 0,
+    "gold": 0,
+    "lvl": 54,
+    "goal": 32,
+    "gift": 1820,
+    "card": 723,
+    "full": 0
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 32,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 576,
+    "stars_out": 330,
+    "stars_left": 245,
+    "check": 0,
+    "biz_share": 0.865,
+    "tip_share": 0.002,
+    "card_share": 0.017
+   }
+  },
+  "assumed|weak|6": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 3.0,
+    "p50": 3.0,
+    "p90": 3.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 12.0,
+    "p50": 12.0,
+    "p90": 12.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 22.0,
+    "p50": 23.0,
+    "p90": 23.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 37.0,
+    "p50": 37.0,
+    "p90": 38.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 55.0,
+    "p50": 56.0,
+    "p90": 57.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 55.0,
+    "p50": 56.0,
+    "p90": 57.0
+   },
+   "all_routes": {
+    "n": 0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 82.0,
+    "p50": 83.0,
+    "p90": 84.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.975,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.012,
+    "tip": 0.0,
+    "biz": 0.975,
+    "gold": 0.0,
+    "gift": 0.01,
+    "card": 0.003,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 0,
+    "gold": 0,
+    "lvl": 56,
+    "goal": 32,
+    "gift": 1820,
+    "card": 1733,
+    "full": 0
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 40,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 610,
+    "stars_out": 339,
+    "stars_left": 272,
+    "check": 0,
+    "biz_share": 0.795,
+    "tip_share": 0.003,
+    "card_share": 0.034
+   }
+  },
+  "assumed|weak|8": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 3.0,
+    "p50": 3.0,
+    "p90": 3.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 10.0,
+    "p50": 10.0,
+    "p90": 10.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 19.0,
+    "p50": 20.0,
+    "p90": 20.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 30.9,
+    "p50": 31.0,
+    "p90": 32.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 45.0,
+    "p50": 46.0,
+    "p90": 47.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 45.0,
+    "p50": 46.0,
+    "p90": 47.0
+   },
+   "all_routes": {
+    "n": 0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 68.0,
+    "p50": 69.0,
+    "p90": 70.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.982,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.008,
+    "tip": 0.0,
+    "biz": 0.982,
+    "gold": 0.0,
+    "gift": 0.007,
+    "card": 0.002,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 0,
+    "gold": 0,
+    "lvl": 56,
+    "goal": 32,
+    "gift": 1820,
+    "card": 1734,
+    "full": 0
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 38,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 519,
+    "stars_out": 336,
+    "stars_left": 181,
+    "check": 0,
+    "biz_share": 0.828,
+    "tip_share": 0.003,
+    "card_share": 0.029
+   }
+  },
+  "assumed|weak|12": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 3.0,
+    "p50": 3.0,
+    "p90": 3.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 9.0,
+    "p50": 9.0,
+    "p90": 10.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 17.0,
+    "p50": 17.0,
+    "p90": 18.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 26.0,
+    "p50": 26.0,
+    "p90": 27.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 38.0,
+    "p50": 38.0,
+    "p90": 39.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 38.0,
+    "p50": 38.0,
+    "p90": 39.0
+   },
+   "all_routes": {
+    "n": 0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 58.0,
+    "p50": 58.0,
+    "p90": 59.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.987,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.006,
+    "tip": 0.0,
+    "biz": 0.987,
+    "gold": 0.0,
+    "gift": 0.005,
+    "card": 0.002,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 0,
+    "gold": 0,
+    "lvl": 56,
+    "goal": 32,
+    "gift": 1820,
+    "card": 1729,
+    "full": 0
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 36,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 438,
+    "stars_out": 336,
+    "stars_left": 102,
+    "check": 0,
+    "biz_share": 0.869,
+    "tip_share": 0.002,
+    "card_share": 0.022
+   }
+  },
+  "assumed|avg|6": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 1.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.5,
+    "p90": 5.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 10.0,
+    "p50": 10.0,
+    "p90": 10.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 16.0,
+    "p50": 16.0,
+    "p90": 17.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 25.0,
+    "p90": 25.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 25.0,
+    "p90": 25.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 25.0,
+    "p50": 25.0,
+    "p90": 25.1
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 41.0,
+    "p50": 41.0,
+    "p90": 41.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.924,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.064,
+    "tip": 0.0,
+    "biz": 0.924,
+    "gold": 0.0,
+    "gift": 0.007,
+    "card": 0.005,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 2074,
+    "gold": 2567,
+    "lvl": 69,
+    "goal": 120,
+    "gift": 1820,
+    "card": 3463,
+    "full": 20
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 46,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 852,
+    "stars_out": 342,
+    "stars_left": 510,
+    "check": 0,
+    "biz_share": 0.463,
+    "tip_share": 0.015,
+    "card_share": 0.033
+   }
+  },
+  "assumed|avg|8": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 1.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.0,
+    "p90": 5.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 9.0,
+    "p50": 10.0,
+    "p90": 10.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 15.0,
+    "p50": 16.0,
+    "p90": 16.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 23.0,
+    "p50": 23.0,
+    "p90": 24.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 23.0,
+    "p50": 23.0,
+    "p90": 24.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 23.0,
+    "p50": 24.0,
+    "p90": 24.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 39.0,
+    "p50": 39.0,
+    "p90": 40.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.935,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.054,
+    "tip": 0.0,
+    "biz": 0.935,
+    "gold": 0.0,
+    "gift": 0.006,
+    "card": 0.004,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 2066,
+    "gold": 2568,
+    "lvl": 69,
+    "goal": 120,
+    "gift": 1820,
+    "card": 3466,
+    "full": 20
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 45,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 812,
+    "stars_out": 342,
+    "stars_left": 470,
+    "check": 0,
+    "biz_share": 0.497,
+    "tip_share": 0.014,
+    "card_share": 0.031
+   }
+  },
+  "assumed|avg|12": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 1.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.0,
+    "p90": 4.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 9.0,
+    "p50": 9.0,
+    "p90": 9.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 15.0,
+    "p50": 15.0,
+    "p90": 15.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 21.9,
+    "p50": 22.0,
+    "p90": 22.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 22.0,
+    "p50": 22.0,
+    "p90": 22.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 22.0,
+    "p50": 22.0,
+    "p90": 23.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 37.0,
+    "p50": 38.0,
+    "p90": 38.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.946,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.046,
+    "tip": 0.0,
+    "biz": 0.946,
+    "gold": 0.0,
+    "gift": 0.005,
+    "card": 0.003,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 2068,
+    "gold": 2565,
+    "lvl": 69,
+    "goal": 120,
+    "gift": 1820,
+    "card": 3468,
+    "full": 20
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 46,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 769,
+    "stars_out": 342,
+    "stars_left": 427,
+    "check": 0,
+    "biz_share": 0.544,
+    "tip_share": 0.013,
+    "card_share": 0.028
+   }
+  },
+  "assumed|strong|6": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 2.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.0,
+    "p90": 4.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 7.0,
+    "p50": 7.0,
+    "p90": 7.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 11.0,
+    "p50": 11.0,
+    "p90": 11.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 11.0,
+    "p50": 11.0,
+    "p90": 11.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 11.0,
+    "p50": 11.0,
+    "p90": 11.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 25.0,
+    "p90": 25.0
+   },
+   "all_riders": {
+    "n": 100,
+    "p10": 14.0,
+    "p50": 14.0,
+    "p90": 15.0
+   },
+   "done_100": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 25.0,
+    "p90": 25.0
+   },
+   "biz_share": 0.639,
+   "tip_share": 0.057,
+   "src": {
+    "ride": 0.281,
+    "tip": 0.057,
+    "biz": 0.639,
+    "gold": 0.0,
+    "gift": 0.009,
+    "card": 0.015,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 1034,
+    "gold": 555,
+    "lvl": 57,
+    "goal": 152,
+    "gift": 124,
+    "card": 491,
+    "full": 60
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 67,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 1184,
+    "stars_out": 357,
+    "stars_left": 826,
+    "check": 0,
+    "biz_share": 0.237,
+    "tip_share": 0.123,
+    "card_share": 0.032
+   }
+  },
+  "assumed|strong|8": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 2.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.0,
+    "p90": 4.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 7.0,
+    "p50": 7.0,
+    "p90": 7.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 10.0,
+    "p50": 11.0,
+    "p90": 11.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 11.0,
+    "p50": 11.0,
+    "p90": 11.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 11.0,
+    "p50": 11.0,
+    "p90": 11.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 24.0,
+    "p90": 25.0
+   },
+   "all_riders": {
+    "n": 100,
+    "p10": 14.0,
+    "p50": 14.0,
+    "p90": 14.0
+   },
+   "done_100": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 24.0,
+    "p90": 25.0
+   },
+   "biz_share": 0.658,
+   "tip_share": 0.054,
+   "src": {
+    "ride": 0.266,
+    "tip": 0.054,
+    "biz": 0.658,
+    "gold": 0.0,
+    "gift": 0.008,
+    "card": 0.014,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 1009,
+    "gold": 541,
+    "lvl": 57,
+    "goal": 152,
+    "gift": 121,
+    "card": 479,
+    "full": 60
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 68,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 1168,
+    "stars_out": 357,
+    "stars_left": 809,
+    "check": 0,
+    "biz_share": 0.254,
+    "tip_share": 0.121,
+    "card_share": 0.032
+   }
+  },
+  "assumed|strong|12": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 2.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.0,
+    "p90": 4.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 7.0,
+    "p50": 7.0,
+    "p90": 7.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 10.0,
+    "p50": 11.0,
+    "p90": 11.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 10.0,
+    "p50": 11.0,
+    "p90": 11.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 11.0,
+    "p50": 11.0,
+    "p90": 11.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 24.0,
+    "p90": 24.0
+   },
+   "all_riders": {
+    "n": 100,
+    "p10": 14.0,
+    "p50": 14.0,
+    "p90": 14.0
+   },
+   "done_100": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 24.0,
+    "p90": 24.0
+   },
+   "biz_share": 0.668,
+   "tip_share": 0.052,
+   "src": {
+    "ride": 0.258,
+    "tip": 0.052,
+    "biz": 0.668,
+    "gold": 0.0,
+    "gift": 0.008,
+    "card": 0.014,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 1003,
+    "gold": 538,
+    "lvl": 57,
+    "goal": 152,
+    "gift": 120,
+    "card": 475,
+    "full": 60
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 67,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 1158,
+    "stars_out": 357,
+    "stars_left": 801,
+    "check": 0,
+    "biz_share": 0.264,
+    "tip_share": 0.119,
+    "card_share": 0.031
+   }
+  },
+  "none|casual|6": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 3.0,
+    "p50": 4.0,
+    "p90": 4.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 16.0,
+    "p50": 16.0,
+    "p90": 17.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 34.0,
+    "p50": 35.0,
+    "p90": 36.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 56.0,
+    "p50": 58.0,
+    "p90": 59.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 86.0,
+    "p50": 87.0,
+    "p90": 89.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 86.0,
+    "p50": 87.0,
+    "p90": 89.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 87.0,
+    "p50": 89.0,
+    "p90": 94.1
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 130.0,
+    "p50": 132.0,
+    "p90": 133.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.938,
+   "tip_share": 0.001,
+   "src": {
+    "ride": 0.037,
+    "tip": 0.001,
+    "biz": 0.938,
+    "gold": 0.0,
+    "gift": 0.021,
+    "card": 0.003,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 462,
+    "gold": 545,
+    "lvl": 57,
+    "goal": 119,
+    "gift": 1820,
+    "card": 723,
+    "full": 18
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 31,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 1002,
+    "stars_out": 330,
+    "stars_left": 672,
+    "check": 0,
+    "biz_share": 0.619,
+    "tip_share": 0.012,
+    "card_share": 0.024
+   }
+  },
+  "none|casual|8": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 3.0,
+    "p50": 3.0,
+    "p90": 4.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 15.0,
+    "p50": 15.0,
+    "p90": 16.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 31.0,
+    "p50": 32.0,
+    "p90": 33.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 50.0,
+    "p50": 51.0,
+    "p90": 52.1
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 75.0,
+    "p50": 76.0,
+    "p90": 78.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 75.0,
+    "p50": 77.0,
+    "p90": 78.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 76.9,
+    "p50": 79.0,
+    "p90": 87.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 116.0,
+    "p50": 117.0,
+    "p90": 119.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.955,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.027,
+    "tip": 0.0,
+    "biz": 0.955,
+    "gold": 0.0,
+    "gift": 0.016,
+    "card": 0.002,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 458,
+    "gold": 542,
+    "lvl": 57,
+    "goal": 119,
+    "gift": 1820,
+    "card": 719,
+    "full": 19
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 30,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 894,
+    "stars_out": 330,
+    "stars_left": 564,
+    "check": 0,
+    "biz_share": 0.676,
+    "tip_share": 0.011,
+    "card_share": 0.02
+   }
+  },
+  "none|casual|12": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 3.0,
+    "p50": 3.0,
+    "p90": 4.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 14.0,
+    "p50": 14.0,
+    "p90": 15.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 28.0,
+    "p50": 29.0,
+    "p90": 30.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 44.0,
+    "p50": 45.0,
+    "p90": 46.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 63.0,
+    "p50": 64.0,
+    "p90": 66.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 63.0,
+    "p50": 64.0,
+    "p90": 66.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 64.9,
+    "p50": 67.0,
+    "p90": 82.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 99.0,
+    "p50": 101.0,
+    "p90": 102.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.971,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.017,
+    "tip": 0.0,
+    "biz": 0.971,
+    "gold": 0.0,
+    "gift": 0.01,
+    "card": 0.002,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 456,
+    "gold": 537,
+    "lvl": 57,
+    "goal": 118,
+    "gift": 1820,
+    "card": 723,
+    "full": 18
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 30,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 770,
+    "stars_out": 330,
+    "stars_left": 440,
+    "check": 0,
+    "biz_share": 0.745,
+    "tip_share": 0.01,
+    "card_share": 0.016
+   }
+  },
+  "none|casual_weak|6": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 7.0,
+    "p50": 7.0,
+    "p90": 8.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 25.0,
+    "p50": 25.0,
+    "p90": 26.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 47.0,
+    "p50": 48.0,
+    "p90": 50.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 77.0,
+    "p50": 79.0,
+    "p90": 80.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 120.0,
+    "p50": 122.0,
+    "p90": 124.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 120.0,
+    "p50": 122.0,
+    "p90": 124.0
+   },
+   "all_routes": {
+    "n": 0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 174.9,
+    "p50": 177.0,
+    "p90": 180.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.97,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.002,
+    "tip": 0.0,
+    "biz": 0.97,
+    "gold": 0.0,
+    "gift": 0.024,
+    "card": 0.004,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 0,
+    "gold": 0,
+    "lvl": 54,
+    "goal": 32,
+    "gift": 1820,
+    "card": 723,
+    "full": 0
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 36,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 919,
+    "stars_out": 333,
+    "stars_left": 584,
+    "check": 0,
+    "biz_share": 0.837,
+    "tip_share": 0.003,
+    "card_share": 0.033
+   }
+  },
+  "none|casual_weak|8": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 7.0,
+    "p50": 7.0,
+    "p90": 7.1
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 21.0,
+    "p50": 21.0,
+    "p90": 21.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 41.0,
+    "p50": 42.0,
+    "p90": 42.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 64.0,
+    "p50": 64.0,
+    "p90": 65.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 96.0,
+    "p50": 98.0,
+    "p90": 100.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 96.0,
+    "p50": 98.0,
+    "p90": 100.0
+   },
+   "all_routes": {
+    "n": 0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 143.0,
+    "p50": 145.0,
+    "p90": 147.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.979,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.001,
+    "tip": 0.0,
+    "biz": 0.979,
+    "gold": 0.0,
+    "gift": 0.017,
+    "card": 0.003,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 0,
+    "gold": 0,
+    "lvl": 54,
+    "goal": 32,
+    "gift": 1820,
+    "card": 721,
+    "full": 0
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 35,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 753,
+    "stars_out": 333,
+    "stars_left": 418,
+    "check": 0,
+    "biz_share": 0.876,
+    "tip_share": 0.002,
+    "card_share": 0.025
+   }
+  },
+  "none|casual_weak|12": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 6.0,
+    "p50": 6.0,
+    "p90": 7.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 19.0,
+    "p50": 19.0,
+    "p90": 19.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 34.0,
+    "p50": 35.0,
+    "p90": 36.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 51.0,
+    "p50": 52.0,
+    "p90": 53.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 74.0,
+    "p50": 75.0,
+    "p90": 76.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 74.0,
+    "p50": 75.0,
+    "p90": 76.0
+   },
+   "all_routes": {
+    "n": 0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 113.0,
+    "p50": 114.0,
+    "p90": 115.1
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.987,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.001,
+    "tip": 0.0,
+    "biz": 0.987,
+    "gold": 0.0,
+    "gift": 0.01,
+    "card": 0.002,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 0,
+    "gold": 0,
+    "lvl": 54,
+    "goal": 32,
+    "gift": 1820,
+    "card": 725,
+    "full": 0
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 33,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 590,
+    "stars_out": 333,
+    "stars_left": 258,
+    "check": 0,
+    "biz_share": 0.911,
+    "tip_share": 0.002,
+    "card_share": 0.018
+   }
+  },
+  "none|weak|6": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.0,
+    "p90": 4.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 13.0,
+    "p50": 13.0,
+    "p90": 13.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 25.0,
+    "p50": 26.0,
+    "p90": 27.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 41.0,
+    "p50": 42.0,
+    "p90": 44.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 63.0,
+    "p50": 64.0,
+    "p90": 66.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 63.0,
+    "p50": 64.0,
+    "p90": 66.0
+   },
+   "all_routes": {
+    "n": 0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 92.0,
+    "p50": 94.0,
+    "p90": 96.1
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.984,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.002,
+    "tip": 0.0,
+    "biz": 0.984,
+    "gold": 0.0,
+    "gift": 0.01,
+    "card": 0.004,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 0,
+    "gold": 0,
+    "lvl": 56,
+    "goal": 32,
+    "gift": 1820,
+    "card": 1733,
+    "full": 0
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 42,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 694,
+    "stars_out": 339,
+    "stars_left": 354,
+    "check": 0,
+    "biz_share": 0.88,
+    "tip_share": 0.004,
+    "card_share": 0.04
+   }
+  },
+  "none|weak|8": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 3.0,
+    "p50": 3.0,
+    "p90": 3.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 11.0,
+    "p50": 11.0,
+    "p90": 12.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 20.0,
+    "p50": 21.0,
+    "p90": 21.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 33.0,
+    "p50": 34.0,
+    "p90": 35.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 51.0,
+    "p50": 52.0,
+    "p90": 53.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 51.0,
+    "p50": 52.0,
+    "p90": 53.0
+   },
+   "all_routes": {
+    "n": 0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 76.0,
+    "p50": 78.0,
+    "p90": 79.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.989,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.001,
+    "tip": 0.0,
+    "biz": 0.989,
+    "gold": 0.0,
+    "gift": 0.008,
+    "card": 0.003,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 0,
+    "gold": 0,
+    "lvl": 56,
+    "goal": 32,
+    "gift": 1820,
+    "card": 1734,
+    "full": 0
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 41,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 571,
+    "stars_out": 339,
+    "stars_left": 232,
+    "check": 0,
+    "biz_share": 0.901,
+    "tip_share": 0.003,
+    "card_share": 0.033
+   }
+  },
+  "none|weak|12": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 3.0,
+    "p50": 3.0,
+    "p90": 3.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 10.0,
+    "p50": 10.0,
+    "p90": 10.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 19.0,
+    "p50": 19.0,
+    "p90": 20.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 28.0,
+    "p50": 29.0,
+    "p90": 30.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 40.0,
+    "p50": 41.0,
+    "p90": 45.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 40.0,
+    "p50": 41.0,
+    "p90": 45.0
+   },
+   "all_routes": {
+    "n": 0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 62.0,
+    "p50": 63.0,
+    "p90": 66.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.992,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.001,
+    "tip": 0.0,
+    "biz": 0.992,
+    "gold": 0.0,
+    "gift": 0.005,
+    "card": 0.002,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 0,
+    "gold": 0,
+    "lvl": 56,
+    "goal": 32,
+    "gift": 1820,
+    "card": 1732,
+    "full": 0
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 42,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 468,
+    "stars_out": 339,
+    "stars_left": 130,
+    "check": 0,
+    "biz_share": 0.927,
+    "tip_share": 0.002,
+    "card_share": 0.025
+   }
+  },
+  "none|avg|6": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 0.0,
+    "p50": 1.0,
+    "p90": 1.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.0,
+    "p90": 5.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 10.0,
+    "p50": 10.0,
+    "p90": 11.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 17.0,
+    "p50": 17.0,
+    "p90": 18.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 26.0,
+    "p50": 26.0,
+    "p90": 27.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 26.0,
+    "p50": 26.0,
+    "p90": 27.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 26.0,
+    "p50": 27.0,
+    "p90": 28.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 43.0,
+    "p50": 43.0,
+    "p90": 44.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.938,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.05,
+    "tip": 0.0,
+    "biz": 0.938,
+    "gold": 0.0,
+    "gift": 0.007,
+    "card": 0.005,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 2071,
+    "gold": 2566,
+    "lvl": 69,
+    "goal": 120,
+    "gift": 1820,
+    "card": 3466,
+    "full": 20
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 47,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 900,
+    "stars_out": 345,
+    "stars_left": 556,
+    "check": 0,
+    "biz_share": 0.526,
+    "tip_share": 0.016,
+    "card_share": 0.036
+   }
+  },
+  "none|avg|8": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 0.0,
+    "p50": 1.0,
+    "p90": 1.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.0,
+    "p90": 4.1
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 10.0,
+    "p50": 10.0,
+    "p90": 10.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 16.0,
+    "p50": 16.0,
+    "p90": 17.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 25.0,
+    "p90": 25.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 25.0,
+    "p90": 25.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 25.0,
+    "p50": 25.0,
+    "p90": 26.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 41.0,
+    "p50": 41.0,
+    "p90": 42.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.947,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.043,
+    "tip": 0.0,
+    "biz": 0.947,
+    "gold": 0.0,
+    "gift": 0.006,
+    "card": 0.004,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 2073,
+    "gold": 2569,
+    "lvl": 69,
+    "goal": 120,
+    "gift": 1820,
+    "card": 3465,
+    "full": 20
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 47,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 856,
+    "stars_out": 345,
+    "stars_left": 511,
+    "check": 0,
+    "biz_share": 0.559,
+    "tip_share": 0.016,
+    "card_share": 0.034
+   }
+  },
+  "none|avg|12": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 0.0,
+    "p50": 1.0,
+    "p90": 1.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.0,
+    "p90": 4.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 9.0,
+    "p50": 9.0,
+    "p90": 10.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 15.0,
+    "p50": 15.0,
+    "p90": 16.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 23.0,
+    "p50": 23.0,
+    "p90": 23.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 23.0,
+    "p50": 23.0,
+    "p90": 23.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 23.0,
+    "p50": 24.0,
+    "p90": 24.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 39.0,
+    "p50": 39.0,
+    "p90": 40.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.956,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.036,
+    "tip": 0.0,
+    "biz": 0.956,
+    "gold": 0.0,
+    "gift": 0.005,
+    "card": 0.003,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 2072,
+    "gold": 2568,
+    "lvl": 69,
+    "goal": 120,
+    "gift": 1820,
+    "card": 3468,
+    "full": 20
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 47,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 804,
+    "stars_out": 345,
+    "stars_left": 460,
+    "check": 0,
+    "biz_share": 0.594,
+    "tip_share": 0.014,
+    "card_share": 0.031
+   }
+  },
+  "none|strong|6": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 1.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.0,
+    "p90": 4.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 7.0,
+    "p50": 7.0,
+    "p90": 7.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 11.0,
+    "p50": 11.0,
+    "p90": 11.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 11.0,
+    "p50": 11.0,
+    "p90": 11.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 11.0,
+    "p50": 11.0,
+    "p90": 11.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 25.0,
+    "p50": 25.0,
+    "p90": 25.0
+   },
+   "all_riders": {
+    "n": 100,
+    "p10": 14.0,
+    "p50": 15.0,
+    "p90": 15.0
+   },
+   "done_100": {
+    "n": 100,
+    "p10": 25.0,
+    "p50": 25.0,
+    "p90": 25.0
+   },
+   "biz_share": 0.639,
+   "tip_share": 0.059,
+   "src": {
+    "ride": 0.278,
+    "tip": 0.059,
+    "biz": 0.639,
+    "gold": 0.0,
+    "gift": 0.009,
+    "card": 0.016,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 1044,
+    "gold": 559,
+    "lvl": 57,
+    "goal": 152,
+    "gift": 125,
+    "card": 494,
+    "full": 60
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 67,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 1201,
+    "stars_out": 357,
+    "stars_left": 844,
+    "check": 0,
+    "biz_share": 0.244,
+    "tip_share": 0.127,
+    "card_share": 0.033
+   }
+  },
+  "none|strong|8": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 1.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.0,
+    "p90": 4.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 7.0,
+    "p50": 7.0,
+    "p90": 7.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 11.0,
+    "p50": 11.0,
+    "p90": 11.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 11.0,
+    "p50": 11.0,
+    "p90": 11.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 11.0,
+    "p50": 11.0,
+    "p90": 11.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 25.0,
+    "p90": 25.0
+   },
+   "all_riders": {
+    "n": 100,
+    "p10": 14.0,
+    "p50": 14.0,
+    "p90": 15.0
+   },
+   "done_100": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 25.0,
+    "p90": 25.0
+   },
+   "biz_share": 0.669,
+   "tip_share": 0.054,
+   "src": {
+    "ride": 0.254,
+    "tip": 0.054,
+    "biz": 0.669,
+    "gold": 0.0,
+    "gift": 0.008,
+    "card": 0.014,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 1036,
+    "gold": 556,
+    "lvl": 57,
+    "goal": 152,
+    "gift": 124,
+    "card": 491,
+    "full": 60
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 67,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 1184,
+    "stars_out": 357,
+    "stars_left": 826,
+    "check": 0,
+    "biz_share": 0.26,
+    "tip_share": 0.124,
+    "card_share": 0.032
+   }
+  },
+  "none|strong|12": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 0.0,
+    "p50": 0.0,
+    "p90": 0.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 1.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.0,
+    "p90": 4.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 7.0,
+    "p50": 7.0,
+    "p90": 7.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 11.0,
+    "p50": 11.0,
+    "p90": 11.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 11.0,
+    "p50": 11.0,
+    "p90": 11.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 11.0,
+    "p50": 11.0,
+    "p90": 11.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 25.0,
+    "p90": 25.0
+   },
+   "all_riders": {
+    "n": 100,
+    "p10": 14.0,
+    "p50": 14.0,
+    "p90": 15.0
+   },
+   "done_100": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 25.0,
+    "p90": 25.0
+   },
+   "biz_share": 0.681,
+   "tip_share": 0.052,
+   "src": {
+    "ride": 0.245,
+    "tip": 0.052,
+    "biz": 0.681,
+    "gold": 0.0,
+    "gift": 0.008,
+    "card": 0.014,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 1030,
+    "gold": 552,
+    "lvl": 57,
+    "goal": 152,
+    "gift": 124,
+    "card": 489,
+    "full": 60
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 67,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 1177,
+    "stars_out": 357,
+    "stars_left": 819,
+    "check": 0,
+    "biz_share": 0.267,
+    "tip_share": 0.123,
+    "card_share": 0.032
+   }
+  }
+ },
+ "pick": {
+  "avg|order": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 1.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 5.0,
+    "p90": 5.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 10.0,
+    "p50": 10.0,
+    "p90": 10.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 16.0,
+    "p50": 17.0,
+    "p90": 17.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 25.0,
+    "p90": 25.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 25.0,
+    "p90": 25.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 25.0,
+    "p50": 25.0,
+    "p90": 26.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 41.0,
+    "p50": 41.0,
+    "p90": 42.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.925,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.063,
+    "tip": 0.0,
+    "biz": 0.925,
+    "gold": 0.0,
+    "gift": 0.007,
+    "card": 0.005,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 2076,
+    "gold": 2569,
+    "lvl": 69,
+    "goal": 120,
+    "gift": 1820,
+    "card": 3466,
+    "full": 20
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 45,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 852,
+    "stars_out": 342,
+    "stars_left": 510,
+    "check": 0,
+    "biz_share": 0.465,
+    "tip_share": 0.011,
+    "card_share": 0.033
+   }
+  },
+  "avg|smart": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 1.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.5,
+    "p90": 5.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 10.0,
+    "p50": 10.0,
+    "p90": 10.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 16.0,
+    "p50": 16.0,
+    "p90": 17.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 25.0,
+    "p90": 25.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 25.0,
+    "p90": 25.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 25.0,
+    "p50": 25.0,
+    "p90": 25.1
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 41.0,
+    "p50": 41.0,
+    "p90": 41.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.924,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.064,
+    "tip": 0.0,
+    "biz": 0.924,
+    "gold": 0.0,
+    "gift": 0.007,
+    "card": 0.005,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 2074,
+    "gold": 2567,
+    "lvl": 69,
+    "goal": 120,
+    "gift": 1820,
+    "card": 3463,
+    "full": 20
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 46,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 852,
+    "stars_out": 342,
+    "stars_left": 510,
+    "check": 0,
+    "biz_share": 0.463,
+    "tip_share": 0.015,
+    "card_share": 0.033
+   }
+  },
+  "avg|best": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 1.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.0,
+    "p90": 4.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 9.0,
+    "p50": 10.0,
+    "p90": 10.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 16.0,
+    "p50": 16.0,
+    "p90": 16.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 23.0,
+    "p50": 24.0,
+    "p90": 24.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 23.0,
+    "p50": 24.0,
+    "p90": 24.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 23.0,
+    "p50": 24.0,
+    "p90": 25.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 39.0,
+    "p50": 40.0,
+    "p90": 40.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.925,
+   "tip_share": 0.009,
+   "src": {
+    "ride": 0.054,
+    "tip": 0.009,
+    "biz": 0.925,
+    "gold": 0.0,
+    "gift": 0.007,
+    "card": 0.004,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 2613,
+    "gold": 2602,
+    "lvl": 72,
+    "goal": 104,
+    "gift": 1820,
+    "card": 3467,
+    "full": 0
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 46,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 833,
+    "stars_out": 342,
+    "stars_left": 490,
+    "check": 0,
+    "biz_share": 0.43,
+    "tip_share": 0.074,
+    "card_share": 0.031
+   }
+  },
+  "weak|order": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 3.0,
+    "p50": 3.0,
+    "p90": 4.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 12.0,
+    "p50": 12.0,
+    "p90": 12.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 22.0,
+    "p50": 23.0,
+    "p90": 23.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 37.0,
+    "p50": 37.0,
+    "p90": 38.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 55.0,
+    "p50": 56.0,
+    "p90": 57.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 55.0,
+    "p50": 56.0,
+    "p90": 57.0
+   },
+   "all_routes": {
+    "n": 0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 82.0,
+    "p50": 83.0,
+    "p90": 84.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.975,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.012,
+    "tip": 0.0,
+    "biz": 0.975,
+    "gold": 0.0,
+    "gift": 0.01,
+    "card": 0.003,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 0,
+    "gold": 0,
+    "lvl": 56,
+    "goal": 32,
+    "gift": 1820,
+    "card": 1732,
+    "full": 0
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 40,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 612,
+    "stars_out": 339,
+    "stars_left": 274,
+    "check": 0,
+    "biz_share": 0.796,
+    "tip_share": 0.001,
+    "card_share": 0.035
+   }
+  },
+  "weak|smart": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 3.0,
+    "p50": 3.0,
+    "p90": 3.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 12.0,
+    "p50": 12.0,
+    "p90": 12.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 22.0,
+    "p50": 23.0,
+    "p90": 23.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 37.0,
+    "p50": 37.0,
+    "p90": 38.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 55.0,
+    "p50": 56.0,
+    "p90": 57.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 55.0,
+    "p50": 56.0,
+    "p90": 57.0
+   },
+   "all_routes": {
+    "n": 0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 82.0,
+    "p50": 83.0,
+    "p90": 84.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.975,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.012,
+    "tip": 0.0,
+    "biz": 0.975,
+    "gold": 0.0,
+    "gift": 0.01,
+    "card": 0.003,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 0,
+    "gold": 0,
+    "lvl": 56,
+    "goal": 32,
+    "gift": 1820,
+    "card": 1733,
+    "full": 0
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 40,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 610,
+    "stars_out": 339,
+    "stars_left": 272,
+    "check": 0,
+    "biz_share": 0.795,
+    "tip_share": 0.003,
+    "card_share": 0.034
+   }
+  },
+  "weak|best": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 3.0,
+    "p50": 3.0,
+    "p90": 3.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 12.0,
+    "p50": 12.0,
+    "p90": 12.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 22.0,
+    "p50": 23.0,
+    "p90": 23.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 37.0,
+    "p50": 37.0,
+    "p90": 38.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 55.0,
+    "p50": 56.0,
+    "p90": 57.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 55.0,
+    "p50": 56.0,
+    "p90": 57.0
+   },
+   "all_routes": {
+    "n": 0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 81.0,
+    "p50": 82.0,
+    "p90": 83.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.975,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.012,
+    "tip": 0.0,
+    "biz": 0.975,
+    "gold": 0.0,
+    "gift": 0.01,
+    "card": 0.003,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 0,
+    "gold": 0,
+    "lvl": 56,
+    "goal": 32,
+    "gift": 1820,
+    "card": 1732,
+    "full": 0
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 39,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 610,
+    "stars_out": 339,
+    "stars_left": 272,
+    "check": 0,
+    "biz_share": 0.794,
+    "tip_share": 0.004,
+    "card_share": 0.034
+   }
+  },
+  "casual|order": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 5.0,
+    "p90": 5.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 17.0,
+    "p50": 18.0,
+    "p90": 18.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 34.0,
+    "p50": 35.0,
+    "p90": 37.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 56.0,
+    "p50": 57.0,
+    "p90": 58.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 82.0,
+    "p50": 84.0,
+    "p90": 86.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 83.0,
+    "p50": 84.0,
+    "p90": 86.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 84.0,
+    "p50": 87.0,
+    "p90": 91.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 125.0,
+    "p50": 127.0,
+    "p90": 129.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.93,
+   "tip_share": 0.001,
+   "src": {
+    "ride": 0.046,
+    "tip": 0.001,
+    "biz": 0.93,
+    "gold": 0.0,
+    "gift": 0.021,
+    "card": 0.003,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 462,
+    "gold": 546,
+    "lvl": 57,
+    "goal": 116,
+    "gift": 1820,
+    "card": 723,
+    "full": 15
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 31,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 965,
+    "stars_out": 330,
+    "stars_left": 634,
+    "check": 0,
+    "biz_share": 0.575,
+    "tip_share": 0.01,
+    "card_share": 0.023
+   }
+  },
+  "casual|smart": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 5.0,
+    "p90": 5.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 16.0,
+    "p50": 17.0,
+    "p90": 18.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 34.0,
+    "p50": 35.0,
+    "p90": 36.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 55.0,
+    "p50": 57.0,
+    "p90": 58.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 82.9,
+    "p50": 84.0,
+    "p90": 86.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 83.0,
+    "p50": 84.0,
+    "p90": 86.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 84.0,
+    "p50": 86.0,
+    "p90": 89.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 125.0,
+    "p50": 127.0,
+    "p90": 129.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.929,
+   "tip_share": 0.001,
+   "src": {
+    "ride": 0.046,
+    "tip": 0.001,
+    "biz": 0.929,
+    "gold": 0.0,
+    "gift": 0.021,
+    "card": 0.003,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 459,
+    "gold": 542,
+    "lvl": 57,
+    "goal": 119,
+    "gift": 1820,
+    "card": 721,
+    "full": 18
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 31,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 965,
+    "stars_out": 330,
+    "stars_left": 634,
+    "check": 0,
+    "biz_share": 0.577,
+    "tip_share": 0.011,
+    "card_share": 0.022
+   }
+  },
+  "casual|best": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.0,
+    "p90": 5.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 16.0,
+    "p50": 17.0,
+    "p90": 18.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 33.0,
+    "p50": 34.0,
+    "p90": 35.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 54.0,
+    "p50": 55.0,
+    "p90": 56.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 80.0,
+    "p50": 81.0,
+    "p90": 83.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 80.0,
+    "p50": 81.0,
+    "p90": 83.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 81.0,
+    "p50": 83.5,
+    "p90": 86.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 122.0,
+    "p50": 124.0,
+    "p90": 125.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.927,
+   "tip_share": 0.007,
+   "src": {
+    "ride": 0.042,
+    "tip": 0.007,
+    "biz": 0.927,
+    "gold": 0.0,
+    "gift": 0.021,
+    "card": 0.003,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 545,
+    "gold": 548,
+    "lvl": 57,
+    "goal": 104,
+    "gift": 1820,
+    "card": 726,
+    "full": 0
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 31,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 950,
+    "stars_out": 330,
+    "stars_left": 620,
+    "check": 0,
+    "biz_share": 0.548,
+    "tip_share": 0.051,
+    "card_share": 0.022
+   }
+  }
+ },
+ "skip": {
+  "never": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 1.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 5.0,
+    "p90": 5.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 10.0,
+    "p50": 10.0,
+    "p90": 11.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 17.0,
+    "p50": 17.0,
+    "p90": 17.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 25.0,
+    "p50": 25.0,
+    "p90": 26.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 25.0,
+    "p50": 25.0,
+    "p90": 26.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 25.0,
+    "p50": 26.0,
+    "p90": 26.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 42.0,
+    "p50": 42.0,
+    "p90": 43.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.924,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.064,
+    "tip": 0.0,
+    "biz": 0.924,
+    "gold": 0.0,
+    "gift": 0.007,
+    "card": 0.005,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 2075,
+    "gold": 2570,
+    "lvl": 69,
+    "goal": 120,
+    "gift": 1820,
+    "card": 3462,
+    "full": 20
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 0,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 876,
+    "stars_out": 305,
+    "stars_left": 570,
+    "check": 0,
+    "biz_share": 0.449,
+    "tip_share": 0.015,
+    "card_share": 0.034
+   }
+  },
+  "le3": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 1.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.5,
+    "p90": 5.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 10.0,
+    "p50": 10.0,
+    "p90": 10.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 16.0,
+    "p50": 16.0,
+    "p90": 17.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 25.0,
+    "p90": 25.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 24.0,
+    "p50": 25.0,
+    "p90": 25.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 25.0,
+    "p50": 25.0,
+    "p90": 25.1
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 41.0,
+    "p50": 41.0,
+    "p90": 41.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.924,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.064,
+    "tip": 0.0,
+    "biz": 0.924,
+    "gold": 0.0,
+    "gift": 0.007,
+    "card": 0.005,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 2074,
+    "gold": 2567,
+    "lvl": 69,
+    "goal": 120,
+    "gift": 1820,
+    "card": 3463,
+    "full": 20
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 46,
+    "crew": 0
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 852,
+    "stars_out": 342,
+    "stars_left": 510,
+    "check": 0,
+    "biz_share": 0.463,
+    "tip_share": 0.015,
+    "card_share": 0.033
+   }
+  },
+  "le10": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 1.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.0,
+    "p90": 4.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 9.0,
+    "p50": 9.0,
+    "p90": 9.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 15.0,
+    "p50": 15.0,
+    "p90": 16.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 23.0,
+    "p50": 23.0,
+    "p90": 23.1
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 23.0,
+    "p50": 23.0,
+    "p90": 24.0
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 23.0,
+    "p50": 23.0,
+    "p90": 24.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 32.0,
+    "p50": 32.0,
+    "p90": 33.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.925,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.063,
+    "tip": 0.0,
+    "biz": 0.925,
+    "gold": 0.0,
+    "gift": 0.007,
+    "card": 0.005,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 2073,
+    "gold": 2569,
+    "lvl": 69,
+    "goal": 120,
+    "gift": 1820,
+    "card": 3463,
+    "full": 20
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 147,
+    "crew": 70
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 804,
+    "stars_out": 490,
+    "stars_left": 314,
+    "check": 0,
+    "biz_share": 0.504,
+    "tip_share": 0.014,
+    "card_share": 0.03
+   }
+  },
+  "always": {
+   "arrive_cnx": {
+    "n": 100,
+    "p10": 1.0,
+    "p50": 1.0,
+    "p90": 1.0
+   },
+   "arrive_hkt": {
+    "n": 100,
+    "p10": 4.0,
+    "p50": 4.0,
+    "p90": 4.0
+   },
+   "arrive_usm": {
+    "n": 100,
+    "p10": 9.0,
+    "p50": 9.0,
+    "p90": 10.0
+   },
+   "arrive_kpg": {
+    "n": 100,
+    "p10": 15.0,
+    "p50": 15.0,
+    "p90": 16.0
+   },
+   "arrive_pty": {
+    "n": 100,
+    "p10": 23.0,
+    "p50": 23.0,
+    "p90": 23.0
+   },
+   "all_cities": {
+    "n": 100,
+    "p10": 23.0,
+    "p50": 23.0,
+    "p90": 23.1
+   },
+   "all_routes": {
+    "n": 100,
+    "p10": 23.0,
+    "p50": 23.0,
+    "p90": 24.0
+   },
+   "all_biz": {
+    "n": 100,
+    "p10": 31.0,
+    "p50": 32.0,
+    "p90": 32.0
+   },
+   "all_riders": {
+    "n": 0
+   },
+   "done_100": {
+    "n": 0
+   },
+   "biz_share": 0.925,
+   "tip_share": 0.0,
+   "src": {
+    "ride": 0.063,
+    "tip": 0.0,
+    "biz": 0.925,
+    "gold": 0.0,
+    "gift": 0.007,
+    "card": 0.005,
+    "grant": 0.0
+   },
+   "st_src": {
+    "ride": 2064,
+    "gold": 2567,
+    "lvl": 69,
+    "goal": 120,
+    "gift": 1820,
+    "card": 3468,
+    "full": 20
+   },
+   "st_use": {
+    "travel": 305,
+    "skip": 709,
+    "crew": 70
+   },
+   "max_ledger_err": 0,
+   "at_pty": {
+    "stars_in": 805,
+    "stars_out": 720,
+    "stars_left": 85,
+    "check": 0,
+    "biz_share": 0.506,
+    "tip_share": 0.014,
+    "card_share": 0.03
+   }
+  }
+ },
+ "first_hour": {
+  "weak|assumed": {
+   "5": {
+    "rides": 6.0,
+    "lvl": 2.0,
+    "wallet": 6605.0,
+    "stars": 10.0,
+    "biz": 2.0,
+    "biz_open": 1.0,
+    "riders_open": 7.0,
+    "riders_done": 0.0,
+    "sea": 0.0,
+    "cards": 0.0
+   },
+   "15": {
+    "rides": 18.0,
+    "lvl": 4.0,
+    "wallet": 36127.0,
+    "stars": 16.0,
+    "biz": 3.0,
+    "biz_open": 2.0,
+    "riders_open": 12.0,
+    "riders_done": 0.0,
+    "sea": 1.0,
+    "cards": 0.0
+   },
+   "30": {
+    "rides": 37.0,
+    "lvl": 6.0,
+    "wallet": 54887.0,
+    "stars": 31.0,
+    "biz": 5.0,
+    "biz_open": 3.0,
+    "riders_open": 13.0,
+    "riders_done": 0.0,
+    "sea": 1.0,
+    "cards": 0.0
+   },
+   "60": {
+    "rides": 74.0,
+    "lvl": 7.0,
+    "wallet": 374741.5,
+    "stars": 61.0,
+    "biz": 5.0,
+    "biz_open": 3.0,
+    "riders_open": 13.0,
+    "riders_done": 0.0,
+    "sea": 1.0,
+    "cards": 0.0
+   }
+  },
+  "weak|none": {
+   "5": {
+    "rides": 6.0,
+    "lvl": 2.0,
+    "wallet": 19814.5,
+    "stars": 10.0,
+    "biz": 1.0,
+    "biz_open": 1.0,
+    "riders_open": 7.0,
+    "riders_done": 0.0,
+    "sea": 0.0,
+    "cards": 0.0
+   },
+   "15": {
+    "rides": 18.0,
+    "lvl": 4.0,
+    "wallet": 30781.0,
+    "stars": 19.0,
+    "biz": 2.0,
+    "biz_open": 1.0,
+    "riders_open": 12.0,
+    "riders_done": 0.0,
+    "sea": 1.0,
+    "cards": 0.0
+   },
+   "30": {
+    "rides": 37.0,
+    "lvl": 6.0,
+    "wallet": 24816.5,
+    "stars": 31.0,
+    "biz": 4.0,
+    "biz_open": 3.0,
+    "riders_open": 13.0,
+    "riders_done": 0.0,
+    "sea": 1.0,
+    "cards": 0.0
+   },
+   "60": {
+    "rides": 74.0,
+    "lvl": 7.0,
+    "wallet": 88643.0,
+    "stars": 61.0,
+    "biz": 5.0,
+    "biz_open": 3.0,
+    "riders_open": 13.0,
+    "riders_done": 0.0,
+    "sea": 1.0,
+    "cards": 0.0
+   }
+  },
+  "avg|assumed": {
+   "5": {
+    "rides": 3.0,
+    "lvl": 3.0,
+    "wallet": 19657.0,
+    "stars": 16.0,
+    "biz": 2.0,
+    "biz_open": 1.0,
+    "riders_open": 10.0,
+    "riders_done": 2.0,
+    "sea": 0.72,
+    "cards": 0.0
+   },
+   "15": {
+    "rides": 8.0,
+    "lvl": 4.0,
+    "wallet": 75185.0,
+    "stars": 21.5,
+    "biz": 3.0,
+    "biz_open": 2.0,
+    "riders_open": 12.0,
+    "riders_done": 4.0,
+    "sea": 1.0,
+    "cards": 0.0
+   },
+   "30": {
+    "rides": 15.0,
+    "lvl": 6.0,
+    "wallet": 77996.5,
+    "stars": 36.0,
+    "biz": 5.0,
+    "biz_open": 3.0,
+    "riders_open": 13.0,
+    "riders_done": 6.0,
+    "sea": 1.0,
+    "cards": 0.0
+   },
+   "60": {
+    "rides": 30.0,
+    "lvl": 8.0,
+    "wallet": 353363.5,
+    "stars": 60.0,
+    "biz": 5.0,
+    "biz_open": 3.0,
+    "riders_open": 13.0,
+    "riders_done": 8.0,
+    "sea": 1.0,
+    "cards": 0.0
+   }
+  },
+  "avg|none": {
+   "5": {
+    "rides": 3.0,
+    "lvl": 3.0,
+    "wallet": 42702.5,
+    "stars": 16.0,
+    "biz": 2.0,
+    "biz_open": 1.0,
+    "riders_open": 10.0,
+    "riders_done": 2.0,
+    "sea": 0.72,
+    "cards": 0.0
+   },
+   "15": {
+    "rides": 8.0,
+    "lvl": 4.0,
+    "wallet": 115723.0,
+    "stars": 21.0,
+    "biz": 3.0,
+    "biz_open": 2.0,
+    "riders_open": 12.0,
+    "riders_done": 4.0,
+    "sea": 1.0,
+    "cards": 0.0
+   },
+   "30": {
+    "rides": 15.0,
+    "lvl": 6.0,
+    "wallet": 185075.5,
+    "stars": 36.0,
+    "biz": 5.0,
+    "biz_open": 3.0,
+    "riders_open": 13.0,
+    "riders_done": 6.0,
+    "sea": 1.0,
+    "cards": 0.0
+   },
+   "60": {
+    "rides": 30.0,
+    "lvl": 8.0,
+    "wallet": 510172.5,
+    "stars": 60.0,
+    "biz": 5.0,
+    "biz_open": 3.0,
+    "riders_open": 13.0,
+    "riders_done": 8.0,
+    "sea": 1.0,
+    "cards": 0.0
+   }
+  },
+  "strong|assumed": {
+   "5": {
+    "rides": 3.0,
+    "lvl": 3.0,
+    "wallet": 65536.5,
+    "stars": 24.0,
+    "biz": 2.0,
+    "biz_open": 1.0,
+    "riders_open": 10.0,
+    "riders_done": 3.0,
+    "sea": 1.0,
+    "cards": 0.0
+   },
+   "15": {
+    "rides": 7.0,
+    "lvl": 5.0,
+    "wallet": 153966.0,
+    "stars": 35.0,
+    "biz": 3.0,
+    "biz_open": 2.0,
+    "riders_open": 13.0,
+    "riders_done": 6.0,
+    "sea": 1.0,
+    "cards": 0.0
+   },
+   "30": {
+    "rides": 14.0,
+    "lvl": 7.0,
+    "wallet": 266699.0,
+    "stars": 53.0,
+    "biz": 5.0,
+    "biz_open": 3.0,
+    "riders_open": 13.0,
+    "riders_done": 10.0,
+    "sea": 1.0,
+    "cards": 0.0
+   },
+   "60": {
+    "rides": 27.0,
+    "lvl": 9.0,
+    "wallet": 756223.0,
+    "stars": 97.0,
+    "biz": 5.0,
+    "biz_open": 3.0,
+    "riders_open": 13.0,
+    "riders_done": 12.0,
+    "sea": 1.0,
+    "cards": 0.0
+   }
+  },
+  "strong|none": {
+   "5": {
+    "rides": 3.0,
+    "lvl": 3.0,
+    "wallet": 100799.5,
+    "stars": 24.0,
+    "biz": 2.0,
+    "biz_open": 1.0,
+    "riders_open": 10.0,
+    "riders_done": 3.0,
+    "sea": 1.0,
+    "cards": 0.0
+   },
+   "15": {
+    "rides": 7.0,
+    "lvl": 5.0,
+    "wallet": 228902.5,
+    "stars": 35.0,
+    "biz": 3.0,
+    "biz_open": 2.0,
+    "riders_open": 13.0,
+    "riders_done": 6.0,
+    "sea": 1.0,
+    "cards": 0.0
+   },
+   "30": {
+    "rides": 14.0,
+    "lvl": 7.0,
+    "wallet": 395806.5,
+    "stars": 53.0,
+    "biz": 5.0,
+    "biz_open": 3.0,
+    "riders_open": 13.0,
+    "riders_done": 10.0,
+    "sea": 1.0,
+    "cards": 0.0
+   },
+   "60": {
+    "rides": 27.0,
+    "lvl": 9.0,
+    "wallet": 955253.0,
+    "stars": 97.0,
+    "biz": 5.0,
+    "biz_open": 3.0,
+    "riders_open": 13.0,
+    "riders_done": 12.0,
+    "sea": 1.0,
+    "cards": 0.0
+   }
+  }
+ }
+}
