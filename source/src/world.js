@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import * as T from './textures.js';
 import { M, M as MAT, makeFacadeBuilding, FACADES, makeBuilding, makeFurniture, makeTower, makeViaduct, makeTrain, makeLandmark, makePedestrian, makeElephant, SHOP_TYPES, FLAG_GEO, FLAG_BASE } from './models.js';
 import { rv, pick, Builder } from './util.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { clone as skClone } from 'three/addons/utils/SkeletonUtils.js';
 import { fitModel } from './models.js';
 
@@ -275,16 +276,19 @@ export class World {
       const rw = ROAD_HALF * 2 + 0.6;
       this.trailRoadTex = set(this.trailRoadMat, opts.ground, 1, LEN / rw);
       const nm = opts.ground && T.reliefMaps(this.trailRoadTex, { strength: 3, rough: [0.85, 1] }); if (nm) { nm.normal.repeat.copy(this.trailRoadTex.repeat); nm.normal.wrapS = nm.normal.wrapT = THREE.RepeatWrapping; this.trailRoadMat.normalMap = nm.normal; this.trailRoadMat.normalScale = new THREE.Vector2(1, 1); this.trailRoadMat.needsUpdate = true; }
-      this.trailSideTex = set(this.trailSideMat, opts.side, 60 / 6, LEN / 6);
-      this.trailVergeTex = this.trailVergeMats.map((m) => set(m, opts.side, 1.8 / 6, LEN / 6));
-      this.trailWalls = (opts.walls || []).map((t) => { t.colorSpace = THREE.SRGBColorSpace; return { mat: new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.9 }), far: new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 1, color: 0x9fb8a8 }), ar: t.image.width / t.image.height }; });
+      const st = kind === 'market' ? rw : 6; // the market floor: same slabs everywhere, no edge between the aisle and the stalls
+      this.trailSideTex = set(this.trailSideMat, opts.side, 60 / st, LEN / st);
+      this.trailVergeTex = this.trailVergeMats.map((m) => set(m, opts.side, 1.8 / st, LEN / st));
+      this.trailWalls = (opts.walls || []).map((t) => { t.colorSpace = THREE.SRGBColorSpace; return { mat: new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.9 }), far: new THREE.MeshStandardMaterial({ map: t, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 1, color: kind === 'market' ? 0x8f80a8 : 0x9fb8a8 }), ar: t.image.width / t.image.height }; });
       this.trailOpts = opts;
-      this.far.material.color.set(kind === 'forest' ? 0x3f6a2e : 0xf1dcae);
+      this.far.material.color.set(kind === 'forest' ? 0x3f6a2e : kind === 'market' ? 0x2a2230 : 0xf1dcae);
+      if (kind === 'market') this.marketKit(opts);
+      const dim = kind === 'market' ? 0x9a8e8a : 0xffffff; this.trailRoadMat.color.set(dim); this.trailSideMat.color.set(dim); for (const m of this.trailVergeMats) m.color.set(dim); // the market floor at night
     } else if (this.far) this.far.material.color.set(0xcfc2a5);
-    const forest = kind === 'forest', beach = kind === 'beach';
+    const forest = kind === 'forest', beach = kind === 'beach', market = kind === 'market';
     if (this.trailParts) {
       this.trailRoad.visible = !!kind; for (const m of this.trailSides) m.visible = !!kind; for (const m of this.trailVerges) m.visible = !!kind;
-      this.trailSides[0].visible = forest; // on the beach the sea side is water past a strip of sand
+      this.trailSides[0].visible = forest || market; // on the beach the sea side is water past a strip of sand
       this.beachStrip.visible = beach; this.beachSurf.visible = beach;
     }
     if (beach) { this.makeSeaMesh && !this.seaMesh && this.makeSeaMesh(); const U = this.seaMat.uniforms; U.uShallow.value.set(0x2fd0c8); U.uDeep.value.set(0x0a86a8); U.uSky.value.set(0xffc8a0); U.uFar.value.set(0x6cc0d0); }
@@ -292,7 +296,7 @@ export class World {
     this.roadMesh.visible = !kind && !this.sea;
     for (const m of this.landParts) m.visible = !kind && !this.sea;
     this.trainTimer = kind || this.sea || !this.viaduct ? 1e9 : 4; if (kind) { this.trainV = 0; this.train.position.z = -400; }
-    for (const w of this.walkers) { w.visible = !forest && !this.sea && !(this.lowDetail && this.walkers.indexOf(w) >= 4); if (beach) w.position.x = 4.9 + rv() * 4; }
+    for (const w of this.walkers) { w.visible = !forest && !this.sea && !(this.lowDetail && this.walkers.indexOf(w) >= 4); if (beach) w.position.x = 4.9 + rv() * 4; if (market) w.position.x = w.userData.side * (3.75 + rv() * 0.3); }
     for (const e of this.elephants) e.visible = !beach && !this.sea;
     for (const s of this.segments) this.dress(s, Math.floor(rv() * 2));
   }
@@ -346,6 +350,91 @@ export class World {
     for (let k = 0; k < 2; k++) { const z = -k * 12 - 4; const t = new THREE.Mesh(G.torch, Mt.wood); t.position.set(4.6, 0.8, z); g.add(t); const f = new THREE.Mesh(G.flame, Mt.flame); f.position.set(4.6, 1.75, z); g.add(f); }
     // out in the shallows: over-water villas on stilts
     if (O.villa && rv() < 0.35) { const v = O.villa.clone(); v.position.set(-(16 + rv() * 10), -0.25, -6 - rv() * 12); v.rotation.y = Math.PI / 2; g.add(v); }
+  }
+  // the night market's kit: striped canopy cloths, the stall displays (painted goods), shared geometry
+  marketKit(opts) {
+    if (this.mk) return;
+    const K = this.mk = {};
+    const stripes = [['#e8343b', '#fff4e0'], ['#2f80ed', '#fff4e0'], ['#f2b705', '#e8343b'], ['#2fa84f', '#fff4e0'], ['#9b51e0', '#ffd23f'], ['#ff7a29', '#fff4e0']];
+    K.tarps = stripes.map(([a, b]) => {
+      const c = document.createElement('canvas'); c.width = 128; c.height = 64; const x = c.getContext('2d');
+      for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? b : a; x.fillRect(i * 16, 0, 16, 64); }
+      x.fillStyle = 'rgba(0,0,0,0.12)'; x.fillRect(0, 56, 128, 8);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+      return new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, side: THREE.DoubleSide, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.28 }); // lit from the bulbs under it
+    });
+    K.goods = (opts.goods || []).map((t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return new THREE.MeshStandardMaterial({ map: t, roughness: 0.8, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.45 }); });
+    K.trays = (opts.goods || []).map((t0) => { const t = t0.clone(); t.repeat.set(1, 0.42); t.offset.set(0, 0.04); t.needsUpdate = true; return new THREE.MeshStandardMaterial({ map: t, roughness: 0.8, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.5 }); });
+    K.plane = new THREE.PlaneGeometry(1, 1);
+    K.box = new THREE.BoxGeometry(1, 1, 1);
+    K.pole = new THREE.CylinderGeometry(0.035, 0.035, 1, 5);
+    K.bulb = new THREE.SphereGeometry(1, 6, 4);
+    K.lantern = new THREE.SphereGeometry(1, 10, 8);
+    K.flag = new THREE.ConeGeometry(0.16, 0.34, 3); K.flag.rotateX(Math.PI); K.flag.scale(1, 1, 0.12);
+    K.m4 = new THREE.Matrix4(); K.q = new THREE.Quaternion(); K.e = new THREE.Euler();
+    if (!this.litMat) this.litMat = new THREE.MeshBasicMaterial({ vertexColors: true });
+  }
+  dressMarket(s) {
+    const g = s.group, O = this.trailOpts || {}, K = this.mk; if (!K) return;
+    const lit = new Builder(), wood = new Builder(), byMat = new Map();
+    const put = (mat, w, h, pos, rot) => { // a textured plane, merged with the others of the same material
+      const geo = K.plane.clone(); K.e.set(rot[0], rot[1], rot[2], rot[3] || 'XYZ'); K.m4.compose(new THREE.Vector3(...pos), K.q.setFromEuler(K.e), new THREE.Vector3(w, h, 1)); geo.applyMatrix4(K.m4);
+      (byMat.get(mat) || byMat.set(mat, []).get(mat)).push(geo);
+    };
+    const WARM = [0xffe6a0, 0xffd27a, 0xffb85c, 0xfff2c8], PARTY = [0xff5ad0, 0x40e0ff, 0xffe14d, 0x8aff6a, 0xff8a3a];
+    const CLOTH = [0xc0392b, 0x2f5fb3, 0xd4a017, 0x2e8b57, 0x8e44ad, 0xd35400];
+    for (const side of [-1, 1]) {
+      const ry = -side * Math.PI / 2; // a plane turned to face the aisle
+      for (let k = 0; k < 8; k++) {
+        const zc = -1.5 - k * 3, W = 2.8;
+        if (k === 3 && rv() < 0.55 && (O.stools || O.crates)) { // now and then a gap in the stalls: plastic tables where people eat, crates of fruit
+          const src = rv() < 0.6 ? O.stools : O.crates; if (src) { const p = src.clone(); p.position.set(side * 5.2, 0, zc); p.rotation.y = rv() * 6.28; g.add(p); }
+          for (let b = 0; b < 6; b++) { const u = b / 5; lit.add(K.bulb.clone(), pick(WARM), { pos: [side * 4.1, 2.9 - Math.sin(u * Math.PI) * 0.25, zc - W / 2 + u * W], scale: 0.06 }); }
+          continue;
+        }
+        const gi = K.goods.length ? Math.floor(rv() * K.goods.length) : -1;
+        // frame: four poles
+        for (const dz of [-W / 2 + 0.06, W / 2 - 0.06]) for (const xx of [4.2, 6.3]) wood.add(K.pole.clone(), 0x7d7d84, { pos: [side * xx, xx < 5 ? 1.25 : 1.45, zc + dz], scale: [1, xx < 5 ? 2.5 : 2.9, 1] });
+        // the table: a cloth-covered counter at the aisle, its goods laid out on a sloping tray
+        wood.add(K.box.clone(), pick(CLOTH), { pos: [side * 4.75, 0.42, zc], scale: [0.85, 0.84, W - 0.25], jitter: 0.15 });
+        wood.add(K.box.clone(), 0xf2ead8, { pos: [side * 4.36, 0.8, zc], scale: [0.04, 0.08, W - 0.25] }); // the counter's edge strip
+        if (gi >= 0) {
+          put(K.trays[gi], W - 0.35, 0.85, [side * 4.8, 1.02, zc], [0, ry, side * -0.95, 'ZYX']);
+          put(K.goods[gi], W - 0.15, W - 0.4, [side * 6.28, 0.1 + (W - 0.4) / 2, zc], [0, ry, 0]); // the back of the stall: the full painted display
+          if (gi === 0) s.steam.push(new THREE.Vector3(side * 4.8, 1.3, zc)); // smoke off the grill
+        }
+        // the canopy: a striped cloth sloping down toward the aisle, with a hanging skirt at the front
+        const tm = pick(K.tarps);
+        put(tm, W + 0.1, 2.5, [side * 5.2, 2.78, zc], [0, ry, side * -(Math.PI / 2 - 0.2), 'ZYX']);
+        put(tm, W + 0.1, 0.32, [side * 3.98, 2.38, zc], [0, ry, 0]);
+        // bulbs under the front edge of the canopy
+        for (let b = 0; b < 5; b++) lit.add(K.bulb.clone(), pick(WARM), { pos: [side * 4.1, 2.2, zc - W / 2 + (b + 0.5) * W / 5], scale: 0.065 });
+        if (rv() < 0.35) wood.add(K.lantern.clone(), rv() < 0.5 ? 0xd8321e : 0xe08a10, { pos: [side * 4.3, 1.95, zc + (rv() - 0.5) * 1.6], scale: [0.17, 0.21, 0.17] });
+      }
+      // across a back aisle: a second row of stalls (painted), and a dimmer third row further out
+      if (this.trailWalls && this.trailWalls.length) {
+        const Wl = pick(this.trailWalls), m = new THREE.Mesh(this.wallGeo, Wl.mat); m.scale.set(SEG_L * 1.02, SEG_L * 1.02 / Wl.ar, 1); m.position.set(side * 9.6, 0, -SEG_L / 2); m.rotation.y = ry; if (rv() < 0.5) m.scale.x *= -1; g.add(m);
+        const W2 = pick(this.trailWalls), f = new THREE.Mesh(this.wallGeo, W2.far); f.scale.set(SEG_L * 1.6, SEG_L * 1.6 / W2.ar, 1); f.position.set(side * 15, 0, -SEG_L / 2); f.rotation.y = ry; g.add(f);
+      }
+      // the back aisle's string of bulbs
+      for (let b = 0; b < 12; b++) { const u = b / 11; lit.add(K.bulb.clone(), pick(WARM), { pos: [side * 8, 3.7 - Math.sin(u * Math.PI) * 0.4, -u * SEG_L], scale: 0.07 }); }
+    }
+    // over the aisle: strings of warm bulbs zig-zagging from canopy to canopy, a line of flags, paper lanterns
+    for (let k = 0; k < 4; k++) {
+      const z0 = -k * 6 - 0.5, z1 = z0 - 3, party = rv() < 0.3;
+      for (let b = 0; b <= 16; b++) { const u = b / 16, x = -4.2 + 8.4 * u, y = 4.35 - Math.sin(u * Math.PI) * 0.45; lit.add(K.bulb.clone(), party ? PARTY[b % PARTY.length] : pick(WARM), { pos: [x, y, z0 + (z1 - z0) * u], scale: 0.075 }); }
+    }
+    { const z = -rv() * SEG_L; for (let b = 0; b <= 18; b++) { const u = b / 18, x = -4.2 + 8.4 * u, y = 4.75 - Math.sin(u * Math.PI) * 0.35; wood.add(K.flag.clone(), PARTY[b % PARTY.length], { pos: [x, y - 0.17, z] }); } }
+    for (let k = 0; k < 4; k++) { // paper lanterns hang along the canopy edges, high over the walkers, never in the middle of the view
+      const sd = k % 2 ? 1 : -1, x = sd * (3.2 + rv() * 0.6), z = -k * 6 - rv() * 4, c = rv() < 0.6 ? 0xd8321e : rv() < 0.5 ? 0xe08a10 : 0xc8287a;
+      wood.add(K.lantern.clone(), c, { pos: [x, 3.55, z], scale: [0.2, 0.25, 0.2] });
+      wood.add(K.box.clone(), 0xd4a017, { pos: [x, 3.83, z], scale: [0.16, 0.05, 0.16] });
+      wood.add(K.box.clone(), 0xd4a017, { pos: [x, 3.27, z], scale: [0.14, 0.05, 0.14] });
+      wood.add(K.box.clone(), 0x3a2a20, { pos: [x, 4.1, z], scale: [0.02, 0.5, 0.02] });
+      lit.add(K.bulb.clone(), 0xffd27a, { pos: [x - sd * 0.2, 3.5, z], scale: 0.05 }); // the candle glowing through the paper
+    }
+    for (const [mat, list] of byMat) { const mesh = new THREE.Mesh(mergeGeometries(list, false), mat); g.add(mesh); }
+    g.add(lit.build(this.litMat)); g.add(wood.build(MAT.vc, { cast: false }));
   }
   propShadow(g, x, z, r) { // a soft shade on the tiles under a tree or planter
     if (!this.propShadowMat) { this.propShadowMat = new THREE.MeshBasicMaterial({ map: T.contactShadowTexture(), transparent: true, depthWrite: false, opacity: 0.7 }); this.propShadowGeo = new THREE.PlaneGeometry(1, 1); this.propShadowGeo.rotateX(-Math.PI / 2); }
@@ -609,6 +698,7 @@ export class World {
     s.steam = []; s.sevens = [];
     if (this.trail === 'forest') { this.dressForest(s); s.flags = []; return; }
     if (this.trail === 'beach') { this.dressBeach(s); s.flags = []; return; }
+    if (this.trail === 'market') { this.dressMarket(s); s.flags = []; return; }
     if (this.sea) { if (this.seaStyle === 'canal') this.dressCanal(s); else if (this.seaStyle === 'jungle') this.dressJungle(s); else if (this.seaStyle === 'isles') this.dressIsles(s); else if (/^(beach|party|marina)$/.test(this.seaStyle)) this.dressShore(s); else this.dressSea(s); s.flags = []; return; }
     for (const side of [-1, 1]) {
       for (let k = 0; k < 2; k++) {
@@ -750,7 +840,7 @@ export class World {
       const u = p.userData;
       p.position.z += dz + u.v * dt * -1;
       if (!u.ai) p.position.y = 0.15 + Math.abs(Math.sin(this.time * 6 + u.phase)) * 0.05;
-      if (p.position.z > 14) { p.position.z -= 160; p.position.x = this.trail === 'beach' ? 4.9 + Math.random() * 4 : u.side * (4.6 + Math.random() * 1.4); }
+      if (p.position.z > 14) { p.position.z -= 160; p.position.x = this.trail === 'beach' ? 4.9 + Math.random() * 4 : this.trail === 'market' ? u.side * (3.75 + Math.random() * 0.3) : u.side * (4.6 + Math.random() * 1.4); }
       if (p.position.z < -150) p.position.z += 160;
     }
     if (this.mixers) for (const m of this.mixers) m.update(dt);

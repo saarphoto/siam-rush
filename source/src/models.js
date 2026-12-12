@@ -609,6 +609,7 @@ export function makeBridge(city) {
     kpg: { deck: 0x2a2a3a, side: 0x1f1f2c, stripe: 0xff3fd0, rail: 0x3fffd0, pillar: 0x2a2a3a, text: 'HAAD RIN · FULL MOON' },
     usm: { deck: 0xe8d6b0, side: 0xd4c098, stripe: 0xff7a59, rail: 0x8a5a2e, pillar: 0xe0cfa6, text: 'CHAWENG BEACH' },
     hkt: { deck: 0xf2f2ee, side: 0xe4e4de, stripe: 0x14c1b8, rail: 0x14c1b8, pillar: 0xe9e9e4, text: 'PATONG BEACH →' },
+    market: { deck: 0x8a1f2a, side: 0x6a1820, stripe: 0xffc928, rail: 0xffc928, pillar: 0x7a2a2a, text: 'THONG SALA NIGHT MARKET' },
     forest: { deck: 0x6b4a2c, side: 0x5a3c22, stripe: 0x3f7a2e, rail: 0xc8a878, pillar: 0x5e4630, text: '' },
     hktsea: { deck: 0x9a6a3c, side: 0x7a5230, stripe: 0x14c1b8, rail: 0xf2e2c0, pillar: 0x6b4a2c, text: 'PHANG NGA BAY' },
   }[city] || null;

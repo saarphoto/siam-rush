@@ -550,7 +550,7 @@ export class Game {
       bkksea: { id: 'waves', title: '🛶 השוק הצף!', name: 'סירות של מוכרות פירות חוצות את התעלה · עבור ביניהן בלי לגעת ותקבל בונוס' },
       cnxsea: { id: 'waves', title: '🐘 פילים בנהר!', name: 'פילים חוצים את הנהר · עבור ביניהם בלי לגעת ותקבל בונוס' },
       pty: { id: 'fireworks', title: '🎆 פסטיבל הזיקוקים!', name: 'זיקוק שמהבהב על הכביש עומד להתפוצץ. צא מהנתיב שלו' },
-      kpg: { id: 'party', title: '🌕 מסיבת ירח מלא!', name: 'חבלי אש חוסמים נתיבים. עבור בלי לגעת ותקבל בונוס' },
+      kpg: { id: 'party', title: '🔥 מופע אש בשוק!', name: 'רקדני אש חוסמים נתיבים. עבור בלי לגעת ותקבל בונוס' },
       usm: { id: 'coco', title: '🥥 קוקוסים נופלים!', name: 'צל עגול על החול = קוקוס שעומד ליפול. צא מהצל' },
     }[this.cityId || 'bkk'];
     this.cityEvent = ev ? { ...ev, from: LEVEL.length * (0.36 + r() * 0.2), len: 560, n: 0, shown: false, done: false, hits0: 0 } : null;
@@ -735,7 +735,7 @@ export class Game {
       const bz = rz - 1.4 - RAMP_T * vEst * 0.42;
       const para = this.sea && this.seaAttr && this.seaAttr.para;
       // the parasail flies right over the trap ramp's lane: you only hit it if you jump into it, never from a lane away
-      const br = para ? this.makeParasail() : makeBridge(this.trail === 'forest' ? 'forest' : this.cityId || 'bkk'); br.position.set(para ? LANES[trap] : 0, 0, bz); this.scene.add(br);
+      const br = para ? this.makeParasail() : makeBridge(this.trail === 'forest' || this.trail === 'market' ? this.trail : this.cityId || 'bkk'); br.position.set(para ? LANES[trap] : 0, 0, bz); this.scene.add(br);
       this.decor.push({ group: br }); this.bridges.push({ group: br, hit: false, warned: false, x: para ? LANES[trap] : null });
       // clear any coin trail leading up to the bridge (left over from the row before): choose the lane by eye
       for (const c of this.coins) if (c.active && c.z > z - 4 && c.z < z + 40) { c.active = false; if (this.coinsSpawned > 0) this.coinsSpawned--; }

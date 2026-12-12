@@ -327,14 +327,18 @@ async function boot() {
       rot: { buggy: Math.PI * 0.5, wokcart: 0, floats: 0 },
       props: { palm: [['@palm']], tree: [['@palm'], ['@tree']], pot: [['@palm']] },
     },
+    // Koh Phangan: the Thong Sala night market by scooter: stalls and canopies close on both sides, string lights over the aisle, shoppers walking
     kpg: {
-      noPlate: true,
+      trail: 'market', street: 'שוק הלילה בתונג סלה', noPlate: true,
       len: { moto: 2.8 }, vlen: 2.8, // a scooter is shorter than a tuk-tuk: player and traffic at the same size
-      gate: { en: 'HAAD RIN', th: 'หาดริ้น' }, file: 'assets/city_kpg.js', facades: CITY_FACADES.kpg,
+      gate: { en: 'THONG SALA MARKET', th: 'ตลาดท้องศาลา' }, file: ['assets/city_kpg.js', 'assets/city_kpgmarket.js'], facades: [],
       vehicle: 'moto',
-      obstacles: { taxi: 'moto', tuktuk: 'moto', cart: 'bcart', vendor: 'bcart', chair: 'speakers' },
-      rot: { moto: Math.PI * 0.5, bcart: 0, speakers: 0 },
+      beachFolk: true, // in the market most traffic is people walking, plus a few scooters
+      obstacles: { taxi: 'moto', tuktuk: 'moto', scooter: 'moto', cart: 'foodcart', vendor: 'foodcart', workzone: 'foodcart', chair: 'foodcart', coconuts: 'crates', luggage: 'crates', lowbarrier: 'stools', mangoes: 'crates', durian: 'crates', cones: 'crates' }, // anything you must steer around is a tall food cart; the plastic table and the fruit crates are knee-high, to jump
+      rot: { moto: Math.PI * 0.5, foodcart: Math.PI * 0.5, stools: 0, crates: Math.PI * 0.5 },
       props: { palm: [['@palm']], tree: [['@palm'], ['@tree']], pot: [['@palm']] },
+      trailTex: { ground: 'market_floor', side: 'market_floor', walls: ['mwall1', 'mwall2'], goods: ['gd_grill', 'gd_fruit', 'gd_sweet', 'gd_cloth'] },
+      trailProps: { stools: ['stools', 0.95], crates: ['crates', 0.8], foodcart: ['foodcart', 2.1] },
     },
     // Koh Samui: a quad bike along the sand, the sea on one side and the beach bars on the other
     usm: {
@@ -443,7 +447,7 @@ async function boot() {
     const [, parts, trailTex] = await Promise.all([
       Promise.all(art.facades.map((f) => loadTex('assets/fa_' + f.key + '.webp').then((t) => { if (t) setFacadeTexture(f.key, t); }))),
       Promise.all([].concat(art.file).map(loadFile)),
-      art.trail ? Promise.all([tt.ground, tt.side, ...(tt.walls || [])].map((k) => loadTex('assets/' + k + '.webp'))).then(([ground, side, ...walls]) => ({ ground, side, walls: walls.filter(Boolean) })) : null,
+      art.trail ? Promise.all([tt.ground, tt.side, ...(tt.walls || []), ...(tt.goods || [])].map((k) => loadTex('assets/' + k + '.webp'))).then(([ground, side, ...rest]) => { const nw = (tt.walls || []).length; return { ground, side, walls: rest.slice(0, nw).filter(Boolean), goods: rest.slice(nw).filter(Boolean) }; }) : null,
     ]);
     const glbs = Object.assign({}, ...parts);
     const props = {};

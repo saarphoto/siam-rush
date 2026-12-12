@@ -14,6 +14,7 @@ export const TOD = {
 TOD.sea = { ...TOD.day, hs: C(0xd6f2ff), hg: C(0x7fd0d8), fog: C(0x58aed2), near: 55, far: 200, tint: C(0xffffff) }; // Phang Nga Bay: a sea-blue haze that melts into the painted horizon
 TOD.party = { top: C(0x0a0630), mid: C(0x3a1260), bot: C(0x9a2a8a), sun: C(0xd0a0ff), sunI: 0.55, sunDir: new THREE.Vector3(-6, 14, 8), hs: C(0xff6ad8), hg: C(0x20c8d0), hI: 0.75, fog: C(0x3a1650), near: 28, far: 145, exp: 1.3, night: 1, tint: C(0x9a5ad0) }; // full moon party: neon pink and cyan light
 TOD.forest = { ...TOD.day, top: C(0x3a8ad8), mid: C(0xa8d8c0), bot: C(0xf4f0c8), sun: C(0xfff0c0), sunI: 2.5, hs: C(0xe0f4d0), hg: C(0x5a7a32), hI: 1.25, fog: C(0xc4d8a8), near: 30, far: 150, tint: C(0xf6ffe6) }; // jungle trail: a soft green-gold morning mist
+TOD.market = { top: C(0x070b2a), mid: C(0x1c2260), bot: C(0x5a3a6e), sun: C(0xffc890), sunI: 0.55, sunDir: new THREE.Vector3(-4, 14, 6), hs: C(0xffcf9a), hg: C(0x4a3238), hI: 0.95, fog: C(0x2b1e3c), near: 26, far: 115, exp: 1.12, night: 0.9, tint: C(0x6a5aa0) }; // night market: warm bulb light under a dark sky
 export const STAGE_TOD = ['day', 'day', 'golden', 'sunset', 'night', 'night'];
 
 export class Atmosphere {

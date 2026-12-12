@@ -233,7 +233,7 @@ export const CITIES = [
     spots: { shake: [0.27, 0.81], massage: [0.71, 0.47], stay: [0.22, 0.26], attr: [0.71, 0.7] }, sprites: true, travel: { kind: 'טיסה', icon: '✈️', baht: 2000000, stars: 40 }, biz: { shake: { icon: '🥞', names: ['עגלת רוטי', 'דוכן רוטי', 'קפה רוטי על החוף', 'ארמון הרוטי'] }, massage: { icon: '🚤', names: ['סירת זנב ארוך', 'סירות טיולים', 'מרינת סירות מהירות', 'נמל הקטמרנים המלכותי'] }, stay: { icon: '🏖️', names: ['גסטהאוס על החוף', 'מלון חוף', 'וילות על הצוק', 'ריזורט גן עדן'] } }, attr: { icon: '🧗', names: ['אומגה קטנה', 'פארק אומגות', 'טיסה בג׳ונגל', 'הרפתקת השמיים המוזהבת'] } },
   { id: 'usm', name: 'קוסמוי', street: 'חוף למאי', img: 'assets/city_usm.webp', pin: [0.81, 0.715], f: 4.9, level: 20, ready: true, veh: '🏍️',
     spots: { shake: [0.27, 0.81], massage: [0.71, 0.7], stay: [0.22, 0.26], attr: [0.71, 0.47] }, sprites: true, travel: { kind: 'טיסה', icon: '✈️', baht: 8000000, stars: 70 }, biz: { shake: { icon: '🥥', names: ['ערימת קוקוסים', 'דוכן קוקוסים', 'בר קוקוסים', 'חוות קוקוסים'] }, massage: { icon: '🌅', names: ['כיסא נוח', 'בר שקיעה', 'מרפסת שקיעה', 'מועדון שקיעה'] }, stay: { icon: '🛖', names: ['בונגלו פשוט', 'בונגלו על החוף', 'ריזורט בונגלו', 'וילות על המים'] } }, attr: { icon: '🚙', names: ['ג׳יפ אחד', 'סיורי ג׳יפים', 'ספארי ג׳יפים', 'צי ספארי בג׳ונגל'] } },
-  { id: 'kpg', name: 'קופנגן', street: 'רחוב האד רין', img: 'assets/city_kpg.webp', pin: [0.76, 0.6], f: 8.4, level: 26, ready: true, veh: '🛵',
+  { id: 'kpg', name: 'קופנגן', street: 'שוק הלילה בתונג סלה', img: 'assets/city_kpg.webp', pin: [0.76, 0.6], f: 8.4, level: 26, ready: true, veh: '🛵',
     spots: { shake: [0.27, 0.81], massage: [0.71, 0.7], stay: [0.22, 0.26], attr: [0.71, 0.47] }, sprites: true, travel: { kind: 'מעבורת', icon: '⛴️', baht: 20000000, stars: 80 }, biz: { shake: { icon: '🥤', names: ['עגלת שייקים', 'דוכן שייקים', 'בר שייקים', 'רשת שייקים'] }, massage: { icon: '🧘', names: ['מזרן יוגה', 'סטודיו יוגה', 'מרכז יוגה', 'ריטריט יוגה'] }, stay: { icon: '🌴', names: ['ערסל בג׳ונגל', 'בונגלו בג׳ונגל', 'ריזורט בג׳ונגל', 'ריזורט על הצוק'] } }, attr: { icon: '🌕', names: ['דוכן משקאות על החוף', 'בר חוף', 'בר מסיבות', 'מסיבת ירח מלא'] } },
   { id: 'pty', name: 'פאטיה', street: 'רחוב ווקינג סטריט', img: 'assets/city_pty.webp', pin: [0.77, 0.47], f: 14, level: 32, ready: true, veh: '🏎️',
     spots: { shake: [0.27, 0.81], massage: [0.71, 0.47], stay: [0.22, 0.26], attr: [0.71, 0.7] }, sprites: true, travel: { kind: 'טיסה', icon: '✈️', baht: 45000000, stars: 100 }, biz: { shake: { icon: '🏮', names: ['דוכן בשוק', 'שורת דוכנים', 'שוק אוכל', 'שוק לילה ענק'] }, massage: { icon: '🌊', names: ['אופנוע ים אחד', 'השכרת אופנועי ים', 'מרכז ספורט ימי', 'מועדון ספורט ימי'] }, stay: { icon: '🏙️', names: ['חדר מעל בר', 'מלון חוף', 'מגדל מלון', 'מגדל יוקרה על המפרץ'] } }, attr: { icon: '🥊', names: ['זירת אימון', 'מכון מואי תאי', 'זירת קרבות', 'אצטדיון מואי תאי'] } },
@@ -291,7 +291,10 @@ const JUNGLE_RIDERS = {
   vip: { goal: 'לאסוף 300 מטבעות ברצף בלי להיתקל בשום דבר בג׳ונגל', did: () => 'אספת 300 מטבעות ברצף בלי להיתקל בשום דבר' },
   honey: { goal: 'נסיעה רומנטית בג׳ונגל, עד הסוף בלי אף התנגשות', did: () => 'עברתם את כל הג׳ונגל בלי אף התנגשות' },
 };
-const TRAIL_RIDERS = { usm: BEACH_RIDERS, cnx: JUNGLE_RIDERS };
+// the night market: the street passengers' words, with the market for the street
+const toMarket = (v) => (typeof v === 'function' ? (...a) => toMarket(v(...a)) : typeof v === 'string' ? v.replace(/(ל?)סוף הרחוב/g, '$1סוף השוק').replace(/ברחוב/g, 'בשוק').replace(/הרחוב/g, 'השוק') : v);
+const MARKET_RIDERS = Object.fromEntries(RIDERS.map((r) => [r.id, { goal: toMarket(r.goal), did: toMarket(r.did) }]));
+const TRAIL_RIDERS = { usm: BEACH_RIDERS, cnx: JUNGLE_RIDERS, kpg: MARKET_RIDERS };
 // every city also has a water route; businesses, riders and money are shared with the street
 export const SEA = {
   bkk: { name: 'תעלות בנגקוק', btn: '🛶 שייט בתעלות בנגקוק', veh: '🛶' },
@@ -302,7 +305,7 @@ export const SEA = {
   pty: { name: 'מפרץ פאטיה', btn: '🚤 ספידבוט במפרץ פאטיה', veh: '🚤' },
 };
 // the two route cards on each city screen: [street, water]
-const CARD = { bkk: ['נסיעה בקאו סאן', 'שייט בתעלות'], cnx: ['ג׳יפ בג׳ונגל', 'רפטינג בנהר'], hkt: ['נסיעה בבנגלה', 'שייט במפרץ'], usm: ['טרקטורון בחוף', 'אופנוע ים'], kpg: ['נסיעה בהאד רין', 'אבוב נגרר'], pty: ['נסיעה בווקינג', 'ספידבוט במפרץ'] };
+const CARD = { bkk: ['נסיעה בקאו סאן', 'שייט בתעלות'], cnx: ['ג׳יפ בג׳ונגל', 'רפטינג בנהר'], hkt: ['נסיעה בבנגלה', 'שייט במפרץ'], usm: ['טרקטורון בחוף', 'אופנוע ים'], kpg: ['קטנוע בשוק הלילה', 'אבוב נגרר'], pty: ['נסיעה בווקינג', 'ספידבוט במפרץ'] };
 // the same passengers on the water, in sailing words
 const SEA_RIDERS = {
   pack: { goal: 'לשוט עד סוף המסלול', did: () => 'הבאת אותו בזמן עד סוף השייט' },
@@ -384,7 +387,8 @@ export const WEATHER = [
   { id: 'jungle', tod: 'forest', img: { cnx: 'assets/backdrop_cnxforest.webp' }, label: '☀️ בוקר בג׳ונגל', w: 3 },
   { id: 'morning', tod: 'day', img: { bkk: 'assets/backdrop_morning.webp' }, label: '☀️ בוקר שמשי', w: 3 },
   { id: 'sunset', tod: 'dusk', img: { bkk: 'assets/backdrop.webp', hkt: 'assets/backdrop_hkt.webp', usm: 'assets/backdrop_usm.webp' }, label: '🌇 שקיעה', w: 3 },
-  { id: 'night', tod: 'night', img: { bkk: 'assets/backdrop_night.webp', hkt: 'assets/backdrop_hkt.webp', kpg: 'assets/backdrop_kpg.webp', pty: 'assets/backdrop_pty.webp' }, label: '🌙 לילה', w: 2 },
+  { id: 'night', tod: 'market', img: { kpg: 'assets/backdrop_kpgmarket.webp' }, label: '🏮 ערב בשוק הלילה', w: 3 },
+  { id: 'night', tod: 'night', img: { bkk: 'assets/backdrop_night.webp', hkt: 'assets/backdrop_hkt.webp', pty: 'assets/backdrop_pty.webp' }, label: '🌙 לילה', w: 2 },
   { id: 'rain', tod: 'rain', img: { bkk: 'assets/backdrop_rain.webp' }, label: '🌧️ גשם טרופי', w: 2, rain: true },
 ];
 // SIAM TOURS offer per city, shown at good moments (city goals done, a new city unlocked)
@@ -2397,7 +2401,7 @@ export class Meta {
       <button class="alt" id="lBoss">🧪 מצב יוצר: 50 מיליון ฿ ורמה 40</button>
       <button class="alt" id="lFull">🧪 מצב בדיקה: השלם את העיר הנוכחית ל־100%</button></div>
       <button class="alt" id="lNew" style="border-color:#d43a5a;color:#d43a5a;box-shadow:0 4px 0 #d43a5a">משחק חדש מההתחלה</button>
-      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 13.12 · 00:10${(() => { try { const q = JSON.parse(localStorage.getItem('tl_perf') || 'null'); return q ? ` · נסיעה אחרונה: ${q.fps} פריימים בשנייה · איכות ${q.q}` : ''; } catch (e) { return ''; } })()}</p>`, () => {
+      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 13.12 · 00:35${(() => { try { const q = JSON.parse(localStorage.getItem('tl_perf') || 'null'); return q ? ` · נסיעה אחרונה: ${q.fps} פריימים בשנייה · איכות ${q.q}` : ''; } catch (e) { return ''; } })()}</p>`, () => {
       $('lBack').onclick = () => { this.sound.click(); this.openLevel(); };
       $('lSnd').onclick = () => { this.toggleSound(); this.openSettings(); };
       $('lBar').onclick = () => { this.sound.click(); const on = !document.documentElement.classList.contains('vbar'); document.documentElement.classList.toggle('vbar', on); try { localStorage.setItem('tl_vbar2', on ? '1' : '0'); } catch (e) {} this.openSettings(); };
