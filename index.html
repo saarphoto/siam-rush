@@ -24,7 +24,7 @@
    site for the newest id (never from the phone's cache). If a newer version is out, the page reloads itself into it,
    but never in the middle of a ride. Progress lives on the phone, so it is kept. */
 (function () {
-  var B = 'mxknm7ci', busy = false;
+  var B = 'mxkok3z0', busy = false;
   function go(v) {
     try { if (sessionStorage.getItem('tl_upd') === v) return; sessionStorage.setItem('tl_upd', v); } catch (e) {}
     var q = new URLSearchParams(location.search); q.set('v', v);
@@ -425,6 +425,6 @@ body[data-screen=play] #mapBtn,body[data-screen=intro] #mapBtn{display:grid}</st
 (function(){var g=document.getElementById('playGo');window.__goHandler=function(){if(window.__goTapped)return;window.__goTapped=1;try{var A=window.AudioContext||window.webkitAudioContext;if(A&&!window.__earlyAC){var c=new A(),b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);c.resume&&c.resume();window.__earlyAC=c;}}catch(x){}document.getElementById('loading').classList.add('wait');if(window.__goStart)window.__goStart();};
 var h=function(e){e.stopPropagation();if(e.cancelable&&e.type!=='click')e.preventDefault();window.__goHandler();};g.addEventListener('touchstart',h,{passive:false});g.addEventListener('pointerdown',h);g.addEventListener('click',h);})();</script>
 </div></div>
-<script src="g-mxknm7ci.js" defer></script>
+<script src="g-mxkok3z0.js" defer></script>
 </body>
 </html>

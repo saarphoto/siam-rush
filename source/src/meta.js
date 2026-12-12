@@ -714,21 +714,21 @@ button:active,.bag:active,[role=button]:active{scale:.96}
 #cityItems .coach.fbiz{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;width:min(250px,64vw)!important;max-width:none!important;animation:cfirst 1.3s ease-in-out infinite;pointer-events:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
 #cityItems .coach.fbiz::after{display:none}#cityItems .coach.fbiz img{width:100%;display:block}
 #howto{position:absolute;inset:0;z-index:70;display:grid;place-items:center;direction:rtl}#howto .hbg{position:absolute;inset:0;background:rgba(6,16,44,.72)}#howto.out{opacity:0;transition:opacity .25s}
-#howto .hcard{position:relative;width:min(370px,92%);animation:hpop .35s cubic-bezier(.3,1.4,.5,1)}#howto .hcard img{width:100%;display:block;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
-#howto .hx{position:absolute;left:6%;top:15%;width:11%;aspect-ratio:1;border-radius:50%;background:transparent}#howto .hgo{position:absolute;left:21%;right:21%;top:75.5%;height:11.5%;border-radius:40px;background:transparent}
+#howto .hcard{position:relative;width:min(390px,96%);animation:hpop .35s cubic-bezier(.3,1.4,.5,1)}#howto .hcard img{width:100%;display:block;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
+#howto .hx{position:absolute;left:4.5%;top:11.5%;width:12%;aspect-ratio:1;border-radius:50%;background:transparent}#howto .hgo{position:absolute;left:12%;right:12%;top:78%;height:12.5%;border-radius:60px;background:transparent}
 @keyframes hpop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
 /* the agent's card, in the painted look: cream card, thick gold frame, a gold temple crown on top, the agent big on the left */
-#tour .tc{width:min(370px,93%)!important;border:5px solid #ffc928!important;border-radius:26px!important;padding:26px 16px 12px!important;background:linear-gradient(180deg,#fffdf6,#fff6e3)!important;box-shadow:0 0 0 2px #e0a400,0 8px 0 rgba(150,95,0,.55),0 16px 34px rgba(0,0,0,.45),inset 0 0 0 2px #fff3c4!important}
-#tour .tc .crown{position:absolute;left:50%;top:-34px;width:150px;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(120,70,0,.35))}
+#tour .tc{width:min(384px,95%)!important;border:5px solid #ffc928!important;border-radius:26px!important;padding:14px 14px 12px!important;background:linear-gradient(180deg,#fffdf6,#fff6e3)!important;box-shadow:0 0 0 2px #e0a400,0 8px 0 rgba(150,95,0,.55),0 16px 34px rgba(0,0,0,.45),inset 0 0 0 2px #fff3c4!important}
+#tour .tc .crown{position:absolute;left:50%;top:-55px;width:140px;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(120,70,0,.35))}
 #tour .tc.down .ar,#tour .tc.up .ar{border-color:#ffc928!important;background:#fff8e8!important}
 #tour .tbody{display:flex;align-items:center;gap:12px;margin-bottom:8px}#tour .txt{flex:1;min-width:0;text-align:center}
-#tour .tt{position:relative;display:inline-block;font:800 23px/1.15 'Rubik',sans-serif;color:#0b2a6b;margin:0 0 8px;padding-bottom:6px}
+#tour .tt{position:relative;display:inline-block;font:800 26px/1.15 'Rubik',sans-serif;text-wrap:balance;color:#0b2a6b;margin:0 0 8px;padding-bottom:6px}
 #tour .tt>span{position:relative;z-index:1}#tour .tt::after{content:'';position:absolute;left:8%;right:8%;bottom:0;height:7px;border-radius:50%;border-bottom:4px solid #ffc928;transform:rotate(-1.5deg)}
 #tour .tt .rays{position:absolute;right:-22px;top:-12px;width:22px;height:22px;background:linear-gradient(#ffc928,#ffc928) 50% 0/4px 9px no-repeat,linear-gradient(#ffc928,#ffc928) 100% 70%/9px 4px no-repeat;transform:rotate(18deg);border-radius:3px}
-#tour p{text-align:center!important;font-size:16px!important;color:#1d2d55!important;margin:0!important}
-#tour .avw{flex:none;width:92px;height:92px;border-radius:50%;padding:4px;background:linear-gradient(180deg,#ffe066,#e8a400);box-shadow:0 3px 0 #b07800,0 6px 12px rgba(0,0,0,.25)}
+#tour p{text-align:center!important;font-size:16px!important;line-height:1.38!important;color:#1d2d55!important;margin:0!important;text-wrap:balance}
+#tour .avw{flex:none;width:80px;height:80px;border-radius:50%;padding:4px;background:linear-gradient(180deg,#ffe066,#e8a400);box-shadow:0 3px 0 #b07800,0 6px 12px rgba(0,0,0,.25)}
 #tour .avw .av{width:100%!important;height:100%!important;border:0!important;border-radius:50%;object-fit:cover;display:block}
-#tour .tc.mid .avw{width:110px;height:110px}
+#tour .tc.mid .avw{width:96px;height:96px}#tour .tbody{gap:10px!important}
 #tour .nx{display:inline-flex!important;align-items:center;gap:8px;font-size:19px!important;padding:10px 20px!important;border-radius:18px!important;background:linear-gradient(180deg,#ffe36b,#ffc928 60%,#f2ae00)!important;box-shadow:0 5px 0 #b97f00,0 8px 14px rgba(0,0,0,.2)!important}
 #tour .nx .pl{width:0;height:0;border-right:11px solid #0b2a6b;border-top:8px solid transparent;border-bottom:8px solid transparent}
 #tour .dots i.on{background:#0b2a6b}#tour .sk{font-size:16px!important;color:#5a6a8a!important}
@@ -1329,7 +1329,7 @@ export class Meta {
         { el: () => q('[data-wallet]'), t: 'הכסף שלך', x: 'כאן רואים כמה באט יש לך. כל נסיעה ממלאת את הארנק.' },
         { el: () => q('[data-lvl]'), t: 'הכרטיס שלך', x: 'השם, התמונה והרמה שלך. כל נסיעה וכל עסק מעלים אותך ברמה, וברמות גבוהות נפתחים יעדים חדשים. לחיצה כאן משנה את השם.' },
         { el: () => q('.biz[data-k="shake"]') || q('.biz'), t: 'עסקים למכירה', x: 'עם הכסף מהנסיעות קונים עסקים. כל עסק מרוויח לך כסף גם כשאתה לא משחק, ואפשר לשדרג אותו עד 4 רמות.' },
-        { el: () => document.querySelector('#cityScr .rcards'), t: 'יוצאים לדרך', x: 'כאן בוחרים מסלול ויוצאים: מחליקים ימינה ושמאלה, אוספים מטבעות ונזהרים מהמכשולים. בכל יעד יש מסלול בכביש ומסלול במים.' },
+        { el: () => document.querySelector('#cityScr .rcards'), t: 'יוצאים לדרך', x: 'בוחרים מסלול ויוצאים: מחליקים ימינה ושמאלה, אוספים מטבעות ונזהרים ממכשולים. בכל יעד יש כביש וגם מסלול במים.' },
       ] },
       { key: 'rider', on: ob >= 1, steps: [
         { el: () => $('riderBox'), t: 'בוחרים נוסע', x: 'לכל נוסע יש בקשה משלו, ומי שעומד בה מקבל טיפ גדול. לחיצה כאן מחליפה נוסע.' },
@@ -1381,7 +1381,7 @@ export class Meta {
         hole.className = 'th'; Object.assign(hole.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
         const below = y + h / 2 < H / 2, ch = card.offsetHeight;
         card.className = 'tc ' + (below ? 'up' : 'down');
-        const top = below ? Math.min(y + h + 22, H - ch - 10) : Math.max(44, y - ch - 16); // room for the crown above the card
+        const top = below ? Math.min(y + h + 64, H - ch - 10) : Math.max(70, y - ch - 16); // room for the crown above the card
         card.style.top = top + 'px';
         // the little arrow points at the middle of the lit-up part
         const cr = card.getBoundingClientRect(), ax = Math.max(18, Math.min(cr.width - 36, x + w / 2 - (cr.left - sr.left) - 9));
@@ -1618,6 +1618,7 @@ export class Meta {
     if (this.hasAgent(c) && !cs.agent) { cs.agent = 1; this.persist(); setTimeout(() => this.agentIntro(c), 500); } // the agent's welcome takes this visit's SIAM TOURS moment
     else this.maybeCta(c);
     this.maybeTour();
+    this.maybeTip();
   }
   agentIntro(c) {
     this.sound.stageUp && this.sound.stageUp();
@@ -1768,7 +1769,7 @@ export class Meta {
         const ok = this.save.wallet >= nextCost;
         state = `lot|${ok}|${this.obStage()}`;
         e.className = 'biz no';
-        const coach = this.obStage() === 1 && k === 'shake' ? '<span class="coach fbiz" role="button"><img src="assets/btn_first_biz.webp" alt="הקם את העסק הראשון שלך · 1 מתוך 4 עסקים"></span>' : '';
+        const coach = '';
         inner = coach + `<span class="lot"><span class="sale"><span class="post"></span><span class="board"><b>למכירה</b><span class="what">${this.bizIcon(c, k)} ${signText(c, k, 1) || this.bizName(c, k, 1)}</span><span class="pr ${ok ? '' : 'no'}">${COIN}${fmt(nextCost)}</span></span></span></span>`;
       } else {
         state = `${b.lv}|${p}|${full}|${vip}|${k === hintK}`;
@@ -1859,9 +1860,26 @@ export class Meta {
   fillNextRider(el) { if (el) el.innerHTML = ''; } // the end card stays short: no 'next passenger' row
   closeSheet() { $('sheet') && $('sheet').classList.remove('on'); $('sheetBg') && $('sheetBg').classList.remove('on'); clearInterval(this.sheetTick); if (this._nextEl && this._nextEl.isConnected && this._nextEl.offsetParent) this.fillNextRider(this._nextEl); }
   // the first time a business for sale is opened: a picture card explains the four kinds of business in every city
+  // SIAM TIP: shown once in the whole game, the first time there is enough money for the first business.
+  // 'Open the first business' goes straight to buying the Pad Thai cart; the X just closes it
+  maybeTip() {
+    const m = this.save.meta, c = this.city(); if (m.howtoBiz || c.id !== 'bkk') return;
+    const cs = this.cs(c.id), owned = CITIES.some((x) => BIZ_ORDER.some((k) => { const b = this.cs(x.id).biz[k]; return b.lv > 0 || b.bld; }));
+    if (owned) { m.howtoBiz = 1; this.persist(); return; }
+    if (this.save.wallet < this.cost(c, 'shake', 1)) return;
+    clearTimeout(this._tipT); let tries = 0;
+    const go = () => {
+      if (this.screen !== 'city' || m.howtoBiz || $('howto')) return;
+      const busy = this.sheetOpen() || $('tour') || $('cele') || $('story') || ($('rideLoad') && $('rideLoad').classList.contains('on'));
+      if (busy) { if (++tries < 60) this._tipT = setTimeout(go, 700); return; }
+      if (CITIES.some((x) => BIZ_ORDER.some((k) => { const b = this.cs(x.id).biz[k]; return b.lv > 0 || b.bld; }))) { m.howtoBiz = 1; this.persist(); return; } // bought it in the meantime
+      m.howtoBiz = 1; this.persist(); this.showHowto(() => this.openBiz('shake'));
+    };
+    this._tipT = setTimeout(go, 900);
+  }
   showHowto(then) {
     const d = document.createElement('div'); d.id = 'howto';
-    d.innerHTML = '<div class="hbg"></div><div class="hcard"><img src="assets/howto_biz.webp" alt="בכל עיר אפשר לפתוח ארבעה סוגי עסקים: לינה, אוכל ושתייה, אטרקציות ושירותים"><button class="hx" aria-label="סגור"></button><button class="hgo" aria-label="הבנתי, מתחילים!"></button></div>';
+    d.innerHTML = '<div class="hbg"></div><div class="hcard"><img src="assets/siamtip_biz.webp" alt="SIAM TIP: בכל עיר אפשר לפתוח ארבעה סוגי עסקים: לינה, אוכל ושתייה, אטרקציות ושירותים"><button class="hx" aria-label="סגור"></button><button class="hgo" aria-label="פתח את העסק הראשון"></button></div>';
     $('stage').appendChild(d); this.sound.stageUp && this.sound.stageUp();
     const close = (go) => { this.sound.click(); d.classList.add('out'); setTimeout(() => d.remove(), 250); if (go && then) setTimeout(then, 200); };
     d.querySelector('.hgo').onclick = (e) => { e.stopPropagation(); close(true); };
@@ -1870,7 +1888,6 @@ export class Meta {
   }
   openBiz(k) {
     const c = this.city(), b = this.cs(c.id).biz[k], lv = b.lv, nx = lv + 1;
-    if (!b.lv && !b.bld && !this.save.meta.howtoBiz) { this.save.meta.howtoBiz = 1; this.persist(); this.showHowto(() => this.openBiz(k)); return; }
     if (b.bld) { // under construction: wait or pay stars (the sheet is built once, then only its numbers update)
       const tot = this.buildMs(k, b.bld.to);
       this.openSheet(`${c.sprites ? '<img class="sprbig" src="assets/biz_bld.webp" alt="">' : '<div class="em">🏗️</div>'}<h3>בונים: ${this.bizName(c, k, b.bld.to)}</h3>
@@ -1997,7 +2014,7 @@ export class Meta {
       <button class="alt" id="lBoss">🧪 מצב יוצר: 50 מיליון ฿ ורמה 40</button>
       <button class="alt" id="lFull">🧪 מצב בדיקה: השלם את העיר הנוכחית ל־100%</button></div>
       <button class="alt" id="lNew" style="border-color:#d43a5a;color:#d43a5a;box-shadow:0 4px 0 #d43a5a">משחק חדש מההתחלה</button>
-      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 12.12 · 19:30</p>`, () => {
+      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 12.12 · 19:40</p>`, () => {
       $('lBack').onclick = () => { this.sound.click(); this.openLevel(); };
       $('lSnd').onclick = () => { this.toggleSound(); this.openSettings(); };
       for (const d of document.querySelectorAll('.faq details')) d.addEventListener('toggle', () => { if (d.open) { this.sound.click(); for (const o of document.querySelectorAll('.faq details')) if (o !== d) o.open = false; } });
