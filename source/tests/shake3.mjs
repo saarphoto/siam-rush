@@ -1,0 +1,15 @@
+import { chromium, devices } from 'playwright';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'] });
+const p = await b.newPage({ ...devices['iPhone 13'] });
+const errs=[]; p.on('pageerror', e => errs.push(e.message));
+await p.goto('http://localhost:8765/index.html');
+await p.waitForFunction(() => window.__game && window.__meta, null, { timeout: 120000 });
+await p.waitForTimeout(2500);
+await p.evaluate(()=>{ document.querySelectorAll('#story,#title').forEach(e=>e.remove()); const L=document.getElementById('loading'); if(L) L.style.display='none';
+  const m=__meta, s=m.save.meta; s.intro=true; s.tour={world:1,city:1}; s.sp={d3:1,d7:1,d30:1,r10:1,r50:1,r100:1}; s.gift=new Date().toDateString(); s.day1='before'; s.howtoBiz=1; s.pickSeen=1;
+  m.save.runs=5; s.cardAt=99; s.lvl=6; s.rider='pack'; s.perksNext=['shake3','tip2']; s.tipBoost=3; m.persist(); m.showCity(); });
+await p.waitForTimeout(1500); await p.evaluate(()=>{ document.getElementById('tour')?.remove(); __meta.closeSheet(); document.getElementById('rideBtn').click(); });
+await p.waitForTimeout(800); await p.evaluate(() => { const g=document.getElementById('bGo')||document.getElementById('slGo'); g && g.click(); });
+await p.waitForFunction(() => __game.state==='intro' || __game.state==='playing', null, {timeout: 120000});
+const r = await p.evaluate(() => { const g=__game; g.endIntro&&g.endIntro(); renderer.setAnimationLoop(null); let i=0; while (g.state!=='over' && i<60*400){ if (g.state==='explain'&&g.endExplain) g.endExplain(); g.update(1/60); g.invuln=Math.max(g.invuln,0.5); i++; } return [g.turboIdx, g.turboAts, g.won, g.riderWin&&g.riderWin.tip, __meta.save.meta.tipBoost, __meta.save.meta.perksOn]; });
+console.log(JSON.stringify(r)); console.log('ERR', errs); await b.close();

@@ -342,24 +342,35 @@ const CARDS = [
   { id: 'cruise', em: '🛳️', t: 'אוניית תיירים עגנה בנמל', x: 'אלפי תיירים ירדו לחוף בבת אחת, וכולם חיפשו טוק טוק.', b: 18000, st: 5 },
   { id: 'market', em: '🍢', t: 'ערב שוק לילה מיוחד', x: 'השוק נפתח עד מאוחר, והעסקים שלך מכרו יותר מתמיד.', b: 12000, st: 4 },
 ];
-// SIAM GIFT perks: about half of the surprise cards give something other than money. Ride perks wait for the next ride
-// (any route, any city), work for that one ride only and end with it; business perks act at once. No card gives stars.
+// SIAM GIFT: every few rides a closed treasure chest; inside, one gift drawn by rarity (common 50%, rare 30%, epic 15%,
+// legendary 5%), never the same gift twice in a row and never one that would do nothing right now. Ride gifts wait for
+// the next ride (any route, any city), work for that one ride only and end with it; the others act at once. No gift gives stars.
+const RARITY = { c: { w: 50, name: 'נפוץ', col: '#3fae49' }, r: { w: 30, name: 'נדיר', col: '#2f80ed' }, e: { w: 15, name: 'אפי', col: '#9b51e0' }, l: { w: 5, name: 'אגדי', col: '#f2b705' } };
 const PERKS = [
-  { id: 'heart', ride: 1, img: 'heart', ic: '❤️', chip: 'לב נוסף', t: 'מוכר השייקים פינק אותך', x: 'הנסיעה הבאה מתחילה עם לב רביעי.' },
-  { id: 'cash2', ride: 1, img: 'storm', ic: '💰', chip: 'מטבעות כפול', t: 'סערה טרופית', x: 'כל המוניות נעלמו מהרחוב. בנסיעה הבאה כל מטבע שווה כפול.' },
-  { id: 'tip2', ride: 1, img: 'celeb', ic: '😎', chip: 'טיפ כפול', t: 'הסלב השאיר טיפ כפול', x: 'אם תרצה את הנוסע בנסיעה הבאה, הטיפ שלו כפול.' },
-  { id: 'shield', ride: 1, img: 'shield', ic: '🛡️', chip: 'מגן', t: 'נזיר בירך את הטוק טוק', x: 'בנסיעה הבאה ההתנגשות הראשונה לא מורידה לב.' },
-  { id: 'revive', ride: 1, img: 'revive', ic: '🪽', chip: 'הזדמנות שנייה', t: 'הזדמנות שנייה', x: 'אם תיפסל בנסיעה הבאה, ממשיכים מאותה נקודה עם לבבות מלאים. פעם אחת.' },
-  { id: 'magnet', ride: 1, img: 'magnet', ic: '🧲', chip: 'מגנט', t: 'מגנט מזל', x: 'ב־30 השניות הראשונות של הנסיעה הבאה כל המטבעות נמשכים אליך.' },
-  { id: 'turbo', ride: 1, img: 'turbo', ic: '🔥', chip: 'טורבו', t: 'כביש פתוח', x: 'הנסיעה הבאה מתחילה בטורבו. מה שבדרך פשוט עף.' },
-  { id: 'gold', ride: 1, img: 'ticket', ic: '🎫', chip: 'כרטיס זהב מוקדם', t: 'מישהו איבד כרטיס', x: 'בנסיעה הבאה כרטיס הזהב מופיע כבר אחרי 60 מטבעות, ולא בסוף הדרך.' },
-  { id: 'ease', ride: 1, img: 'happy', ic: '😊', chip: 'נוסע סלחן', t: 'נוסע במצב רוח טוב', x: 'הנוסע בנסיעה הבאה סלחן: הוא מוותר לך על טעות אחת במשימה שלו.' },
-  { id: 'xp2', ride: 1, img: 'xp', ic: '⭐', chip: 'ניקוד כפול', t: 'מורה נהיגה בחינם', x: 'בנסיעה הבאה מקבלים ניקוד כפול לרמה.' },
-  { id: 'build', img: 'build', t: 'פועלי בניין התנדבו', x: '' },
-  { id: 'boost', img: 'bus', t: 'אוטובוס תיירים עצר', x: 'כל העסקים שלך מרוויחים כפול בשעתיים הקרובות.' },
-  { id: 'collect', img: 'agent', t: 'הסוכן עבר בעסקים', x: '' },
-  { id: 'crew', img: 'crew', t: 'צוות בנייה בהשאלה', x: 'צוות בנייה נוסף לחינם ל־24 השעות הקרובות. אפשר לבנות עוד עסק במקביל.' },
+  { id: 'shake3', r: 'c', ride: 1, img: 'heart', chip: 'שייק נוסף', t: 'מוכר השייקים פינק אותך!', x: 'מוכר השייקים בשוק החליט לפנק אותך בשייק נוסף על חשבון הבית.', g: 'שלושה שייקים במקום שניים בנסיעה הבאה' },
+  { id: 'shield', r: 'c', ride: 1, img: 'shield', chip: 'ברכת הנזיר', t: 'נזיר בירך את הטוק־טוק שלך!', x: 'בדרך למקדש פגשת נזיר שהעניק לך ברכה לנסיעה בטוחה.', g: 'ההתנגשות הראשונה בנסיעה הבאה לא מורידה לב' },
+  { id: 'turbo', r: 'c', ride: 1, img: 'turbo', chip: 'טורבו', t: 'הכביש כולו שלך!', x: 'יצאת מוקדם במיוחד והצלחת להקדים את הפקקים של תאילנד.', g: 'הנסיעה הבאה מתחילה בטורבו' },
+  { id: 'ease', r: 'c', ride: 1, img: 'happy', chip: 'נוסע סלחן', t: 'הנוסע שלך בחופשה טובה!', x: 'הנוסע הבא שלך בדיוק חזר ממסאז׳ מפנק. שום דבר לא יהרוס לו את מצב הרוח.', g: 'הנוסע מוותר לך על טעות אחת במשימה שלו' },
+  { id: 'collect', r: 'c', img: 'agent', t: 'הסוכן עשה בשבילך סיבוב!', x: 'הסוכן של SIAM TOURS עבר בכל העסקים שלך ואסף עבורך את הכסף שהצטבר.', g: '' },
+  { id: 'magnet', r: 'r', ride: 1, img: 'magnet', chip: 'קמע מזל', t: 'קנית קמע מזל בשוק!', x: 'רוכל בשוק הלילה מכר לך קמע מסתורי והבטיח שהוא מושך כסף. מסתבר שהוא לא צחק!', g: 'מגנט מטבעות ב־30 השניות הראשונות של הנסיעה הבאה' },
+  { id: 'xp2', r: 'r', ride: 1, img: 'xp', chip: 'ניקוד כפול', t: 'קיבלת שיעור נהיגה במתנה!', x: 'נהג טוק־טוק ותיק לימד אותך כמה מהטריקים שלו. עכשיו אתה מוכן לדרך.', g: 'ניקוד כפול לרמה בנסיעה הבאה' },
+  { id: 'tip2', r: 'r', ride: 1, img: 'celeb', chip: 'טיפ כפול', t: 'הסלב פתח את הארנק!', x: 'תייר מפורסם המליץ עליך לחברים שלו והבטיח טיפ מפנק במיוחד.', g: 'אם תעמוד במשימת הנוסע בנסיעה הבאה, הטיפ כפול' },
+  { id: 'money', r: 'r', img: 'money', t: '', x: '', g: '' },
+  { id: 'bargain', r: 'r', img: 'agent', t: 'התמקחת כמו מקומי!', x: 'אחרי משא ומתן ארוך, הצלחת להשיג מחיר שאפילו המקומיים היו מתגאים בו.', g: 'הנחה של 20% על הבנייה או השדרוג הבאים' },
+  { id: 'recommend', r: 'r', img: 'celeb', t: 'כולם ממליצים עליך!', x: 'הנוסעים שלך לא מפסיקים לספר לחברים על החוויה שלהם איתך.', g: 'תוספת של 50% לטיפים בשלוש הנסיעות הבאות, כשהמשימה מצליחה' },
+  { id: 'cash2', r: 'e', ride: 1, img: 'storm', chip: 'מטבעות כפול', t: 'סערה של מטבעות!', x: 'סערה טרופית עברה בעיר ופיזרה מטבעות בכל הרחובות. איזה מזל שיצאת בדיוק עכשיו!', g: 'כל מטבע שווה כפול בנסיעה הבאה' },
+  { id: 'gold', r: 'e', ride: 1, img: 'ticket', chip: 'כרטיס זהב מוקדם', t: 'תייר איבד כרטיס זהב!', x: 'תייר ממהר הפיל כרטיס זהב ברחוב. כדאי לפקוח עיניים בנסיעה הבאה.', g: 'כרטיס הזהב מופיע כבר אחרי 60 מטבעות, במקום בסוף המסלול' },
+  { id: 'build', r: 'e', img: 'build', t: 'פועלי הבניין הפתיעו אותך!', x: 'צוות הבנייה עבד שעות נוספות וסיים את העבודה הרבה לפני הזמן.', g: '' },
+  { id: 'boost', r: 'e', img: 'bus', t: 'אוטובוס תיירים הגיע לעיר!', x: 'אוטובוס מלא בתיירים הגיע לעיר, וכולם מחפשים איפה לאכול, לבלות ולקנות.', g: 'כל העסקים שלך מרוויחים כפול במשך שעתיים' },
+  { id: 'viral', r: 'e', img: 'bus', t: 'העסק שלך הפך לוויראלי!', x: 'בלוגר טיולים מפורסם פרסם סרטון על העסק שלך. פתאום כולם רוצים להגיע.', g: '' },
+  { id: 'envelope', r: 'e', img: 'money', t: 'קיבלת מעטפה אדומה!', x: 'משפחה מקומית הזמינה אותך לחגיגות ראש השנה הסיני והעניקה לך מעטפת מזל.', g: '' },
+  { id: 'mechanic', r: 'e', img: 'turbo', t: 'המוסכניק עשה לך טובה!', x: 'עצרת אצל מוסכניק מקומי, והוא החליט לשדרג לך את כלי הרכב על חשבון הבית.', g: 'בחר שדרוג אחד לנסיעה הבאה:' },
+  { id: 'revive', r: 'l', ride: 1, img: 'revive', chip: 'הזדמנות שנייה', t: 'היום המזל בצד שלך!', x: 'ביקרת במקדש וביקשת הזדמנות נוספת. נראה שמישהו שם למעלה הקשיב.', g: 'אם תיפסל בנסיעה הבאה, ממשיכים מאותה נקודה עם לבבות מלאים. פעם אחת' },
+  { id: 'crew', r: 'l', img: 'crew', t: 'צוות בנייה התפנה במיוחד בשבילך!', x: 'צוות בנייה מקומי סיים פרויקט מוקדם והציע לעזור לך ללא תשלום.', g: '' },
+  { id: 'deal', r: 'l', img: 'ticket', t: 'הסוכן סגר לך עסקה!', x: 'הסוכן של SIAM TOURS הפעיל את הקשרים שלו והשיג לך מחיר מיוחד.', g: 'הנחה של 50% על הבנייה או השדרוג הבאים' },
+  { id: 'investor', r: 'l', img: 'agent', t: 'משקיע מקומי מאמין בך!', x: 'איש עסקים תאילנדי שמע על ההצלחה שלך והחליט להשקיע בעסק הבא שלך.', g: 'הבנייה או השדרוג הבאים בחינם' },
 ];
+const DISC = { bargain: 0.2, deal: 0.5, investor: 1 };
 const PERK_ICON = (p) => `assets/gift_${p.img}.webp`;
 const PKI = (p) => `<img class="pki" src="${PERK_ICON(p)}" alt="">`;
 // weather sets: each ride draws one, so the same street feels different from ride to ride
@@ -759,14 +770,40 @@ button:active,.bag:active,[role=button]:active{scale:.96}
 .rrow.lk{opacity:.55;filter:grayscale(.8)}
 #cityItems .coach.fbiz{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;width:min(250px,64vw)!important;max-width:none!important;animation:cfirst 1.3s ease-in-out infinite;pointer-events:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
 #cityItems .coach.fbiz::after{display:none}#cityItems .coach.fbiz img{width:100%;display:block}
+#chest{position:absolute;inset:0;z-index:73;display:grid;place-items:center;touch-action:manipulation;-webkit-user-select:none;user-select:none}#chest .cbg{position:absolute;inset:0;background:rgba(6,16,44,.74);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:cfade .3s ease both}
+#chest .cwrap{position:relative;width:min(300px,72vw);aspect-ratio:1;animation:cin .55s cubic-bezier(.2,1.25,.4,1) both;cursor:pointer}
+#chest .chalo{position:absolute;inset:-28%;background:radial-gradient(circle,rgba(255,214,90,.5) 0,rgba(255,196,60,.16) 38%,transparent 64%);animation:chal 2.6s ease-in-out infinite;pointer-events:none}
+#chest .crays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,rgba(255,226,130,.5) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%);opacity:0;transform:scale(.4);transition:opacity .35s,transform .6s cubic-bezier(.2,.9,.3,1);animation:cspin 9s linear infinite;pointer-events:none}
+#chest .cbox{position:absolute;inset:0}#chest .cbody,#chest .clid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+#chest .clid{transform-origin:50% 52%;transition:transform .55s cubic-bezier(.25,1.4,.4,1)}
+#chest .cglow{position:absolute;left:14%;right:14%;top:43%;height:16%;border-radius:50%;background:radial-gradient(ellipse at center,#fff 0,#fff2b0 26%,rgba(255,200,60,.75) 50%,transparent 74%);opacity:0;transform:scale(.3);transition:opacity .25s,transform .5s cubic-bezier(.2,.9,.3,1);pointer-events:none}
+#chest .cglow::after{content:'';position:absolute;left:22%;right:22%;bottom:40%;height:420%;background:linear-gradient(0deg,rgba(255,240,170,.9),rgba(255,220,110,.35) 55%,transparent);filter:blur(6px);border-radius:50% 50% 0 0}
+#chest .ctap{position:absolute;left:50%;bottom:-17%;transform:translateX(-50%);white-space:nowrap;color:#fff;font-weight:900;font-size:21px;text-shadow:0 2px 8px rgba(0,0,0,.65);animation:ctapb 1.3s ease-in-out infinite;transition:opacity .2s;direction:rtl}
+#chest .cwrap.idle .cbox{animation:cwig 2.8s ease-in-out .6s infinite}#chest .cwrap.rattle .cbox{animation:crat .42s ease-in-out}#chest .cwrap.burst .cbox{animation:crat2 .38s ease-in-out}
+#chest .cwrap.open .clid{transform:perspective(650px) translateY(-25%) rotateX(52deg) scale(.97)}#chest .cwrap.open .cglow{opacity:1;transform:scale(1.7)}#chest .cwrap.open .crays{opacity:1;transform:scale(1)}#chest .cwrap.open .chalo{animation:none;transform:scale(1.4);opacity:1}
+#chest.out .cwrap{transform:scale(1.18);opacity:0;transition:transform .42s ease-in,opacity .42s ease-in}#chest.out .cbg{opacity:0;transition:opacity .45s .1s}
+#chest .cfx{position:absolute;left:50%;top:47%;width:0;height:0;pointer-events:none}#chest .cfx i{position:absolute;width:7px;height:7px;margin:-3px;border-radius:50%;background:#fff6c8;box-shadow:0 0 8px 3px rgba(255,205,70,.9);animation:cfly .95s cubic-bezier(.15,.8,.3,1) forwards}
+@keyframes cfade{from{opacity:0}}@keyframes cin{0%{transform:translateY(40px) scale(.55);opacity:0}100%{transform:none;opacity:1}}@keyframes chal{50%{transform:scale(1.12);opacity:.75}}@keyframes cspin{to{rotate:360deg}}
+@keyframes cwig{0%,72%,100%{transform:none}76%{transform:rotate(-4deg) translateY(-3px)}80%{transform:rotate(4deg) translateY(-3px)}84%{transform:rotate(-3deg)}88%{transform:rotate(2deg)}92%{transform:none}}
+@keyframes crat{0%,100%{transform:none}15%{transform:translateX(-7px) rotate(-3deg)}35%{transform:translateX(7px) rotate(3deg)}55%{transform:translateX(-5px) rotate(-2deg)}75%{transform:translateX(4px) rotate(1deg)}}
+@keyframes crat2{0%,100%{transform:scale(1.03)}12%{transform:translateX(-12px) rotate(-6deg) scale(1.05)}30%{transform:translateX(12px) rotate(6deg) scale(1.05)}48%{transform:translateX(-10px) rotate(-4deg) scale(1.06)}66%{transform:translateX(9px) rotate(3deg) scale(1.06)}84%{transform:translateY(-6px) scale(1.07)}}
+@keyframes cfly{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}@keyframes ctapb{50%{transform:translateX(-50%) scale(1.06)}}
+#gift .gicw{position:relative;width:30%}#gift .gicw .gic{width:100%;box-shadow:0 0 0 4px var(--rc),0 0 18px 2px var(--rc)}
+#gift .grar{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:var(--rc);color:#fff;font-weight:900;font-size:12px;padding:1px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+#gift .gch{display:flex;gap:6px;width:100%;justify-content:center}#gift .gpick{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff7dc;border:2px solid #e8c766;border-radius:12px;padding:4px 2px;font-weight:800;font-size:12px;color:#0b2a6b}#gift .gpick img{width:34px;height:34px;border-radius:8px}#gift .gpick span{white-space:nowrap;font-size:11px}#gift .gpick.on{border-color:var(--rc);box-shadow:0 0 0 2px var(--rc)}
+#gift .grays{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax;background:repeating-conic-gradient(from 0deg,var(--rca) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 42%);mask:radial-gradient(circle,#000 0,transparent 42%);animation:cspin 14s linear infinite,cfade .5s ease both;pointer-events:none}
+#gift .gflash{position:absolute;inset:0;background:radial-gradient(circle,#fff 0,rgba(255,236,150,.7) 35%,transparent 70%);animation:gfl .8s ease-out forwards;pointer-events:none}@keyframes gfl{0%{opacity:1}100%{opacity:0}}
+#gift .gfx{position:absolute;left:50%;top:44%;width:0;height:0;pointer-events:none}#gift .gfx i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px var(--rc);opacity:0;animation:cfly 1.1s cubic-bezier(.15,.8,.3,1) forwards}
+#gift.rr-e .gcard{animation:hpopE .55s cubic-bezier(.3,1.5,.5,1)}#gift.rr-l .gcard{animation:hpopE .65s cubic-bezier(.3,1.6,.5,1)}@keyframes hpopE{0%{transform:scale(.4) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
+#gift.rr-l .gcard::after{content:'';position:absolute;inset:6% 4%;border-radius:8%;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:250% 100%;animation:gshine 2.2s ease-in-out .5s infinite;pointer-events:none;mix-blend-mode:soft-light}@keyframes gshine{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
 #gift{position:absolute;inset:0;z-index:72;display:grid;place-items:center;direction:rtl}#gift .gbg{position:absolute;inset:0;background:rgba(6,16,44,.74)}#gift.out{opacity:0;transition:opacity .25s}
 #gift .gcard{position:relative;width:min(400px,96%);aspect-ratio:1;animation:hpop .4s cubic-bezier(.3,1.4,.5,1)}#gift .gfr{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
 #gift .gx{position:absolute;left:4.6%;top:11.2%;width:12%;aspect-ratio:1;border-radius:50%;background:transparent}
 #gift .gin{position:absolute;left:9%;right:9%;top:25%;bottom:8.5%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;color:#0b2a6b}
-#gift .gic{width:34%;aspect-ratio:1;object-fit:cover;border-radius:18%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));animation:gbx 1.6s ease-in-out infinite}
-#gift .gt{font-weight:900;font-size:clamp(17px,5.4vw,22px);line-height:1.15;text-wrap:balance}#gift p{margin:0;font-size:clamp(13px,3.9vw,15px);line-height:1.35;font-weight:600;color:#24324f;text-wrap:balance}
-#gift .grw{font-weight:900;font-size:clamp(14px,4.4vw,17px);color:#0a7a3a;background:#fff3c4;border-radius:999px;padding:3px 12px}
-#gift .ggo{width:86%;padding:9px 0;border-radius:999px;font-weight:900;font-size:clamp(17px,5vw,21px);color:#0b2a6b;background:linear-gradient(#ffe66d,#ffc21a);box-shadow:0 4px 0 #c98a00,0 6px 12px rgba(0,0,0,.2)}
+#gift .gic{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));animation:gbx 1.6s ease-in-out infinite}
+#gift .gt{margin-top:6px;font-weight:900;font-size:clamp(16px,5vw,20px);line-height:1.15;text-wrap:balance}#gift p{margin:0;font-size:clamp(12px,3.6vw,14px);line-height:1.3;font-weight:600;color:#24324f;text-wrap:balance}
+#gift .grw{font-weight:900;font-size:clamp(12.5px,3.8vw,15px);line-height:1.25;color:#0a7a3a;background:#fff3c4;border-radius:12px;padding:3px 10px;text-wrap:balance}
+#gift .ggo{width:86%;padding:8px 0;border-radius:999px;font-weight:900;font-size:clamp(17px,5vw,21px);color:#0b2a6b;background:linear-gradient(#ffe66d,#ffc21a);box-shadow:0 4px 0 #c98a00,0 6px 12px rgba(0,0,0,.2)}
 #perkBadge{display:inline-flex;align-items:center;background:#ffd23f;color:#0b2a6b;border-radius:999px;padding:4px 10px;font-weight:800;font-size:14px;box-shadow:0 3px 0 #c98a00;animation:gbx 1.6s ease-in-out infinite}#perkBadge b{font-weight:900}
 #perkChip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 124px);right:12px;z-index:6;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:46%;pointer-events:none;direction:rtl}#perkChip img{width:30px;height:30px;border-radius:8px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
 body:not([data-screen="play"]):not([data-screen="intro"]):not([data-screen="pause"]) #perkChip{display:none!important}
@@ -891,6 +928,8 @@ export class Meta {
     // tourist-bus card: income earned inside the boost window counts twice
     const bo = this.save.meta.boost; let extra = 0;
     if (bo && bo.until > now - CAP_H * HOUR) { const a = Math.max(now - h * HOUR, bo.from), z = Math.min(now, bo.until); if (z > a) extra = (z - a) / HOUR; }
+    const vi = this.save.meta.viral; // viral business card: one business earns three times for four hours
+    if (vi && vi.city === city.id && vi.k === k && vi.until > now - CAP_H * HOUR) { const a = Math.max(now - h * HOUR, vi.from), z = Math.min(now, vi.until); if (z > a) extra += (2 * (z - a)) / HOUR; }
     return (h + extra) * this.rate(city, k, b.lv);
   }
   pending(city, k, now = Date.now()) { const st = this.step(city); return Math.floor(this.rawPending(city, k, now) / st) * st; }
@@ -1022,7 +1061,8 @@ export class Meta {
       bigCoin: 10, // ride upgrades were taken out: every ride plays the same, money goes to businesses and cities
       turboAdd: 0,
       magnet: this.perkOn('magnet') ? 30 : 0,
-      hearts: this.perkOn('heart') ? 4 : 3,
+      hearts: 3,
+      shake3: this.perkOn('shake3'),
       brakes: 0,
       finishMul: 1,
       cash: c.f * (this.perkOn('cash2') ? 2 : 1),
@@ -1180,7 +1220,7 @@ export class Meta {
     const route = this.save.runs === 0 ? (CARD.bkk[0]) : water ? (CARD[c.id] ? CARD[c.id][1] : SEA[c.id].name) : (CARD[c.id] ? CARD[c.id][0] : c.street);
     const art = `assets/card_${/sea$/.test(rid) ? rid.replace(/sea$/, '') : rid}_${/sea$/.test(rid) ? 'sea' : 'street'}.webp`;
     let el = $('rideLoad'); if (!el) { el = document.createElement('div'); el.id = 'rideLoad'; $('stage').appendChild(el); }
-    const tip = r.per ? r.note : `${fmt(Math.round(r.tip * c.f) * (this.perkOn('tip2') ? 2 : 1))} ฿`;
+    const tip = r.per ? r.note : `${fmt(Math.round(r.tip * c.f * (this.perkOn('tip2') ? 2 : 1) * (this.save.meta.tipBoost > 0 ? 1.5 : 1)))} ฿`;
     const pk = (this.save.meta.perksOn || []).map((id) => PERKS.find((p) => p.id === id)).filter(Boolean);
     el.innerHTML = `<div class="rlbg" style="background-image:url(${art})"></div><div class="rlc">
       <div class="rlroute">${route}</div>
@@ -1224,7 +1264,7 @@ export class Meta {
       const b = { ...a, shakesTaken: g.shakesTaken + 1, bigCoins: Math.max(0, g.bigCoins - 1) };
       met = !!(r.met(a) || r.met(b)); if (met) g.forgiven = true;
     }
-    const tip = Math.round(r.tip * (met || r.per ? r.pay(g) : 0) * c.f) * (this.perkOn('tip2') ? 2 : 1);
+    const tip = Math.round(r.tip * (met || r.per ? r.pay(g) : 0) * c.f * (this.perkOn('tip2') ? 2 : 1) * (m.tipBoost > 0 ? 1.5 : 1));
     if (tip > 0) out.push({ label: `${r.icon} טיפ מ${r.name}`, amount: tip, rider: true });
     // a weak first ride still has to reach the first business: top up to its price
     const firstCost = this.cost(c, 'shake', 1), sum = g.earnings + tip;
@@ -1259,6 +1299,7 @@ export class Meta {
       if (n === RIDERS.length) this.claimGoal(c, 3, true);
     } else if (!met) out.push({ label: `${r.icon} ${r.name} ${gw(r, 'רצה', 'רצתה', 'רצו')}: ${this.rgoal(r, c)}`, amount: 0, info: true, rider: true });
     this.addXp(xp);
+    if (m.tipBoost > 0) m.tipBoost--;
     if ((m.perksOn || []).length) { m.perksOn = []; const pc = $('perkChip'); if (pc) pc.style.display = 'none'; } // ride perks end with the ride
     if (!this.onWater()) cs.rides = (cs.rides || 0) + 1;
     // the next passenger: a new random one after every ride (never the same one twice in a row),
@@ -1623,7 +1664,7 @@ export class Meta {
       { id: 'r100', on: this.save.runs >= 100, em: '🏆', t: '100 נסיעות!', x: 'אגדה של הכביש. SIAM TOURS מורידים בפניך את הכובע.', b: 60000, st: 25 },
     ];
     const ev = MILE.find((e) => e.on && !got[e.id]);
-    if (!ev) { if (m.cardAt == null) m.cardAt = 3; if (this.save.runs >= m.cardAt) this.queueGiftCard(); return; }
+    if (!ev) { if (m.cardAt == null) m.cardAt = 1 + (Math.random() < 0.5 ? 1 : 0); if (this.save.runs >= m.cardAt) this.queueGiftCard(); return; }
     clearTimeout(this._spT); let tries = 0;
     const go = () => {
       if (!['world', 'city'].includes(this.screen) || got[ev.id]) return;
@@ -1635,89 +1676,149 @@ export class Meta {
     };
     this._spT = setTimeout(go, 1500);
   }
-  giftBusy() { return this.sheetOpen() || $('tour') || $('cele') || $('story') || $('howto') || $('gift') || ($('rideLoad') && $('rideLoad').classList.contains('on')); }
-  // ---------- SIAM GIFT surprise cards ----------
-  // the deck alternates money cards and perk cards; a perk that would do nothing right now is skipped for the next card
+  giftBusy() { return this.sheetOpen() || $('tour') || $('cele') || $('story') || $('howto') || $('gift') || $('chest') || ($('rideLoad') && $('rideLoad').classList.contains('on')); }
+  // ---------- SIAM GIFT: treasure chest, then the gift ----------
+  unbuiltLevel() { return CITIES.some((x) => this.save.meta.reveal.includes(x.id) && BIZ_ORDER.some((k) => this.cs(x.id).biz[k].lv < 4)); }
+  // a gift that would do nothing right now is never drawn
   perkOk(p) {
     const m = this.save.meta, now = Date.now(), c = this.city(), cs = this.cs(c.id);
     if (p.ride) return !(m.perksNext || []).includes(p.id);
     const owned = CITIES.some((x) => BIZ_ORDER.some((k) => this.cs(x.id).biz[k].lv > 0));
     if (p.id === 'build') return this.builds().some((bl) => bl.b.bld.end - now > 3 * MIN);
     if (p.id === 'boost') return owned && !(m.boost && m.boost.until > now);
+    if (p.id === 'viral') return BIZ_ORDER.some((k) => cs.biz[k].lv > 0) && !(m.viral && m.viral.until > now);
     if (p.id === 'collect') { const sum = CITIES.reduce((a, x) => a + BIZ_ORDER.reduce((q, k) => q + this.pending(x, k), 0), 0), hr = BIZ_ORDER.reduce((a, k) => a + this.rate(c, k, cs.biz[k].lv), 0); return sum > 0 && sum >= hr * 0.75; }
-    if (p.id === 'crew') return owned && !(m.crewUntil > now) && CITIES.some((x) => m.reveal.includes(x.id) && BIZ_ORDER.some((k) => this.cs(x.id).biz[k].lv < 4));
+    if (p.id === 'crew') return owned && !(m.crewUntil > now) && this.unbuiltLevel();
+    if (DISC[p.id] != null) return !m.disc && this.unbuiltLevel();
+    if (p.id === 'recommend') return !(m.tipBoost > 0);
+    if (p.id === 'mechanic') return PERKS.filter((x) => x.ride && x.id !== 'revive' && !(m.perksNext || []).includes(x.id)).length >= 3;
     return true;
   }
+  // rarity first (50 / 30 / 15 / 5), then one gift of that rarity; a rarity with nothing usable right now is skipped
   drawGift() {
-    const m = this.save.meta;
-    const fresh = () => {
-      const sh = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-      const mo = sh(CARDS.map((c) => 'm:' + c.id)), pe = sh(PERKS.map((p) => 'p:' + p.id)), out = []; let first = Math.random() < 0.5;
-      while (mo.length || pe.length) { const from = (first && pe.length) || !mo.length ? pe : mo; out.push(from.shift()); first = !first; }
-      return out;
-    };
-    let deck = Array.isArray(m.deck) ? m.deck.filter((k) => /^[mp]:/.test(k) && (k[0] === 'm' ? CARDS.some((c) => 'm:' + c.id === k) : PERKS.some((p) => 'p:' + p.id === k))) : [];
-    if (!deck.length) deck = fresh();
-    for (let tries = 0; tries < 2; tries++) {
-      const i = deck.findIndex((k) => k[0] === 'm' || this.perkOk(PERKS.find((p) => 'p:' + p.id === k)));
-      if (i >= 0) { const k = deck.splice(i, 1)[0]; m.deck = deck; return k[0] === 'm' ? { money: CARDS.find((c) => 'm:' + c.id === k) } : { perk: PERKS.find((p) => 'p:' + p.id === k) }; }
-      deck = fresh();
-    }
-    return { money: CARDS[0] };
+    const m = this.save.meta, pool = PERKS.filter((p) => p.id !== m.lastGift && this.perkOk(p));
+    const by = {}; for (const p of pool) (by[p.r] = by[p.r] || []).push(p);
+    const rs = Object.keys(RARITY).filter((r) => by[r]); if (!rs.length) return { perk: this.perk('money') };
+    let x = Math.random() * rs.reduce((a, r) => a + RARITY[r].w, 0), r = rs[0];
+    for (const k of rs) { x -= RARITY[k].w; if (x <= 0) { r = k; break; } }
+    const list = by[r], p = list[(Math.random() * list.length) | 0];
+    m.lastGift = p.id;
+    return { perk: p };
   }
   queueGiftCard() {
     clearTimeout(this._gfT); let tries = 0;
     const go = () => {
       if (!['world', 'city'].includes(this.screen) || this.save.runs < (this.save.meta.cardAt || 0)) return;
-      if (this.giftBusy()) { if (++tries < 60) this._gfT = setTimeout(go, 800); return; }
-      this.showGiftCard(this.drawGift());
+      if (this.giftBusy() || $('chest')) { if (++tries < 60) this._gfT = setTimeout(go, 800); return; }
+      this.openChest(this.drawGift());
     };
     this._gfT = setTimeout(go, 1500);
   }
-  // apply the card at once (so closing it never loses anything), then show it
-  showGiftCard(card) {
-    const m = this.save.meta, c = this.city(), now = Date.now();
+  // apply the gift at once (so nothing is lost if the game is closed before the chest is opened); returns what the card shows
+  applyGift(card) {
+    const m = this.save.meta, c = this.city(), now = Date.now(), p = card.perk;
     m.cardAt = this.save.runs + 4 + ((Math.random() * 4) | 0);
-    let icon, title, text, reward = '', btn = 'מעולה!', ride = false;
-    if (card.money) {
-      const amt = Math.round((card.money.b * c.f) / 100) * 100; this.save.wallet += amt;
-      icon = 'assets/gift_money.webp'; title = `${card.money.em} ${card.money.t}`; text = card.money.x; reward = `+${fmt(amt)} ฿`; btn = 'אסוף!';
-    } else {
-      const p = card.perk; icon = PERK_ICON(p); title = p.t; text = p.x;
-      if (p.ride) { m.perksNext = [...(m.perksNext || []), p.id]; ride = true; btn = this.screen === 'city' ? 'יוצאים לנסיעה!' : 'מעולה!'; reward = `${PKI(p)} ${p.chip} · לנסיעה הבאה`; }
-      if (p.id === 'build') {
-        const bl = this.builds().filter((x) => x.b.bld.end - now > 3 * MIN).sort((a, b) => b.b.bld.end - a.b.bld.end)[0];
-        if (bl) { text = `${this.bizName(bl.c, bl.k, bl.b.bld.to)} ב${bl.c.name} מוכן עכשיו, בלי לחכות.`; this.finishBuild(bl.c, bl.k); }
-      }
-      if (p.id === 'boost') { m.boost = { from: now, until: now + 2 * HOUR }; reward = '⏱️ פעיל לשעתיים'; }
-      if (p.id === 'collect') { let sum = 0; for (const x of CITIES) for (const k of BIZ_ORDER) sum += this.collect(x, k); text = 'הוא אסף בשבילך את כל הכסף שחיכה בעסקים, בכל הערים.'; reward = `+${fmt(sum)} ฿`; }
-      if (p.id === 'crew') { m.crewUntil = now + 24 * HOUR; reward = `🏗️ ${this.crews()} צוותי בנייה עד מחר`; }
+    const out = { icon: PERK_ICON(p), title: p.t, text: p.x, gain: p.g, btn: 'מעולה!', ride: false, coins: false, r: p.r };
+    if (p.id === 'money') {
+      const mc = CARDS[(Math.random() * CARDS.length) | 0], amt = Math.round((mc.b * c.f) / 100) * 100; this.save.wallet += amt;
+      Object.assign(out, { title: `${mc.em} ${mc.t}`, text: mc.x, gain: `+${fmt(amt)} ฿`, btn: 'אסוף!', coins: true });
+    } else if (p.ride) { m.perksNext = [...(m.perksNext || []), p.id]; out.ride = true; out.btn = this.screen === 'city' ? 'יוצאים לנסיעה!' : 'מעולה!'; }
+    else if (p.id === 'build') {
+      const bl = this.builds().filter((x) => x.b.bld.end - now > 3 * MIN).sort((a, b) => b.b.bld.end - a.b.bld.end)[0];
+      if (bl) { out.gain = `${this.bizName(bl.c, bl.k, bl.b.bld.to)} ב${bl.c.name} מוכן עכשיו`; this.finishBuild(bl.c, bl.k); }
+    } else if (p.id === 'boost') m.boost = { from: now, until: now + 2 * HOUR };
+    else if (p.id === 'viral') {
+      const cs = this.cs(c.id), k = BIZ_ORDER.filter((q) => cs.biz[q].lv > 0).sort((a, b) => this.rate(c, b, cs.biz[b].lv) - this.rate(c, a, cs.biz[a].lv))[0];
+      m.viral = { city: c.id, k, from: now, until: now + 4 * HOUR }; out.gain = `${this.bizName(c, k, cs.biz[k].lv)} מרוויח פי שלושה במשך ארבע שעות`;
+    } else if (p.id === 'collect') { let sum = 0; for (const x of CITIES) for (const k of BIZ_ORDER) sum += this.collect(x, k); out.gain = `+${fmt(sum)} ฿`; out.coins = true; out.btn = 'אסוף!'; }
+    else if (p.id === 'envelope') { const amt = Math.round((45000 * c.f) / 100) * 100; this.save.wallet += amt; out.gain = `+${fmt(amt)} ฿`; out.coins = true; out.btn = 'אסוף!'; }
+    else if (p.id === 'crew') { m.crewUntil = now + 24 * HOUR; out.gain = `צוות בנייה נוסף ל־24 שעות: עכשיו ${this.crews()} צוותים בונים במקביל`; }
+    else if (DISC[p.id] != null) m.disc = { pct: DISC[p.id], id: p.id };
+    else if (p.id === 'recommend') m.tipBoost = 3;
+    else if (p.id === 'mechanic') {
+      const opts = PERKS.filter((x) => x.ride && x.id !== 'revive' && !(m.perksNext || []).includes(x.id)).sort(() => Math.random() - 0.5).slice(0, 3);
+      out.choose = opts; out.btn = '';
+      m.perksNext = [...(m.perksNext || []), opts[0].id]; // closing without a pick keeps the first one
     }
     this.persist();
-    const d = document.createElement('div'); d.id = 'gift';
-    d.innerHTML = `<div class="gbg"></div><div class="gcard"><img class="gfr" src="assets/gift_frame.webp" alt="SIAM GIFT"><button class="gx" aria-label="סגור"></button>
-      <div class="gin"><img class="gic" src="${icon}" alt=""><div class="gt">${title}</div><p>${text}</p>${reward ? `<div class="grw">${reward}</div>` : ''}<button class="ggo">${btn}</button></div></div>`;
-    $('stage').appendChild(d); this.sound.stageUp && this.sound.stageUp();
+    return out;
+  }
+  // stage 1-2: the closed chest; two taps open it. Every chest looks the same, whatever is inside
+  openChest(card) {
+    const info = this.applyGift(card);
+    const d = document.createElement('div'); d.id = 'chest';
+    d.innerHTML = `<div class="cbg"></div><div class="cwrap"><div class="chalo"></div><div class="crays"></div>
+      <div class="cbox"><img class="cbody" src="assets/chest_body.webp" alt=""><div class="cglow"></div><img class="clid" src="assets/chest_lid.webp" alt="SIAM GIFT"></div>
+      <div class="ctap">לחץ לפתיחת המתנה</div></div><div class="cfx"></div>`;
+    $('stage').appendChild(d); this.sound.chestAppear && this.sound.chestAppear();
+    let step = 0, lock = false;
+    const buzz = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+    const box = d.querySelector('.cwrap');
+    const tap = (e) => {
+      e && e.stopPropagation(); if (lock || step >= 2) return;
+      step++;
+      if (step === 1) {
+        box.classList.remove('idle'); box.classList.remove('rattle'); void box.offsetWidth; box.classList.add('rattle');
+        this.sound.chestRattle && this.sound.chestRattle(); buzz(30);
+        d.querySelector('.ctap').textContent = 'עוד לחיצה…';
+        lock = true; setTimeout(() => { lock = false; }, 280);
+      } else {
+        lock = true; box.classList.remove('rattle'); void box.offsetWidth; box.classList.add('burst');
+        this.sound.chestUnlock && this.sound.chestUnlock(); buzz([20, 30, 40]);
+        d.querySelector('.ctap').style.opacity = 0;
+        setTimeout(() => {
+          box.classList.add('open'); this.sound.chestOpen && this.sound.chestOpen(); buzz(60);
+          const fx = d.querySelector('.cfx');
+          for (let i = 0; i < 26; i++) { const s = document.createElement('i'); const ang = (Math.random() * 140 - 70) * Math.PI / 180, dist = 90 + Math.random() * 170; s.style.setProperty('--dx', `${Math.sin(ang) * dist}px`); s.style.setProperty('--dy', `${-Math.cos(ang) * dist - 40}px`); s.style.animationDelay = `${Math.random() * 0.15}s`; fx.appendChild(s); }
+        }, 380);
+        setTimeout(() => { d.classList.add('out'); this.revealGift(info); }, 1250);
+        setTimeout(() => d.remove(), 1700);
+      }
+    };
+    box.classList.add('idle');
+    d.addEventListener('pointerdown', tap);
+  }
+  // stage 3: the card, in its rarity's colours; the rarer, the bigger the reveal
+  revealGift(info) {
+    const R = RARITY[info.r] || RARITY.c;
+    const d = document.createElement('div'); d.id = 'gift'; d.className = `rr-${info.r}`; d.style.setProperty('--rc', R.col); d.style.setProperty('--rca', R.col + '88');
+    const choose = info.choose ? `<div class="gch">${info.choose.map((p, i) => `<button class="gpick${i === 0 ? ' on' : ''}" data-p="${p.id}"><img src="${PERK_ICON(p)}" alt=""><span>${p.chip}</span></button>`).join('')}</div>` : '';
+    d.innerHTML = `<div class="gbg"></div>${info.r === 'e' || info.r === 'l' ? '<div class="grays"></div>' : ''}${info.r === 'l' ? '<div class="gflash"></div>' : ''}<div class="gcard"><img class="gfr" src="assets/gift_frame.webp" alt="SIAM GIFT"><button class="gx" aria-label="סגור"></button>
+      <div class="gin"><div class="gicw"><img class="gic" src="${info.icon}" alt=""><span class="grar">${R.name}</span></div><div class="gt">${info.title}</div><p>${info.text}</p>${info.gain ? `<div class="grw">${info.gain}</div>` : ''}${choose}${info.btn ? `<button class="ggo">${info.btn}</button>` : ''}</div></div><div class="gfx"></div>`;
+    $('stage').appendChild(d); this.sound.giftReveal && this.sound.giftReveal(info.r);
+    const fx = d.querySelector('.gfx'), n = { c: 0, r: 10, e: 22, l: 40 }[info.r] || 0;
+    for (let i = 0; i < n; i++) { const s = document.createElement('i'); const ang = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 160; s.style.setProperty('--dx', `${Math.cos(ang) * dist}px`); s.style.setProperty('--dy', `${Math.sin(ang) * dist}px`); s.style.animationDelay = `${0.15 + Math.random() * 0.25}s`; fx.appendChild(s); }
+    let done = false;
     const close = (go) => {
-      if (d.classList.contains('out')) return;
+      if (done) return; done = true;
       this.sound.gift && this.sound.gift(); d.classList.add('out'); setTimeout(() => d.remove(), 250);
       this.setBars(); this.bump('.pill'); if (this.screen === 'city') { this.renderLive(); this.showPerkBadge(); }
-      if (go && ride && this.screen === 'city') setTimeout(() => $('rideBtn') && $('rideBtn').click(), 260);
+      if (go && (info.ride || info.choose) && this.screen === 'city') setTimeout(() => $('rideBtn') && $('rideBtn').click(), 260);
     };
-    d.querySelector('.ggo').onclick = (e) => { e.stopPropagation(); if (card.money || card.perk.id === 'collect') this.flyCoins(e.currentTarget); close(true); };
+    for (const b of d.querySelectorAll('.gpick')) b.onclick = (e) => {
+      e.stopPropagation(); const m = this.save.meta, first = info.choose[0].id;
+      m.perksNext = (m.perksNext || []).filter((x) => x !== first); m.perksNext.push(b.dataset.p); this.persist();
+      for (const o of d.querySelectorAll('.gpick')) o.classList.toggle('on', o === b);
+      setTimeout(() => close(true), 250);
+    };
+    const go = d.querySelector('.ggo'); if (go) go.onclick = (e) => { e.stopPropagation(); if (info.coins) this.flyCoins(e.currentTarget); close(true); };
     d.querySelector('.gx').onclick = (e) => { e.stopPropagation(); close(false); };
     d.querySelector('.gbg').onclick = () => close(false);
   }
-  // ride perks waiting for the next ride: a small badge above the route cards
+  // gifts still waiting (next ride, discount, tip bonus): a small badge above the route cards
   showPerkBadge() {
     const box = document.querySelector('#cityScr .rtop'); if (!box) return;
-    let el = $('perkBadge'); const list = (this.save.meta.perksNext || []).map((id) => PERKS.find((p) => p.id === id)).filter(Boolean);
-    if (!list.length) { if (el) el.remove(); return; }
+    const m = this.save.meta; let el = $('perkBadge');
+    const list = (m.perksNext || []).map((id) => PERKS.find((p) => p.id === id)).filter(Boolean);
+    const extra = []; if (m.disc) extra.push(this.perk(m.disc.id)); if (m.tipBoost > 0) extra.push(this.perk('recommend'));
+    const all = [...list, ...extra];
+    if (!all.length) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement('button'); el.id = 'perkBadge'; box.insertBefore(el, box.firstChild); }
-    el.innerHTML = `<b>לנסיעה הבאה:</b>${list.slice(0, 4).map((p) => PKI(p)).join('')}${list.length > 4 ? `<b>+${list.length - 4}</b>` : ''}`;
-    el.onclick = () => { this.sound.click(); this.toast(list.map((p) => p.chip).join(' · ') + ' · פעיל בנסיעה הבאה בלבד', 3000); };
+    el.innerHTML = `<b>🎁 מחכה לך:</b>${all.slice(0, 4).map((p) => PKI(p)).join('')}${all.length > 4 ? `<b>+${all.length - 4}</b>` : ''}`;
+    const lines = [...list.map((p) => `${p.chip} (בנסיעה הבאה)`), ...(m.disc ? [m.disc.pct >= 1 ? 'הבנייה הבאה בחינם' : `הנחה של ${Math.round(m.disc.pct * 100)}% על הבנייה הבאה`] : []), ...(m.tipBoost > 0 ? [`טיפים +50% · עוד ${m.tipBoost} נסיעות`] : [])];
+    el.onclick = () => { this.sound.click(); this.toast(lines.join(' · '), 3200); };
   }
-  // called by the game when a ride starts: the waiting perks move to this ride, and only this ride
+  // called by the game when a ride starts: the waiting ride gifts move to this ride, and only this ride
   beginRide() {
     const m = this.save.meta; m.perksOn = (m.perksNext || []).filter((id) => PERKS.some((p) => p.id === id && p.ride)); m.perksNext = []; this.persist();
     let el = $('perkChip'); if (!el) { el = document.createElement('div'); el.id = 'perkChip'; $('stage').appendChild(el); }
@@ -1726,6 +1827,8 @@ export class Meta {
   }
   perkOn(id) { return (this.save.meta.perksOn || []).includes(id); }
   perk(id) { return PERKS.find((p) => p.id === id); }
+  // the next build or upgrade, after a SIAM GIFT discount
+  buildCost(c, k, lv) { const d = this.save.meta.disc, full = this.cost(c, k, lv); return d ? Math.round((full * (1 - d.pct)) / 500) * 500 : full; }
   dailyGift() {
     const m = this.save.meta, today = new Date().toDateString();
     // the gift starts on the second day of play: the first day already has the story, the agent and the first rides
@@ -1964,7 +2067,7 @@ export class Meta {
     const hintK = this.save.meta.collected1 ? null : BIZ_ORDER.find((k) => cs.biz[k].lv && !cs.biz[k].bld && this.pending(c, k) >= this.showMin(c));
     for (const e of $('cityItems').querySelectorAll('.biz')) {
       const k = e.dataset.k, b = cs.biz[k], p = this.pending(c, k), full = b.lv && now - b.t >= CAP_H * HOUR;
-      const nextCost = b.lv < 4 ? this.cost(c, k, b.lv + 1) : 0, vip = this.vip && this.vip.k === k && !b.bld;
+      const nextCost = b.lv < 4 ? this.buildCost(c, k, b.lv + 1) : 0, vip = this.vip && this.vip.k === k && !b.bld;
       let state, inner;
       if (b.bld) {
         const left = b.bld.end - now, tot = this.buildMs(k, b.bld.to), pct = Math.max(0, Math.min(100, (1 - left / tot) * 100));
@@ -2036,10 +2139,11 @@ export class Meta {
   // ---------- building ----------
   startBuild(k) {
     const c = this.city(), b = this.cs(c.id).biz[k], nx = b.lv + 1; if (nx > 4 || b.bld) return;
-    const cost = this.cost(c, k, nx); if (this.save.wallet < cost) return;
+    const full = this.cost(c, k, nx), cost = this.buildCost(c, k, nx); if (this.save.wallet < cost) return;
     if (this.crewsBusy()) { this.toast('כל צוותי הבנייה עסוקים'); return; }
     if (b.lv) { this.save.wallet += this.takePending(c, k); } // bank what was waiting
-    this.save.wallet -= cost; b.bld = { to: nx, end: Date.now() + this.buildMs(k, nx), cost };
+    this.save.wallet -= cost; b.bld = { to: nx, end: Date.now() + this.buildMs(k, nx), cost: full };
+    if (this.save.meta.disc) { delete this.save.meta.disc; this.showPerkBadge(); }
     this.persist(); this.sound.click(); track.biz();
     this.closeSheet(); this.setBars(); this.renderLive();
     this.toast(`הבנייה התחילה · ${tfmt(this.buildMs(k, nx))}`);
@@ -2113,7 +2217,7 @@ export class Meta {
       upd(); clearInterval(this.sheetTick); this.sheetTick = setInterval(upd, 1000);
       return;
     }
-    const cost = nx <= 4 ? this.cost(c, k, nx) : 0, can = nx <= 4 && this.save.wallet >= cost;
+    const full = nx <= 4 ? this.cost(c, k, nx) : 0, cost = nx <= 4 ? this.buildCost(c, k, nx) : 0, can = nx <= 4 && this.save.wallet >= cost;
     const p = this.pending(c, k), cap = this.rate(c, k, lv) * CAP_H, busy = this.crewsBusy(), crewCost = CREW_COST[this.save.meta.crews || 1];
     const body = lv
       ? `<p class="line small" style="margin:2px 6px 6px">${story(c, k, lv)}</p>
@@ -2121,9 +2225,9 @@ export class Meta {
          <div class="bar"><i style="width:${cap ? Math.min(100, (p / cap) * 100) : 0}%"></i></div><p class="small">בקופה ${fmt(p)} מתוך ${fmt(cap)} ฿</p>
 `
       : `<p class="line small" style="margin:2px 6px 6px">${story(c, k, 1)}</p><p class="line">יכניס <b>${fmt(this.rate(c, k, 1))} ฿</b> לשעה, גם כשלא משחקים</p>`;
-    const next = nx <= 4 ? `<p class="small">זמן בנייה ${tfmt(this.buildMs(k, nx))} · ${BUILD_XP(cost)} XP</p>` : '';
+    const next = nx <= 4 ? `<p class="small">זמן בנייה ${tfmt(this.buildMs(k, nx))} · ${BUILD_XP(full)} XP</p>` : '';
     const btn = nx <= 4
-      ? `<button class="big" id="bBuy" ${can && !busy ? '' : 'disabled'}>${lv ? 'שדרוג ל' + this.bizName(c, k, nx) : 'בנייה'} · ${COIN}${fmt(cost)}</button>
+      ? `<button class="big" id="bBuy" ${can && !busy ? '' : 'disabled'}>${lv ? 'שדרוג ל' + this.bizName(c, k, nx) : 'בנייה'} · ${cost < full ? `<s>${fmt(full)}</s> ` : ''}${cost ? COIN + fmt(cost) : 'בחינם!'}</button>
          ${busy ? `<p class="small">${this.crews() > 1 ? `כל ${this.crews()} צוותי הבנייה עסוקים` : 'צוות הבנייה עסוק בעסק אחר'}</p>${crewCost ? `<button class="alt" id="bCrew" ${this.save.meta.stars >= crewCost ? '' : 'disabled'}>צוות בנייה נוסף · ${crewCost} ${STAR}</button><p class="small">צוות נוסף נשאר שלך לתמיד ובונה במקביל${this.save.meta.stars >= crewCost ? '' : ` · חסרים ${crewCost - this.save.meta.stars} ${STAR}`}</p>` : ''}` : can ? '' : `<p class="small">חסרים ${fmt(cost - this.save.wallet)} ฿</p>`}`
       : '<p class="line"><b>רמה מקסימלית!</b></p>';
     const head = c.sprites ? `<img class="sprbig" src="${this.spr(c, k, Math.max(1, lv))}" alt="">` : `<div class="em">${this.bizIcon(c, k)}</div>`;
@@ -2202,7 +2306,7 @@ export class Meta {
     const faq = [
       ['איך מרוויחים כסף?', 'יוצאים לנסיעות בכביש או במים, אוספים מטבעות ומשלימים את המשימה של הנוסע בשביל טיפ. עסקים שקונים מרוויחים בשבילך גם כשאתה לא משחק.'],
       ['מה עושים עם הכסף?', 'קונים עסקים בעיר ומשדרגים אותם עד רמה 4. כל עסק מכניס כסף כל הזמן, עד 8 שעות, אז כדאי לחזור ולאסוף.'],
-      ['מה זה כרטיסי SIAM GIFT?', 'כל כמה נסיעות קופץ כרטיס הפתעה. חלק נותנים כסף, וחלק נותנים הטבה: לב נוסף, מגן, טורבו, טיפ כפול ועוד. הטבה לנסיעה עובדת בנסיעה הבאה בלבד, בכל מסלול, ונגמרת בסופה.'],
+      ['מה זה SIAM GIFT?', 'כל כמה נסיעות מגיעה תיבת אוצר. פותחים אותה בשתי לחיצות, ובתוכה מתנה: כסף, הנחה על בנייה, עזרה לעסקים, או הטבה לנסיעה הבאה כמו מגן, טורבו וטיפ כפול. יש ארבע רמות: נפוץ, נדיר, אפי ואגדי. הטבה לנסיעה עובדת בנסיעה הבאה בלבד, בכל מסלול.'],
       ['למה צריך כוכבים?', 'כוכבים מקבלים על נסיעות טובות ומשימות. בעזרתם מקצרים בנייה ומשלמים על הטיסה ליעד הבא.'],
       ['איך פותחים יעד חדש?', 'במפת תאילנד מקישים על יעד מעורפל ורואים מה צריך: רמה מסוימת, כרטיס בבאט וכוכבים.'],
       ['איך נפתח מסלול המים?', 'בכל יעד מתחילים בכביש. כשמגיעים לרמה מסוימת (בבנגקוק רמה 3) נפתח גם מסלול המים, עם כלי שייט ומכשולים משלו.'],

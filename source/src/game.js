@@ -537,7 +537,7 @@ export class Game {
 
   startRun() {
     this.resetRun();
-    this.state = 'playing'; this.goldTarget = this.mods.goldEasy ? 60 : GOLD_TARGET; this.goldAt = this.mods.goldEasy ? 0.3 : GOLD_AT; // SIAM GIFT 'lost ticket': the gold card comes early
+    this.state = 'playing'; this.goldTarget = this.mods.goldEasy ? 60 : GOLD_TARGET; this.goldAt = this.mods.goldEasy ? 0.3 : GOLD_AT; this.turboAts = this.mods.shake3 ? [0.24, 0.5, 0.76] : TURBO_AT; // SIAM GIFT: a third shake // SIAM GIFT 'lost ticket': the gold card comes early
     // each city's signature moment: a ~20 s stretch somewhere in the middle of the street, a different spot every ride
     const ev = {
       bkk: { id: 'rush', title: '🚦 שעת עומס!', name: 'מוניות וטוק־טוקים עוברים נתיב · השחל ביניהם בלי לגעת' },
@@ -850,7 +850,7 @@ export class Game {
     if (kind === 'bridge' && special !== 'gold') item = null; // keep the bridge row clean: the shake / big coin waits for the next row
     else if (special === 'gold') item = 'ticket';
     else if (this.surfDue) { item = 'surf'; }
-    else if (this.turboIdx < 2 && rowDist > TURBO_AT[this.turboIdx] * LEVEL.length && this.calmAhead(rowDist, kind, special)) item = 'turbo';
+    else if (this.turboIdx < (this.turboAts || TURBO_AT).length && rowDist > (this.turboAts || TURBO_AT)[this.turboIdx] * LEVEL.length && this.calmAhead(rowDist, kind, special)) item = 'turbo';
     else if (this.stickyIdx < 2 && rowDist > STICKY_AT[this.stickyIdx] * LEVEL.length) item = 'sticky';
     else if (eta > this.nextBig) item = 'c100';
     const startZ = arcFrom !== null ? arcFrom + 3 : z + rowHd + 1.5;

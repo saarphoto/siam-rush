@@ -164,6 +164,26 @@ export class Sound {
     this.noise(0.9, { vol: 0.07, f: 7000, q: 0.6, type: 'highpass', when: 0.45 });
     for (let i = 0; i < 6; i++) this.tone(1500 + i * 180, 0.12, { type: 'square', vol: 0.025, when: 0.7 + i * 0.07 });
   }
+  // SIAM GIFT treasure chest
+  chestAppear() { this.noise(0.25, { vol: 0.06, f: 600, fEnd: 2200, q: 0.7 }); [0, 7].forEach((st, i) => this.tone(392 * Math.pow(2, st / 12), 0.35, { type: 'sine', vol: 0.06, when: 0.05 + i * 0.08 })); }
+  chestRattle() { // wood knocks and a short metal rattle of the lock
+    for (let i = 0; i < 3; i++) { this.noise(0.05, { vol: 0.16, f: 260, q: 2, type: 'bandpass', when: i * 0.09 }); this.tone(1700 + i * 140, 0.05, { type: 'square', vol: 0.025, when: i * 0.09 + 0.01 }); }
+  }
+  chestUnlock() { // a heavier shake, then a crisp metallic clack
+    for (let i = 0; i < 4; i++) this.noise(0.05, { vol: 0.18, f: 230, q: 2, type: 'bandpass', when: i * 0.07 });
+    this.tone(2400, 0.07, { type: 'square', vol: 0.06, when: 0.3 }); this.tone(1200, 0.12, { type: 'triangle', vol: 0.08, when: 0.31, slide: 0.6 }); this.noise(0.06, { vol: 0.14, f: 4200, q: 3, when: 0.3 });
+  }
+  chestOpen() { // lid creak, whoosh of light, rising shimmer
+    this.noise(0.3, { vol: 0.07, f: 400, fEnd: 900, q: 6 });
+    this.noise(0.6, { vol: 0.1, f: 800, fEnd: 5000, q: 0.6, when: 0.05 });
+    [0, 4, 7, 12, 16].forEach((st, i) => this.tone(523 * Math.pow(2, st / 12), 0.6, { type: 'sine', vol: 0.06, when: 0.12 + i * 0.05 }));
+  }
+  giftReveal(r = 'c') { // the rarer the gift, the bigger the fanfare
+    const n = { c: 3, r: 4, e: 6, l: 8 }[r] || 3, base = { c: 523, r: 587, e: 659, l: 784 }[r] || 523, sc = [0, 4, 7, 12, 16, 19, 24, 28];
+    for (let i = 0; i < n; i++) this.tone(base * Math.pow(2, sc[i] / 12), 0.35, { type: 'triangle', vol: 0.1, when: i * 0.06 });
+    if (r === 'e' || r === 'l') { this.noise(1.0, { vol: 0.07, f: 7000, q: 0.6, type: 'highpass', when: 0.2 }); [0, 7, 12].forEach((st, i) => this.tone(base * 2 * Math.pow(2, st / 12), 0.8, { type: 'sine', vol: 0.05, when: 0.35 + i * 0.04 })); }
+    if (r === 'l') { if (this.ctx && this.amb && !this.muted) this.boom(0.02, 60, 0.18); for (let i = 0; i < 8; i++) this.tone(1800 + i * 220, 0.1, { type: 'square', vol: 0.02, when: 0.5 + i * 0.06 }); }
+  }
   click() { this.tone(900, 0.06, { type: 'square', vol: 0.05 }); }
   engine(speed, running) {
     if (!this.ctx) return;
