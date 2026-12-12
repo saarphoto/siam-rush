@@ -726,7 +726,7 @@ button:active,.bag:active,[role=button]:active{scale:.96}
 #tour .dots i{width:7px;height:7px;border-radius:50%;background:rgba(11,42,107,.2)}
 #tour .dots i.on{background:#0b2a6b;width:18px;border-radius:4px}
 #tour .sk{flex:none;background:none;color:#7a86a0;font-weight:700;font-size:15px;padding:8px 6px;text-decoration:underline}
-.stl{height:1.05em;width:auto;vertical-align:-0.2em;display:inline-block}
+.stl{height:1.05em;width:auto;vertical-align:-0.04em;display:inline-block} /* the logo's letters stand at the bottom of the image: its bottom goes on the text's baseline, so the letters line up with the words */
 .pin.lock .plate b{background:none;border:0;box-shadow:none;padding:0}
 .pin.lock{opacity:.6;filter:saturate(.75)}
 .pin.lock .lab{filter:blur(.3px)}
@@ -826,7 +826,7 @@ body:not([data-screen="play"]):not([data-screen="intro"]):not([data-screen="paus
 #tour .tc.down .ar,#tour .tc.up .ar{border-color:#ffc928!important;background:#fff8e8!important}
 #tour .tbody{display:flex;align-items:center;gap:12px;margin-bottom:8px}#tour .txt{flex:1;min-width:0;text-align:center}
 #tour .tt{position:relative;display:inline-block;font:800 26px/1.15 'Rubik',sans-serif;text-wrap:balance;color:#0b2a6b;margin:0 0 8px;padding-bottom:6px}
-#tour .tt>span{position:relative;z-index:1}#tour .tt::after{content:'';position:absolute;left:8%;right:8%;bottom:0;height:7px;border-radius:50%;border-bottom:4px solid #ffc928;transform:rotate(-1.5deg)}
+#tour .tt>span{position:relative;z-index:1}#tour .tt .tl{display:block;white-space:nowrap}#tour .tt::after{content:'';position:absolute;left:8%;right:8%;bottom:0;height:7px;border-radius:50%;border-bottom:4px solid #ffc928;transform:rotate(-1.5deg)}
 #tour .tt .rays{position:absolute;right:-22px;top:-12px;width:22px;height:22px;background:linear-gradient(#ffc928,#ffc928) 50% 0/4px 9px no-repeat,linear-gradient(#ffc928,#ffc928) 100% 70%/9px 4px no-repeat;transform:rotate(18deg);border-radius:3px}
 #tour p{text-align:center!important;font-size:16px!important;line-height:1.38!important;color:#1d2d55!important;margin:0!important;text-wrap:balance}
 #tour .avw{flex:none;width:80px;height:80px;border-radius:50%;padding:4px;background:linear-gradient(180deg,#ffe066,#e8a400);box-shadow:0 3px 0 #b07800,0 6px 12px rgba(0,0,0,.25)}
@@ -1507,6 +1507,7 @@ export class Meta {
       const last = i === steps.length - 1;
       card.innerHTML = `<span class="ar"></span><img class="crown" src="assets/tour_crown.webp" alt=""><div class="tbody"><div class="txt"><b class="tt"><span>${s.t}</span><i class="rays"></i></b><p>${s.x}</p></div><span class="avw"><img class="av" src="assets/agent_asaf.webp" alt=""></span></div>
         ${s.tap ? `<div class="rw"><span class="tapme">👆 ${s.tap}</span></div>` : `<div class="rw"><button class="nx">${last ? 'יאללה, מתחילים!' : 'הבא'} <i class="pl"></i></button><span class="dots">${dots}</span>${last ? '' : '<button class="sk">דלג</button>'}</div>`}`;
+      { const tt = card.querySelector('.tt'), txt = card.querySelector('.txt'); if (tt && txt && tt.querySelector('.tl')) { let fs = 24; tt.style.fontSize = fs + 'px'; while (fs > 15 && tt.offsetWidth > txt.clientWidth) tt.style.fontSize = --fs + 'px'; } } // fixed two-line titles shrink to fit, never wrap to a third line
       card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
       if (!e) { hole.className = 'th none'; card.className = 'tc mid'; card.style.top = ''; card.style.top = Math.round(H * 0.45 - card.offsetHeight / 2) + 'px'; }
       else {
@@ -1652,7 +1653,7 @@ export class Meta {
       if (this.screen !== 'world' || $('tour')) return;
       const bkk = () => $('pins').querySelector('.pin[data-c="bkk"] .lab');
       this.runTour([
-        { t: `היי, אני אסף, הסוכן שלך מ־${'<img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS">'}`, x: 'המזוודות שלך הלכו לאיבוד, אבל אל דאגה: ביחד נבנה לך חופשת חלומות בתאילנד.' },
+        { t: `<span class="tl">היי, אני אסף!</span><span class="tl">הסוכן שלך מ־${'<img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS">'}</span>`, x: 'המזוודות שלך הלכו לאיבוד, אבל אל דאגה: ביחד נבנה לך חופשת חלומות בתאילנד.' },
         { el: bkk, t: 'המסע מתחיל בבנגקוק', x: 'כאן מרוויחים את הכסף הראשון ופותחים את העסקים הראשונים. שאר היעדים מחכים מתחת לעננים, ונפתחים ככל שמתקדמים.', tap: 'הקש על בנגקוק' },
       ], () => { seen.world = 1; this.persist(); });
     }, 700);
@@ -2396,7 +2397,7 @@ export class Meta {
       <button class="alt" id="lBoss">🧪 מצב יוצר: 50 מיליון ฿ ורמה 40</button>
       <button class="alt" id="lFull">🧪 מצב בדיקה: השלם את העיר הנוכחית ל־100%</button></div>
       <button class="alt" id="lNew" style="border-color:#d43a5a;color:#d43a5a;box-shadow:0 4px 0 #d43a5a">משחק חדש מההתחלה</button>
-      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 13.12 · 00:30${(() => { try { const q = JSON.parse(localStorage.getItem('tl_perf') || 'null'); return q ? ` · נסיעה אחרונה: ${q.fps} פריימים בשנייה · איכות ${q.q}` : ''; } catch (e) { return ''; } })()}</p>`, () => {
+      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 13.12 · 00:20${(() => { try { const q = JSON.parse(localStorage.getItem('tl_perf') || 'null'); return q ? ` · נסיעה אחרונה: ${q.fps} פריימים בשנייה · איכות ${q.q}` : ''; } catch (e) { return ''; } })()}</p>`, () => {
       $('lBack').onclick = () => { this.sound.click(); this.openLevel(); };
       $('lSnd').onclick = () => { this.toggleSound(); this.openSettings(); };
       $('lBar').onclick = () => { this.sound.click(); const on = !document.documentElement.classList.contains('vbar'); document.documentElement.classList.toggle('vbar', on); try { localStorage.setItem('tl_vbar', on ? '1' : '0'); } catch (e) {} this.openSettings(); };
