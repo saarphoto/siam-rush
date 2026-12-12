@@ -347,28 +347,28 @@ const CARDS = [
 // the next ride (any route, any city), work for that one ride only and end with it; the others act at once. No gift gives stars.
 const RARITY = { c: { w: 50, name: 'נפוץ', col: '#3fae49' }, r: { w: 30, name: 'נדיר', col: '#2f80ed' }, e: { w: 15, name: 'אפי', col: '#9b51e0' }, l: { w: 5, name: 'אגדי', col: '#f2b705' } };
 const PERKS = [
-  { id: 'shake3', r: 'c', ride: 1, img: 'heart', chip: 'שייק נוסף', t: 'מוכר השייקים פינק אותך!', x: 'מוכר השייקים בשוק החליט לפנק אותך בשייק נוסף על חשבון הבית.', g: 'שלושה שייקים במקום שניים בנסיעה הבאה' },
+  { id: 'shake3', r: 'c', ride: 1, img: 'shake3', chip: 'שייק נוסף', t: 'מוכר השייקים פינק אותך!', x: 'מוכר השייקים בשוק החליט לפנק אותך בשייק נוסף על חשבון הבית.', g: 'שלושה שייקים במקום שניים בנסיעה הבאה' },
   { id: 'shield', r: 'c', ride: 1, img: 'shield', chip: 'ברכת הנזיר', t: 'נזיר בירך את הטוק־טוק שלך!', x: 'בדרך למקדש פגשת נזיר שהעניק לך ברכה לנסיעה בטוחה.', g: 'ההתנגשות הראשונה בנסיעה הבאה לא מורידה לב' },
   { id: 'turbo', r: 'c', ride: 1, img: 'turbo', chip: 'טורבו', t: 'הכביש כולו שלך!', x: 'יצאת מוקדם במיוחד והצלחת להקדים את הפקקים של תאילנד.', g: 'הנסיעה הבאה מתחילה בטורבו' },
   { id: 'ease', r: 'c', ride: 1, img: 'happy', chip: 'נוסע סלחן', t: 'הנוסע שלך בחופשה טובה!', x: 'הנוסע הבא שלך בדיוק חזר ממסאז׳ מפנק. שום דבר לא יהרוס לו את מצב הרוח.', g: 'הנוסע מוותר לך על טעות אחת במשימה שלו' },
   { id: 'collect', r: 'c', img: 'agent', t: 'הסוכן עשה בשבילך סיבוב!', x: 'הסוכן של SIAM TOURS עבר בכל העסקים שלך ואסף עבורך את הכסף שהצטבר.', g: '' },
-  { id: 'magnet', r: 'r', ride: 1, img: 'magnet', chip: 'קמע מזל', t: 'קנית קמע מזל בשוק!', x: 'רוכל בשוק הלילה מכר לך קמע מסתורי והבטיח שהוא מושך כסף. מסתבר שהוא לא צחק!', g: 'מגנט מטבעות ב־30 השניות הראשונות של הנסיעה הבאה' },
+  { id: 'magnet', r: 'r', ride: 1, img: 'amulet', chip: 'קמע מזל', t: 'קנית קמע מזל בשוק!', x: 'רוכל בשוק הלילה מכר לך קמע מסתורי והבטיח שהוא מושך כסף. מסתבר שהוא לא צחק!', g: 'מגנט מטבעות ב־30 השניות הראשונות של הנסיעה הבאה' },
   { id: 'xp2', r: 'r', ride: 1, img: 'xp', chip: 'ניקוד כפול', t: 'קיבלת שיעור נהיגה במתנה!', x: 'נהג טוק־טוק ותיק לימד אותך כמה מהטריקים שלו. עכשיו אתה מוכן לדרך.', g: 'ניקוד כפול לרמה בנסיעה הבאה' },
   { id: 'tip2', r: 'r', ride: 1, img: 'celeb', chip: 'טיפ כפול', t: 'הסלב פתח את הארנק!', x: 'תייר מפורסם המליץ עליך לחברים שלו והבטיח טיפ מפנק במיוחד.', g: 'אם תעמוד במשימת הנוסע בנסיעה הבאה, הטיפ כפול' },
   { id: 'money', r: 'r', img: 'money', t: '', x: '', g: '' },
-  { id: 'bargain', r: 'r', img: 'agent', t: 'התמקחת כמו מקומי!', x: 'אחרי משא ומתן ארוך, הצלחת להשיג מחיר שאפילו המקומיים היו מתגאים בו.', g: 'הנחה של 20% על הבנייה או השדרוג הבאים' },
-  { id: 'recommend', r: 'r', img: 'celeb', t: 'כולם ממליצים עליך!', x: 'הנוסעים שלך לא מפסיקים לספר לחברים על החוויה שלהם איתך.', g: 'תוספת של 50% לטיפים בשלוש הנסיעות הבאות, כשהמשימה מצליחה' },
+  { id: 'bargain', r: 'r', img: 'bargain', t: 'התמקחת כמו מקומי!', x: 'אחרי משא ומתן ארוך, הצלחת להשיג מחיר שאפילו המקומיים היו מתגאים בו.', g: 'הנחה של 20% על הבנייה או השדרוג הבאים' },
+  { id: 'recommend', r: 'r', img: 'recommend', t: 'כולם ממליצים עליך!', x: 'הנוסעים שלך לא מפסיקים לספר לחברים על החוויה שלהם איתך.', g: 'תוספת של 50% לטיפים בשלוש הנסיעות הבאות, כשהמשימה מצליחה' },
   { id: 'cash2', r: 'e', ride: 1, img: 'storm', chip: 'מטבעות כפול', t: 'סערה של מטבעות!', x: 'סערה טרופית עברה בעיר ופיזרה מטבעות בכל הרחובות. איזה מזל שיצאת בדיוק עכשיו!', g: 'כל מטבע שווה כפול בנסיעה הבאה' },
   { id: 'gold', r: 'e', ride: 1, img: 'ticket', chip: 'כרטיס זהב מוקדם', t: 'תייר איבד כרטיס זהב!', x: 'תייר ממהר הפיל כרטיס זהב ברחוב. כדאי לפקוח עיניים בנסיעה הבאה.', g: 'כרטיס הזהב מופיע כבר אחרי 60 מטבעות, במקום בסוף המסלול' },
   { id: 'build', r: 'e', img: 'build', t: 'פועלי הבניין הפתיעו אותך!', x: 'צוות הבנייה עבד שעות נוספות וסיים את העבודה הרבה לפני הזמן.', g: '' },
   { id: 'boost', r: 'e', img: 'bus', t: 'אוטובוס תיירים הגיע לעיר!', x: 'אוטובוס מלא בתיירים הגיע לעיר, וכולם מחפשים איפה לאכול, לבלות ולקנות.', g: 'כל העסקים שלך מרוויחים כפול במשך שעתיים' },
-  { id: 'viral', r: 'e', img: 'bus', t: 'העסק שלך הפך לוויראלי!', x: 'בלוגר טיולים מפורסם פרסם סרטון על העסק שלך. פתאום כולם רוצים להגיע.', g: '' },
-  { id: 'envelope', r: 'e', img: 'money', t: 'קיבלת מעטפה אדומה!', x: 'משפחה מקומית הזמינה אותך לחגיגות ראש השנה הסיני והעניקה לך מעטפת מזל.', g: '' },
-  { id: 'mechanic', r: 'e', img: 'turbo', t: 'המוסכניק עשה לך טובה!', x: 'עצרת אצל מוסכניק מקומי, והוא החליט לשדרג לך את כלי הרכב על חשבון הבית.', g: 'בחר שדרוג אחד לנסיעה הבאה:' },
+  { id: 'viral', r: 'e', img: 'viral', t: 'העסק שלך הפך לוויראלי!', x: 'בלוגר טיולים מפורסם פרסם סרטון על העסק שלך. פתאום כולם רוצים להגיע.', g: '' },
+  { id: 'envelope', r: 'e', img: 'envelope', t: 'קיבלת מעטפה אדומה!', x: 'משפחה מקומית הזמינה אותך לחגיגות ראש השנה הסיני והעניקה לך מעטפת מזל.', g: '' },
+  { id: 'mechanic', r: 'e', img: 'mechanic', t: 'המוסכניק עשה לך טובה!', x: 'עצרת אצל מוסכניק מקומי, והוא החליט לשדרג לך את כלי הרכב על חשבון הבית.', g: 'בחר שדרוג אחד לנסיעה הבאה:' },
   { id: 'revive', r: 'l', ride: 1, img: 'revive', chip: 'הזדמנות שנייה', t: 'היום המזל בצד שלך!', x: 'ביקרת במקדש וביקשת הזדמנות נוספת. נראה שמישהו שם למעלה הקשיב.', g: 'אם תיפסל בנסיעה הבאה, ממשיכים מאותה נקודה עם לבבות מלאים. פעם אחת' },
   { id: 'crew', r: 'l', img: 'crew', t: 'צוות בנייה התפנה במיוחד בשבילך!', x: 'צוות בנייה מקומי סיים פרויקט מוקדם והציע לעזור לך ללא תשלום.', g: '' },
-  { id: 'deal', r: 'l', img: 'ticket', t: 'הסוכן סגר לך עסקה!', x: 'הסוכן של SIAM TOURS הפעיל את הקשרים שלו והשיג לך מחיר מיוחד.', g: 'הנחה של 50% על הבנייה או השדרוג הבאים' },
-  { id: 'investor', r: 'l', img: 'agent', t: 'משקיע מקומי מאמין בך!', x: 'איש עסקים תאילנדי שמע על ההצלחה שלך והחליט להשקיע בעסק הבא שלך.', g: 'הבנייה או השדרוג הבאים בחינם' },
+  { id: 'deal', r: 'l', img: 'deal', t: 'הסוכן סגר לך עסקה!', x: 'הסוכן של SIAM TOURS הפעיל את הקשרים שלו והשיג לך מחיר מיוחד.', g: 'הנחה של 50% על הבנייה או השדרוג הבאים' },
+  { id: 'investor', r: 'l', img: 'investor', t: 'משקיע מקומי מאמין בך!', x: 'איש עסקים תאילנדי שמע על ההצלחה שלך והחליט להשקיע בעסק הבא שלך.', g: 'הבנייה או השדרוג הבאים בחינם' },
 ];
 const DISC = { bargain: 0.2, deal: 0.5, investor: 1 };
 const PERK_ICON = (p) => `assets/gift_${p.img}.webp`;
@@ -774,13 +774,13 @@ button:active,.bag:active,[role=button]:active{scale:.96}
 #chest .cwrap{position:relative;width:min(300px,72vw);aspect-ratio:1;animation:cin .55s cubic-bezier(.2,1.25,.4,1) both;cursor:pointer}
 #chest .chalo{position:absolute;inset:-28%;background:radial-gradient(circle,rgba(255,214,90,.5) 0,rgba(255,196,60,.16) 38%,transparent 64%);animation:chal 2.6s ease-in-out infinite;pointer-events:none}
 #chest .crays{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,rgba(255,226,130,.5) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 55%);mask:radial-gradient(circle,#000 0,transparent 55%);opacity:0;transform:scale(.4);transition:opacity .35s,transform .6s cubic-bezier(.2,.9,.3,1);animation:cspin 9s linear infinite;pointer-events:none}
-#chest .cbox{position:absolute;inset:0}#chest .cbody,#chest .clid{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
-#chest .clid{transform-origin:50% 52%;transition:transform .55s cubic-bezier(.25,1.4,.4,1)}
-#chest .cglow{position:absolute;left:14%;right:14%;top:43%;height:16%;border-radius:50%;background:radial-gradient(ellipse at center,#fff 0,#fff2b0 26%,rgba(255,200,60,.75) 50%,transparent 74%);opacity:0;transform:scale(.3);transition:opacity .25s,transform .5s cubic-bezier(.2,.9,.3,1);pointer-events:none}
+#chest .cbox{position:absolute;inset:0}#chest .cclosed,#chest .copen{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}#chest .copen{opacity:0}#chest .cflash{position:absolute;left:5%;right:5%;top:20%;height:55%;border-radius:50%;background:radial-gradient(ellipse,#fff 0,rgba(255,243,190,.85) 30%,rgba(255,210,90,.35) 55%,transparent 72%);opacity:0;pointer-events:none}
+
+#chest .cglow{position:absolute;left:16%;right:16%;top:40%;height:16%;border-radius:50%;background:radial-gradient(ellipse at center,#fff 0,#fff2b0 26%,rgba(255,200,60,.75) 50%,transparent 74%);opacity:0;transform:scale(.3);transition:opacity .25s,transform .5s cubic-bezier(.2,.9,.3,1);pointer-events:none}
 #chest .cglow::after{content:'';position:absolute;left:22%;right:22%;bottom:40%;height:420%;background:linear-gradient(0deg,rgba(255,240,170,.9),rgba(255,220,110,.35) 55%,transparent);filter:blur(6px);border-radius:50% 50% 0 0}
 #chest .ctap{position:absolute;left:50%;bottom:-17%;transform:translateX(-50%);white-space:nowrap;color:#fff;font-weight:900;font-size:21px;text-shadow:0 2px 8px rgba(0,0,0,.65);animation:ctapb 1.3s ease-in-out infinite;transition:opacity .2s;direction:rtl}
 #chest .cwrap.idle .cbox{animation:cwig 2.8s ease-in-out .6s infinite}#chest .cwrap.rattle .cbox{animation:crat .42s ease-in-out}#chest .cwrap.burst .cbox{animation:crat2 .38s ease-in-out}
-#chest .cwrap.open .clid{transform:perspective(650px) translateY(-25%) rotateX(52deg) scale(.97)}#chest .cwrap.open .cglow{opacity:1;transform:scale(1.7)}#chest .cwrap.open .crays{opacity:1;transform:scale(1)}#chest .cwrap.open .chalo{animation:none;transform:scale(1.4);opacity:1}
+#chest .cwrap.open .cclosed{opacity:0;transition:opacity .1s}#chest .cwrap.open .copen{opacity:1;animation:copn .5s cubic-bezier(.25,1.5,.4,1)}#chest .cwrap.open .cflash{animation:cfls .55s ease-out}@keyframes copn{0%{transform:scale(1.07) translateY(-2%)}100%{transform:none}}@keyframes cfls{0%{opacity:0;transform:scale(.6)}25%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:scale(1.5)}}#chest .cwrap.open .cglow{opacity:1;transform:scale(1.7)}#chest .cwrap.open .crays{opacity:1;transform:scale(1)}#chest .cwrap.open .chalo{animation:none;transform:scale(1.4);opacity:1}
 #chest.out .cwrap{transform:scale(1.18);opacity:0;transition:transform .42s ease-in,opacity .42s ease-in}#chest.out .cbg{opacity:0;transition:opacity .45s .1s}
 #chest .cfx{position:absolute;left:50%;top:47%;width:0;height:0;pointer-events:none}#chest .cfx i{position:absolute;width:7px;height:7px;margin:-3px;border-radius:50%;background:#fff6c8;box-shadow:0 0 8px 3px rgba(255,205,70,.9);animation:cfly .95s cubic-bezier(.15,.8,.3,1) forwards}
 @keyframes cfade{from{opacity:0}}@keyframes cin{0%{transform:translateY(40px) scale(.55);opacity:0}100%{transform:none;opacity:1}}@keyframes chal{50%{transform:scale(1.12);opacity:.75}}@keyframes cspin{to{rotate:360deg}}
@@ -1748,7 +1748,7 @@ export class Meta {
     const info = this.applyGift(card);
     const d = document.createElement('div'); d.id = 'chest';
     d.innerHTML = `<div class="cbg"></div><div class="cwrap"><div class="chalo"></div><div class="crays"></div>
-      <div class="cbox"><img class="cbody" src="assets/chest_body.webp" alt=""><div class="cglow"></div><img class="clid" src="assets/chest_lid.webp" alt="SIAM GIFT"></div>
+      <div class="cbox"><div class="cglow"></div><img class="cclosed" src="assets/chest.webp" alt="SIAM GIFT"><img class="copen" src="assets/chest_open.webp" alt=""><div class="cflash"></div></div>
       <div class="ctap">לחץ לפתיחת המתנה</div></div><div class="cfx"></div>`;
     $('stage').appendChild(d); this.sound.chestAppear && this.sound.chestAppear();
     let step = 0, lock = false;

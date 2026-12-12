@@ -24,7 +24,7 @@ await p.evaluate(()=>{ __meta.openBiz('stay'); }); await p.waitForTimeout(600); 
 console.log('disc build', await p.evaluate(()=>{ const m=__meta, c=m.city(); const w=m.save.wallet; m.save.meta.crewUntil=Date.now()+3600e3; m.startBuild('stay'); return [w-m.save.wallet, m.cost(c,'stay',1), JSON.stringify(m.save.meta.disc||null)]; }));
 await p.evaluate(()=>__meta.closeSheet());
 // reveal cards per rarity directly
-for (const id of ['shake3','tip2','mechanic','viral','envelope','recommend']) {
+for (const id of ['shake3','magnet','bargain','viral','envelope','deal','mechanic','recommend','investor']) {
   await p.evaluate((id)=>{ const m=__meta; document.querySelectorAll('#gift').forEach(e=>e.remove()); m.revealGift(m.applyGift({perk:m.perk(id)})); }, id);
   await p.waitForTimeout(1300); const el=await p.$('#gift .gcard'); await el.screenshot({path:`/tmp/ch_card_${id}.png`});
 }
