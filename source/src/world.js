@@ -422,16 +422,16 @@ export class World {
     // over the aisle: strings of warm bulbs zig-zagging from canopy to canopy, a line of flags, paper lanterns
     for (let k = 0; k < 4; k++) {
       const z0 = -k * 6 - 0.5, z1 = z0 - 3, party = rv() < 0.3;
-      for (let b = 0; b <= 16; b++) { const u = b / 16, x = -4.2 + 8.4 * u, y = 4.35 - Math.sin(u * Math.PI) * 0.45; lit.add(K.bulb.clone(), party ? PARTY[b % PARTY.length] : pick(WARM), { pos: [x, y, z0 + (z1 - z0) * u], scale: 0.075 }); }
+      for (let b = 0; b <= 16; b++) { const u = b / 16, x = -4.2 + 8.4 * u, y = 5.75 - Math.sin(u * Math.PI) * 0.4; lit.add(K.bulb.clone(), party ? PARTY[b % PARTY.length] : pick(WARM), { pos: [x, y, z0 + (z1 - z0) * u], scale: 0.06 }); }
     }
-    { const z = -rv() * SEG_L; for (let b = 0; b <= 18; b++) { const u = b / 18, x = -4.2 + 8.4 * u, y = 4.75 - Math.sin(u * Math.PI) * 0.35; wood.add(K.flag.clone(), PARTY[b % PARTY.length], { pos: [x, y - 0.17, z] }); } }
+    { const z = -rv() * SEG_L; for (let b = 0; b <= 18; b++) { const u = b / 18, x = -4.2 + 8.4 * u, y = 6.0 - Math.sin(u * Math.PI) * 0.35; wood.add(K.flag.clone(), PARTY[b % PARTY.length], { pos: [x, y - 0.17, z] }); } }
     for (let k = 0; k < 4; k++) { // paper lanterns hang along the canopy edges, high over the walkers, never in the middle of the view
       const sd = k % 2 ? 1 : -1, x = sd * (3.2 + rv() * 0.6), z = -k * 6 - rv() * 4, c = rv() < 0.6 ? 0xd8321e : rv() < 0.5 ? 0xe08a10 : 0xc8287a;
-      wood.add(K.lantern.clone(), c, { pos: [x, 3.55, z], scale: [0.2, 0.25, 0.2] });
-      wood.add(K.box.clone(), 0xd4a017, { pos: [x, 3.83, z], scale: [0.16, 0.05, 0.16] });
-      wood.add(K.box.clone(), 0xd4a017, { pos: [x, 3.27, z], scale: [0.14, 0.05, 0.14] });
-      wood.add(K.box.clone(), 0x3a2a20, { pos: [x, 4.1, z], scale: [0.02, 0.5, 0.02] });
-      lit.add(K.bulb.clone(), 0xffd27a, { pos: [x - sd * 0.2, 3.5, z], scale: 0.05 }); // the candle glowing through the paper
+      wood.add(K.lantern.clone(), c, { pos: [x, 4.45, z], scale: [0.2, 0.25, 0.2] });
+      wood.add(K.box.clone(), 0xd4a017, { pos: [x, 4.73, z], scale: [0.16, 0.05, 0.16] });
+      wood.add(K.box.clone(), 0xd4a017, { pos: [x, 4.17, z], scale: [0.14, 0.05, 0.14] });
+      wood.add(K.box.clone(), 0x3a2a20, { pos: [x, 5.0, z], scale: [0.02, 0.5, 0.02] });
+      lit.add(K.bulb.clone(), 0xffd27a, { pos: [x - sd * 0.2, 4.4, z], scale: 0.05 }); // the candle glowing through the paper
     }
     for (const [mat, list] of byMat) { const mesh = new THREE.Mesh(mergeGeometries(list, false), mat); g.add(mesh); }
     g.add(lit.build(this.litMat)); g.add(wood.build(MAT.vc, { cast: false }));

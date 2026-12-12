@@ -455,6 +455,17 @@ export class Game {
     for (const ch of [...o.group.children]) o.group.remove(ch);
     o.group.add(holder); o.group.userData.mixer = mixer;
   }
+  // a vendor walking behind a crossing food cart, pushing it (one of the animated pedestrians); taken off again when the cart goes back to the pool
+  addPusher(o, dir) {
+    const kinds = this.walkerKinds(); if (!kinds.length) return;
+    const src = this.props[kinds[(this.pedN = (this.pedN || 0) + 1) % kinds.length]];
+    const holder = fitModel(skClone(src.scene), 1.72, 0, { clone: false });
+    const mixer = new THREE.AnimationMixer(holder.children[0]); const act = mixer.clipAction(src.animations[0]); act.play(); act.time = Math.random() * 2; act.timeScale = 0.8;
+    holder.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2; // the models face +z: turned to walk the way the cart rolls
+    holder.position.x = -dir * 1.3;
+    holder.traverse((c) => { if (c.isMesh) { c.castShadow = true; c.frustumCulled = false; } });
+    o.group.add(holder); o.group.userData.mixer = mixer; o.group.userData.pusher = holder;
+  }
   getObstacle(type) {
     if (isSea(this.cityId) && SEA_MAP[type]) {
       type = SEA_MAP[type]; // the bay: street obstacles become boats and fishing nets
@@ -487,6 +498,7 @@ export class Game {
   }
   releaseObstacle(o) {
     this.scene.remove(o.group);
+    if (o.group.userData.pusher) { o.group.remove(o.group.userData.pusher); o.group.userData.pusher = null; o.group.userData.mixer = null; }
     if (o.group.userData.indicator) o.group.userData.indicator.emissiveIntensity = 0.15;
     (this.pools[o.type] || (this.pools[o.type] = [])).push(o);
   }
@@ -550,7 +562,7 @@ export class Game {
       bkksea: { id: 'waves', title: '🛶 השוק הצף!', name: 'סירות של מוכרות פירות חוצות את התעלה · עבור ביניהן בלי לגעת ותקבל בונוס' },
       cnxsea: { id: 'waves', title: '🐘 פילים בנהר!', name: 'פילים חוצים את הנהר · עבור ביניהם בלי לגעת ותקבל בונוס' },
       pty: { id: 'fireworks', title: '🎆 פסטיבל הזיקוקים!', name: 'זיקוק שמהבהב על הכביש עומד להתפוצץ. צא מהנתיב שלו' },
-      kpg: { id: 'party', title: '🔥 מופע אש בשוק!', name: 'רקדני אש חוסמים נתיבים. עבור בלי לגעת ותקבל בונוס' },
+      kpg: { id: 'carts', title: '🛒 עגלות השוק יוצאות!', name: 'מוכרים דוחפים עגלות אוכל בין הנתיבים. עבור בלי לגעת ותקבל בונוס' },
       usm: { id: 'coco', title: '🥥 קוקוסים נופלים!', name: 'צל עגול על החול = קוקוס שעומד ליפול. צא מהצל' },
     }[this.cityId || 'bkk'];
     this.cityEvent = ev ? { ...ev, from: LEVEL.length * (0.36 + r() * 0.2), len: 560, n: 0, shown: false, done: false, hits0: 0 } : null;
@@ -648,6 +660,7 @@ export class Game {
       else if (ev.id === 'rush') kind = 'rushRow';
       else if (ev.id === 'coco') kind = 'cocoRow';
       else if (ev.id === 'party') kind = 'partyRow';
+      else if (ev.id === 'carts') kind = n % 3 === 2 ? 'double' : 'cartCross'; // a normal row now and then, so it never turns into a wall
       else if (ev.id === 'fireworks') kind = 'fwRow';
       else if (ev.id === 'waves') kind = n % 2 ? 'double' : 'waveRow'; // attractions every other row, a normal row between them
       else kind = 'floodRow';
@@ -724,6 +737,18 @@ export class Game {
         o.x = x0; o.cross = { v: (LANES[lanes[i]] - x0) / tArr };
         if (kind === 'eleCross') o.group.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2;
         o.group.position.x = o.x;
+      }
+      extra = 6;
+    } else if (kind === 'cartCross') {
+      // the night market: vendors push their food carts across the aisle; each cart reaches your distance in a blocked lane,
+      // coming from the far side so it really crosses, and keeps going once you are past
+      const n = chance(0.45) ? 2 : 1, lanes = [...others].sort(() => r() - 0.5);
+      for (let i = 0; i < n; i++) {
+        const lx = LANES[lanes[i]], side = lx > 0 ? -1 : lx < 0 ? 1 : (chance(0.5) ? 1 : -1);
+        const o = place('cart', lanes[i], z - i * 9);
+        const x0 = side * 3.9, tArr = 125 / Math.max(vEst, 8);
+        o.x = x0; o.cross = { v: (lx - x0) / tArr }; o.group.position.x = o.x;
+        this.addPusher(o, Math.sign(o.cross.v) || 1);
       }
       extra = 6;
     } else if (kind === 'bridge') {
@@ -1019,6 +1044,7 @@ export class Game {
         ev.done = true; this.onEvent && this.onEvent(ev.id, false);
         if (ev.id === 'fireworks' && this.hitsTaken === ev.hits0) { const bonus = Math.round(6000 * (this.mods.cash || 1) / 100) * 100; this.earnings += bonus; this.ui.setEarnings(this.earnings); this.ui.showHint(`🎆 עברת את כל הזיקוקים! +${bonus.toLocaleString('en-US')} ฿`, 2.4); this.sound.bigCoin(); this.rushBonus = bonus; }
         if (ev.id === 'waves' && this.hitsTaken === ev.hits0) { const bonus = Math.round(6000 * (this.mods.cash || 1) / 100) * 100; this.earnings += bonus; this.ui.setEarnings(this.earnings); this.ui.showHint(`🏆 שייט מקצוען! +${bonus.toLocaleString('en-US')} ฿`, 2.4); this.sound.bigCoin(); this.rushBonus = bonus; }
+        if (ev.id === 'carts' && this.hitsTaken === ev.hits0) { const bonus = Math.round(6000 * (this.mods.cash || 1) / 100) * 100; this.earnings += bonus; this.ui.setEarnings(this.earnings); this.ui.showHint(`🛒 עברת את כל העגלות! +${bonus.toLocaleString('en-US')} ฿`, 2.4); this.sound.bigCoin(); this.rushBonus = bonus; }
         if (ev.id === 'party' && this.hitsTaken === ev.hits0) { const bonus = Math.round(6000 * (this.mods.cash || 1) / 100) * 100; this.earnings += bonus; this.ui.setEarnings(this.earnings); this.ui.showHint(`🌕 מלך המסיבה! +${bonus.toLocaleString('en-US')} ฿`, 2.4); this.sound.bigCoin(); this.rushBonus = bonus; }
         if (ev.id === 'rush' && this.hitsTaken === ev.hits0) { const bonus = Math.round(6000 * (this.mods.cash || 1)); this.earnings += bonus; this.ui.setEarnings(this.earnings); this.ui.showHint(`🚦 נהג בנגקוק אמיתי! +${bonus.toLocaleString('en-US')} ฿`, 2.4); this.sound.bigCoin(); this.rushBonus = bonus; }
       }
