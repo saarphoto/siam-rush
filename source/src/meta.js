@@ -11,7 +11,7 @@ const $ = (id) => document.getElementById(id);
 const gw = (r, m, f, p) => (r.sx === 'f' ? f : r.sx === 'p' ? p : m);
 // mood: '' regular, 'h' happy, 's' disappointed (a missing mood picture falls back to the regular one, then to the emoji)
 export const riderFace = (r, cls = '', mood = '') =>
-  `<span class="face ${cls}${mood === 's' ? ' sad' : ''}"><img src="assets/rider_${r.id}${mood ? '_' + mood : ''}.webp" alt="" onerror="if(!this.dataset.f&&${mood ? 1 : 0}){this.dataset.f=1;this.src='assets/rider_${r.id}.webp'}else this.parentNode.classList.add('noimg')"><i>${r.icon}</i></span>`;
+  `<span class="face ${cls}${mood === 's' ? ' sad' : ''}"><img src="assets/rider_${r.img || r.id}${mood ? '_' + mood : ''}.webp" alt="" onerror="if(!this.dataset.f&&${mood ? 1 : 0}){this.dataset.f=1;this.src='assets/rider_${r.img || r.id}.webp'}else this.parentNode.classList.add('noimg')"><i>${r.icon}</i></span>`;
 const GAME_URL = 'https://saarphoto.github.io/thai-life/';
 const fmt = (n) => Math.floor(n).toLocaleString('en-US');
 const MIN = 60 * 1000, HOUR = 60 * MIN;
@@ -251,7 +251,7 @@ const RIDERS = [
   { id: 'shake', icon: '🥤', name: 'המכור לשייקים', goal: 'לשתות את שני השייקים שבדרך', did: () => 'שתית את שני השייקים שבדרך', tip: 3000, met: (g) => g.shakesTaken >= 2, pay: () => 1 },
   { id: 'heavy', icon: '🧳', name: 'התייר העמוס', goal: 'לאסוף את שני הלבבות שבדרך', did: () => 'אספת את שני הלבבות שבדרך', tip: 3500, met: (g) => g.heartsTaken >= 2, pay: () => 1 },
   { id: 'acct', icon: '🧮', name: 'רואה החשבון', goal: 'לאסוף 400 מטבעות בנסיעה אחת', did: (g) => `אספת ${fmt(g.coinsCollected)} מטבעות בנסיעה אחת`, tip: 6000, met: (g) => g.coinsCollected >= 400, pay: () => 1 },
-  { id: 'scared', icon: '🤧', name: 'התייר האלרגי', goal: 'להגיע לסוף בלי לגעת בשני הסטיקי רייס ובשני השייקים', did: () => 'עברת את כל הדרך בלי סטיקי רייס ובלי שייקים', tip: 7000, met: (g) => g.won && g.shakesTaken === 0 && !(g.stickyTaken > 0), pay: () => 1 },
+  { id: 'scared', img: 'allergic', icon: '🤧', name: 'התייר האלרגי', goal: 'להגיע לסוף בלי לגעת בשני הסטיקי רייס ובשני השייקים', did: () => 'עברת את כל הדרך בלי סטיקי רייס ובלי שייקים', tip: 7000, met: (g) => g.won && g.shakesTaken === 0 && !(g.stickyTaken > 0), pay: () => 1 },
   { id: 'shanti', icon: '🏝️', name: 'התייר השאנטי', goal: 'להגיע לסוף הרחוב בלי לאסוף אף מטבע זהב גדול', did: () => 'הגעת לסוף הרחוב בלי לאסוף אף מטבע זהב גדול', tip: 6500, met: (g) => g.won && g.bigCoins === 0, pay: () => 1 },
   { id: 'yoga', icon: '🧘', name: 'מדריכת היוגה', sx: 'f', goal: 'להגיע לסוף הרחוב עם שלושה לבבות מלאים', did: () => 'הגעת לסוף הרחוב עם שלושה לבבות מלאים', tip: 12000, met: (g) => g.won && g.hearts >= 3, pay: () => 1 },
   { id: 'comp', icon: '💼', name: 'איש העסקים', goal: (c) => `להרוויח לפחות ${fmt(35000 * c.f)} ฿ בנסיעה אחת`, did: (g) => `הרווחת ${fmt(g.earnings)} ฿ בנסיעה אחת`, tip: 8000, met: (g) => g.earnings >= 35000 * (g.cityF || 1), pay: () => 1 },
@@ -1612,7 +1612,7 @@ export class Meta {
   // every picture the city screen needs at once: the map, both route cards, each business at its level and the next one,
   // the building site and the passenger's face. They are fetched and decoded before the screen opens, so it appears whole
   cityPics(c) {
-    const cs = this.cs(c.id), r = this.rider(), out = [c.img, `assets/card_${c.id}_street.webp`, `assets/rider_${r.id}.webp`];
+    const cs = this.cs(c.id), r = this.rider(), out = [c.img, `assets/card_${c.id}_street.webp`, `assets/rider_${r.img || r.id}.webp`];
     if (SEA[c.id]) out.push(`assets/card_${c.id}_sea.webp`);
     if (c.sprites) {
       out.push('assets/biz_bld.webp');
@@ -1793,7 +1793,7 @@ export class Meta {
     this.maybeVip();
     this.renderLive();
     const r = this.rider();
-    if (!(this._pre = this._pre || {})[r.id]) { this._pre[r.id] = [new Image(), new Image()]; this._pre[r.id][0].src = `assets/rider_${r.id}_h.webp`; this._pre[r.id][1].src = `assets/rider_${r.id}_s.webp`; } // both end-screen faces are ready
+    if (!(this._pre = this._pre || {})[r.id]) { this._pre[r.id] = [new Image(), new Image()]; this._pre[r.id][0].src = `assets/rider_${r.img || r.id}_h.webp`; this._pre[r.id][1].src = `assets/rider_${r.img || r.id}_s.webp`; } // both end-screen faces are ready
     $('riderBox').innerHTML = `${riderFace(r, 'fs')}<span>${r.name}</span><span class="pi">🔄</span>`;
     $('riderBox').classList.toggle('hint', !this.save.meta.pickSeen && this.save.runs >= 1);
   }
@@ -2062,7 +2062,7 @@ export class Meta {
       <button class="alt" id="lBoss">🧪 מצב יוצר: 50 מיליון ฿ ורמה 40</button>
       <button class="alt" id="lFull">🧪 מצב בדיקה: השלם את העיר הנוכחית ל־100%</button></div>
       <button class="alt" id="lNew" style="border-color:#d43a5a;color:#d43a5a;box-shadow:0 4px 0 #d43a5a">משחק חדש מההתחלה</button>
-      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 12.12 · 20:15</p>`, () => {
+      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 12.12 · 20:10</p>`, () => {
       $('lBack').onclick = () => { this.sound.click(); this.openLevel(); };
       $('lSnd').onclick = () => { this.toggleSound(); this.openSettings(); };
       for (const d of document.querySelectorAll('.faq details')) d.addEventListener('toggle', () => { if (d.open) { this.sound.click(); for (const o of document.querySelectorAll('.faq details')) if (o !== d) o.open = false; setTimeout(() => { try { d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { d.scrollIntoView(false); } }, 60); } }); // an opened answer is always scrolled fully into view
