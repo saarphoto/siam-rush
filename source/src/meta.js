@@ -241,6 +241,9 @@ export const CITIES = [
 
 // the time of day each passenger rides in (where the city has that sky)
 const RIDER_SKY = { pack: 'day', aunt: 'day', shake: 'day', heavy: 'dusk', acct: 'dusk', scared: 'day', shanti: 'dusk', yoga: 'day', comp: 'night', gold: 'night', acro: 'night', vip: 'night', honey: 'rain' };
+// in Bangkok the passengers join a few at a time: four daytime ones at the start, a few more every level, the honeymoon couple last.
+// In every other city they are all there from the first visit
+const RIDER_LV = { pack: 1, shake: 1, aunt: 1, scared: 1, yoga: 2, heavy: 2, acct: 2, shanti: 3, comp: 3, gold: 3, acro: 4, vip: 4, honey: 5 };
 // passengers, easiest first: the player picks one before each ride; pleasing each once in a city is a city goal
 const RIDERS = [
   { id: 'pack', icon: '🎒', name: 'התרמילאי הממהר', goal: 'להגיע לסוף הרחוב', did: () => 'הבאת אותו עד סוף הרחוב', tip: 5000, met: (g) => g.won, pay: () => 1 },
@@ -699,6 +702,36 @@ button:active,.bag:active,[role=button]:active{scale:.96}
 #cityItems .coach.first::after{background:#0fa596!important;border-color:#fff!important}#cityItems .coach.first,#cityItems .coach.first *{text-shadow:none!important}
 @keyframes cfirst{0%,100%{transform:translateX(-50%) translateY(0) scale(1)}50%{transform:translateX(-50%) translateY(-6px) scale(1.04)}}
 .rcpick{margin:2px 0 0;font:800 22px 'Rubik',sans-serif;color:#fff;background:linear-gradient(180deg,#2ee6c9,#0fa596);border-radius:14px;padding:6px 10px;display:inline-block}.rc-hint.strong{font-weight:800;color:#0b2a6b;font-size:15px;animation:tapb 1.2s ease-in-out infinite}
+.profhead .pav.big img{width:100%!important;height:100%!important;max-width:none!important;margin:0!important;object-fit:cover;border-radius:0!important;display:block}
+.tile.sndt svg{width:28px;height:28px;margin-top:-6px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}.sndt .snd-off,.sndt.off .snd-on,.sti.snd .snd-off,.sti.snd.off .snd-on{display:none}.sndt.off .snd-off,.sti.snd.off .snd-off{display:block}
+.sett .sti{position:relative}.sett .sti .stplay{position:absolute;inset:0;margin:auto;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 6px rgba(0,0,0,.35)}.sett .sti .stplay::after{content:'';position:absolute;left:8px;top:6px;border-left:8px solid #0b2a6b;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.sett .sti.snd svg{width:30px;height:30px}
+.rcard.locked{box-shadow:0 0 0 1.5px #3a4459,0 5px 0 #2a3247,0 9px 16px rgba(0,0,0,.4)!important;border-color:#8b97ab!important}.rcard.locked .art{filter:grayscale(.85) brightness(.55)!important}.rcard.locked b{opacity:.85}
+.rcard .lockb{top:50%!important;left:50%!important;transform:translate(-50%,-80%);font-size:16px!important;padding:7px 12px!important;background:rgba(20,26,44,.88)!important;border-color:#c9d3e6!important}
+.rci.lk .face{filter:grayscale(1) brightness(.85)}.rc-lk{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:#3a4459;color:#fff;font:800 12px/1 'Rubik',sans-serif;padding:4px 8px;border-radius:10px;white-space:nowrap;border:2px solid #fff}
+.rci .rc-lk{z-index:3}#bGo.lockd{background:linear-gradient(180deg,#c9d3e6,#9aa7c0)!important;color:#3a4459!important;box-shadow:0 4px 0 #6b7591!important;font-size:17px!important}
+.rrow.lk{opacity:.55;filter:grayscale(.8)}
+#cityItems .coach.fbiz{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;width:min(250px,64vw)!important;max-width:none!important;animation:cfirst 1.3s ease-in-out infinite;pointer-events:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+#cityItems .coach.fbiz::after{display:none}#cityItems .coach.fbiz img{width:100%;display:block}
+#howto{position:absolute;inset:0;z-index:70;display:grid;place-items:center;direction:rtl}#howto .hbg{position:absolute;inset:0;background:rgba(6,16,44,.72)}#howto.out{opacity:0;transition:opacity .25s}
+#howto .hcard{position:relative;width:min(370px,92%);animation:hpop .35s cubic-bezier(.3,1.4,.5,1)}#howto .hcard img{width:100%;display:block;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
+#howto .hx{position:absolute;left:6%;top:15%;width:11%;aspect-ratio:1;border-radius:50%;background:transparent}#howto .hgo{position:absolute;left:21%;right:21%;top:75.5%;height:11.5%;border-radius:40px;background:transparent}
+@keyframes hpop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+/* the agent's card, in the painted look: cream card, thick gold frame, a gold temple crown on top, the agent big on the left */
+#tour .tc{width:min(370px,93%)!important;border:5px solid #ffc928!important;border-radius:26px!important;padding:26px 16px 12px!important;background:linear-gradient(180deg,#fffdf6,#fff6e3)!important;box-shadow:0 0 0 2px #e0a400,0 8px 0 rgba(150,95,0,.55),0 16px 34px rgba(0,0,0,.45),inset 0 0 0 2px #fff3c4!important}
+#tour .tc .crown{position:absolute;left:50%;top:-34px;width:150px;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(120,70,0,.35))}
+#tour .tc.down .ar,#tour .tc.up .ar{border-color:#ffc928!important;background:#fff8e8!important}
+#tour .tbody{display:flex;align-items:center;gap:12px;margin-bottom:8px}#tour .txt{flex:1;min-width:0;text-align:center}
+#tour .tt{position:relative;display:inline-block;font:800 23px/1.15 'Rubik',sans-serif;color:#0b2a6b;margin:0 0 8px;padding-bottom:6px}
+#tour .tt>span{position:relative;z-index:1}#tour .tt::after{content:'';position:absolute;left:8%;right:8%;bottom:0;height:7px;border-radius:50%;border-bottom:4px solid #ffc928;transform:rotate(-1.5deg)}
+#tour .tt .rays{position:absolute;right:-22px;top:-12px;width:22px;height:22px;background:linear-gradient(#ffc928,#ffc928) 50% 0/4px 9px no-repeat,linear-gradient(#ffc928,#ffc928) 100% 70%/9px 4px no-repeat;transform:rotate(18deg);border-radius:3px}
+#tour p{text-align:center!important;font-size:16px!important;color:#1d2d55!important;margin:0!important}
+#tour .avw{flex:none;width:92px;height:92px;border-radius:50%;padding:4px;background:linear-gradient(180deg,#ffe066,#e8a400);box-shadow:0 3px 0 #b07800,0 6px 12px rgba(0,0,0,.25)}
+#tour .avw .av{width:100%!important;height:100%!important;border:0!important;border-radius:50%;object-fit:cover;display:block}
+#tour .tc.mid .avw{width:110px;height:110px}
+#tour .nx{display:inline-flex!important;align-items:center;gap:8px;font-size:19px!important;padding:10px 20px!important;border-radius:18px!important;background:linear-gradient(180deg,#ffe36b,#ffc928 60%,#f2ae00)!important;box-shadow:0 5px 0 #b97f00,0 8px 14px rgba(0,0,0,.2)!important}
+#tour .nx .pl{width:0;height:0;border-right:11px solid #0b2a6b;border-top:8px solid transparent;border-bottom:8px solid transparent}
+#tour .dots i.on{background:#0b2a6b}#tour .sk{font-size:16px!important;color:#5a6a8a!important}
 #tour .tapme{flex:1;text-align:center;font:800 18px 'Rubik',sans-serif;color:#0b2a6b;animation:tapb 1s ease-in-out infinite;padding:6px 0}
 @keyframes tapb{50%{transform:scale(1.07)}}
 #cele{position:absolute;inset:0;z-index:45;display:grid;place-items:center;direction:rtl;overflow:hidden}
@@ -733,7 +766,7 @@ button:active,.bag:active,[role=button]:active{scale:.96}
 .rcar .rc-ok{position:absolute;right:4px;bottom:4px;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}.rcar .rc-ok .ic{width:30px;height:30px}
 .rc-dots{display:flex;justify-content:center;gap:4px;margin:8px 0 2px}.rc-dots i{width:6px;height:6px;border-radius:50%;background:#d7dcea}.rc-dots i.d{background:#7fd6a0}.rc-dots i.on{background:#0b2a6b;width:16px;border-radius:4px}
 .rc-hint{margin:2px 0 0;font:600 12px 'Rubik',sans-serif;color:#7a86a0}
-#cityScr[data-ob="0"] #coachRide{display:block}
+#cityScr #coachRide{display:none!important}
 #cityScr[data-ob="0"] #riderBox{display:none}
 /* the level circle stays visible from the start: it opens the menu (story, test mode, new game) */
 #cityScr[data-ob="0"] [data-world],#cityScr[data-ob="1"] [data-world]{visibility:hidden}
@@ -804,7 +837,7 @@ export class Meta {
   }
   // the SIAM TOURS agent: joins a city once all four of its businesses reach level 4, then collects there for you
   hasAgent(c) { const cs = this.cs(c.id); return BIZ_ORDER.every((k) => cs.biz[k].lv >= 4 && !cs.biz[k].bld); }
-  agentFace(cls = '') { return `<span class="face ${cls}"><img src="assets/agent.webp" alt="" onerror="this.parentNode.classList.add('noimg')"><i>🧑‍💼</i></span>`; }
+  agentFace(cls = '') { return `<span class="face ${cls}"><img src="assets/agent2.webp" alt="" onerror="this.parentNode.classList.add('noimg')"><i>🧑‍💼</i></span>`; }
   // how much of a city is done: businesses 45%, pleased riders 35%, city goals 20%
   parts(c) {
     const cs = this.cs(c.id);
@@ -957,18 +990,21 @@ export class Meta {
     if (this.onWater()) return SEA_RIDERS[r.id] ? { ...r, ...SEA_RIDERS[r.id] } : r;
     const t = TRAIL_RIDERS[this.city().id]; return t && t[r.id] ? { ...r, ...t[r.id] } : r;
   }
-  rider() { return this.rv(RIDERS.find((r) => r.id === this.save.meta.rider) || RIDERS[0]); }
-  seaNeed(c) { return { bkk: 3, cnx: 3, hkt: 4, usm: 4, kpg: 5, pty: 5 }[c.id] || 3; }
+  riderLv(r, c = this.city()) { return c.id === 'bkk' ? RIDER_LV[r.id] || 1 : 1; }
+  riderOpen(r, c = this.city()) { return this.save.meta.lvl >= this.riderLv(r, c); }
+  rider() { const r = RIDERS.find((x) => x.id === this.save.meta.rider); return this.rv(r && this.riderOpen(r) ? r : RIDERS.find((x) => this.riderOpen(x)) || RIDERS[0]); }
+  // the water route opens at a level: Bangkok at level 3 (about 2 to 4 rides), every later city one level after its own
+  seaNeed(c) { return c.id === 'bkk' ? 3 : c.level + 1; }
   seaOpen(c) {
     const cs = this.cs(c.id); if (!SEA[c.id]) return false; if (cs.seaOn) return true;
     if (cs.rides === undefined && (cs.goal[4] || BIZ_ORDER.some((k) => cs.biz[k].lv > 0))) { cs.seaOn = 1; this.persist(); return true; } // players from before the lock keep their water route
-    return (cs.rides || 0) >= this.seaNeed(c);
+    return this.save.meta.lvl >= this.seaNeed(c);
   }
   openSeaLock() {
-    const c = this.city(), cs = this.cs(c.id), n = Math.min(cs.rides || 0, this.seaNeed(c)), need = this.seaNeed(c);
+    const c = this.city(), m = this.save.meta, need = this.seaNeed(c), n = Math.min(m.lvl, need);
     this.openSheet(`<div class="em">🔒</div><h3>${CARD[c.id] ? CARD[c.id][1] : SEA[c.id].name} עוד סגור</h3>
-      <p class="line">מסלול המים נפתח אחרי ${need} נסיעות ב${CARD[c.id] ? CARD[c.id][0].replace(/^נסיעה ב/, '') : c.street}.</p>
-      <div class="bar"><i style="width:${(n / need) * 100}%"></i></div><p class="small">${n} מתוך ${need} נסיעות</p>
+      <p class="line">מסלול המים נפתח ברמה ${need}. כל נסיעה מעלה אותך ברמה.</p>
+      <div class="bar"><i style="width:${Math.min(100, ((n - 1 + m.xp / xpFor(m.lvl)) / Math.max(1, need - 1)) * 100)}%"></i></div><p class="small">אתה ברמה ${m.lvl} · צריך רמה ${need}</p>
       <button class="big" id="slGo">${CARD[c.id] ? CARD[c.id][0] : 'לנסיעה'}</button>`, () => {
       $('slGo').onclick = () => { this.sound.click(); this.closeSheet(); setTimeout(() => $('rideBtn').click(), 250); };
     });
@@ -981,7 +1017,7 @@ export class Meta {
     let idx = Math.max(0, RIDERS.findIndex((x) => x.id === this.rider().id));
     const at = (i) => this.rv(RIDERS[(i + RIDERS.length) % RIDERS.length]);
     // the passenger carousel: the chosen one big in the middle, the neighbours small on each side; swipe or tap to change
-    this.openSheet(`<div class="rcar" id="rCar">${RIDERS.map((x, i) => `<div class="rci" data-i="${i}">${riderFace(at(i), 'fb')}${cs.rd[x.id] ? '<span class="rc-ok"><i class="ic ic-check"></i></span>' : ''}</div>`).join('')}</div>
+    this.openSheet(`<div class="rcar" id="rCar">${RIDERS.map((x, i) => `<div class="rci${this.riderOpen(x) ? '' : ' lk'}" data-i="${i}">${riderFace(at(i), 'fb')}${!this.riderOpen(x) ? `<span class="rc-lk">🔒 רמה ${this.riderLv(x)}</span>` : cs.rd[x.id] ? '<span class="rc-ok"><i class="ic ic-check"></i></span>' : ''}</div>`).join('')}</div>
       <div class="rc-dots" id="rcDots"></div>${first ? '<div class="rcpick">בחר את הנוסע שלך</div><p class="rc-hint strong">👈 החלק ימינה או שמאלה 👉</p>' : '<p class="rc-hint">החלק או הקש על הצדדים כדי להחליף נוסע</p>'}
       <h3 id="rcName"></h3>
       <div class="brief goal"><b id="rcGoalH"></b><span id="rcGoal"></span></div>
@@ -1001,6 +1037,9 @@ export class Meta {
         { const w = this.skyFor(r.id); $('rcWx').textContent = w ? w.label : ''; } // the sky shown follows the passenger
         $('rcTipH').textContent = r.per ? 'הטיפ' : 'טיפ אם תצליח'; $('rcTip').textContent = r.per ? r.note : `${fmt(Math.round(r.tip * c.f))} ฿`;
         $('rcDone').innerHTML = done ? `כבר הצלחת ${gw(r, 'איתו', 'איתה', 'איתם')} כאן · אפשר שוב בשביל הטיפ` : `${this.ridersDone(c)}/${RIDERS.length} נוסעים מרוצים ב${c.name}`;
+        { const open = this.riderOpen(r), bg = $('bGo'); bg.disabled = !open; bg.classList.toggle('lockd', !open);
+          bg.innerHTML = open ? `${this.onWater() ? SEA[c.id].veh : c.veh || '🛺'} יאללה, יוצאים!` : `🔒 ${gw(r, 'הנוסע הזה מצטרף', 'הנוסעת הזאת מצטרפת', 'הנוסעים האלה מצטרפים')} ברמה ${this.riderLv(r)}`;
+          if (!open) $('rcDone').innerHTML = `אתה ברמה ${this.save.meta.lvl} · כל נסיעה מעלה אותך ברמה`; }
       };
       const lay = () => {
         items.forEach((el, i) => {
@@ -1022,7 +1061,7 @@ export class Meta {
           pos = from + (to - from) * e; lay();
           if (k < 1) { anim = requestAnimationFrame(step); return; }
           pos = to; const ni = wrap(Math.round(to));
-          if (ni !== idx) { idx = ni; m.rider = RIDERS[idx].id; m.riderPicked = true; this.persist(); this.renderCity(); }
+          if (ni !== idx) { idx = ni; if (this.riderOpen(RIDERS[idx])) { m.rider = RIDERS[idx].id; m.riderPicked = true; this.persist(); this.renderCity(); } }
         };
         if (to !== from) this.sound.click();
         anim = requestAnimationFrame(step);
@@ -1058,7 +1097,7 @@ export class Meta {
         };
         setTimeout(wob, 700); setTimeout(wob, 3800);
       }
-      $('bGo').onclick = () => { this.sound.click(); this.closeSheet(); this.onRide(); };
+      $('bGo').onclick = () => { if ($('bGo').disabled) return; m.rider = RIDERS[idx].id; this.persist(); this.sound.click(); this.closeSheet(); this.onRide(); };
       $('bSwap').onclick = () => { this.sound.click(); this.briefBack = true; this.closeSheet(); setTimeout(() => this.openRiders(), 280); };
     });
   }
@@ -1087,7 +1126,7 @@ export class Meta {
   openRiders(ride) {
     if (!this.save.meta.pickSeen) { this.save.meta.pickSeen = 1; this.persist(); $('riderBox').classList.remove('hint'); }
     const c = this.city(), cs = this.cs(c.id), cur = this.rider().id;
-    const rows = RIDERS.map((r0) => this.rv(r0)).map((r) => `<button class="rrow${r.id === cur ? ' on' : ''}${cs.rd[r.id] ? ' done' : ''}" data-r="${r.id}">${riderFace(r, 'fm')}<span class="tx"><b>${r.name}</b>${this.rgoal(r, c)}</span><span class="tp">${cs.rd[r.id] ? '✅' : ''}${r.per ? r.note : fmt(Math.round(r.tip * c.f)) + ' ฿'}</span></button>`).join('');
+    const rows = RIDERS.map((r0) => this.rv(r0)).map((r) => { const op = this.riderOpen(r); return `<button class="rrow${r.id === cur ? ' on' : ''}${cs.rd[r.id] ? ' done' : ''}${op ? '' : ' lk'}" data-r="${r.id}" ${op ? '' : 'disabled'}>${riderFace(r, 'fm')}<span class="tx"><b>${r.name}</b>${op ? this.rgoal(r, c) : `🔒 מצטרף ברמה ${this.riderLv(r)}`}</span><span class="tp">${op ? `${cs.rd[r.id] ? '✅' : ''}${r.per ? r.note : fmt(Math.round(r.tip * c.f)) + ' ฿'}` : ''}</span></button>`; }).join('');
     this.openSheet(`<h3>${this.onWater() ? 'מי עולה לסירה?' : 'מי עולה לטוק־טוק?'}</h3><p class="small">${ride ? 'בחר נוסע והנסיעה מתחילה · ' : ''}${this.ridersDone(c)}/${RIDERS.length} נוסעים מרוצים ב${c.name}</p><div class="rlist scroll">${rows}</div>`, () => {
       for (const b of document.querySelectorAll('.rrow')) b.onclick = () => {
         this.sound.click(); this.save.meta.rider = b.dataset.r; this.save.meta.riderPicked = true; this.persist(); this.closeSheet();
@@ -1137,14 +1176,11 @@ export class Meta {
       if (n === RIDERS.length) this.claimGoal(c, 3, true);
     } else if (!met) out.push({ label: `${r.icon} ${r.name} ${gw(r, 'רצה', 'רצתה', 'רצו')}: ${this.rgoal(r, c)}`, amount: 0, info: true, rider: true });
     this.addXp(xp);
-    if (!this.onWater() && SEA[c.id]) {
-      const was = this.seaOpen(c); cs.rides = (cs.rides || 0) + 1;
-      if (!was && this.seaOpen(c)) { cs.seaOn = 1; (this.goalMsgs = this.goalMsgs || []).push({ icon: 'boat', title: 'מסלול המים נפתח!', sub: `${CARD[c.id] ? CARD[c.id][1] : SEA[c.id].name} מחכה לך. אפשר לבחור בין הכביש למים`, rewards: [] }); }
-    }
+    if (!this.onWater()) cs.rides = (cs.rides || 0) + 1;
     // the next passenger: a new random one after every ride (never the same one twice in a row),
     // from those not satisfied yet in this city (any other one once all are). The player can still swipe to another before riding.
     {
-      const left = RIDERS.filter((x) => !cs.rd[x.id] && x.id !== r.id), pool = left.length ? left : RIDERS.filter((x) => x.id !== r.id);
+      const open = RIDERS.filter((x) => this.riderOpen(x, c)), left = open.filter((x) => !cs.rd[x.id] && x.id !== r.id), pool = left.length ? left : open.filter((x) => x.id !== r.id).length ? open.filter((x) => x.id !== r.id) : open;
       m.rider = pool[Math.floor(Math.random() * pool.length)].id; m.riderPicked = false;
     }
     if (g.won) this.claimGoal(c, this.onWater() ? 4 : 0, true);
@@ -1181,7 +1217,7 @@ export class Meta {
       <span class="sp"></span>
       <div class="pill" data-stars>${STAR}<span>0</span></div>
       <div class="pill" data-wallet>${COIN}<span>0</span></div></div>
-      ${withMap ? `<div class="tb2"><button class="tile" data-world aria-label="למפת תאילנד"><i class="ic ic-map"></i><small>מפה</small></button><button class="tile goalsbtn" data-goals aria-label="המשימות בעיר"><i class="ic ic-target"></i><small>משימות</small><em></em></button></div>` : ''}`;
+      <div class="tb2"><button class="tile sndt" data-snd aria-label="מוזיקה וצלילים"><svg class="snd-on" viewBox="0 0 24 24" width="30" height="30"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><svg class="snd-off" viewBox="0 0 24 24" width="30" height="30"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="#ff8fa3" stroke-width="2.4" stroke-linecap="round"/></svg><small>צליל</small></button>${withMap ? `<button class="tile" data-world aria-label="למפת תאילנד"><i class="ic ic-map"></i><small>מפה</small></button><button class="tile goalsbtn" data-goals aria-label="המשימות בעיר"><i class="ic ic-target"></i><small>משימות</small><em></em></button>` : ''}</div>`;
   }
   build() {
     const stage = $('stage');
@@ -1210,6 +1246,7 @@ export class Meta {
     for (const b of document.querySelectorAll('[data-goals]')) b.onclick = () => { this.sound.click(); this.openProgress(); };
     for (const b of document.querySelectorAll('[data-pass]')) b.onclick = () => { this.sound.click(); this.openPassport(); };
     for (const b of document.querySelectorAll('[data-lvl]')) b.onclick = () => { this.sound.click(); this.openLevel(); };
+    for (const b of document.querySelectorAll('[data-snd]')) b.onclick = () => { this.toggleSound(); };
     for (const b of document.querySelectorAll('[data-stars]')) b.onclick = () => { this.sound.click(); this.toast(`${STAR} כוכבים: מנסיעות טובות. מקצרים בנייה ומשלמים על טיסות`, 2600); };
     // a route card: if the player already picked a passenger, the ride brief; otherwise the passenger list comes up and a pick starts the ride
     const go = (route) => { this.sound.click(); this.save.meta.route = route; this.persist(); this.openBrief(); }; // the brief shows the last passenger; 'change' is there for anyone who wants another
@@ -1237,7 +1274,14 @@ export class Meta {
     p.x = Math.max(W - mw, Math.min(0, p.x + dx)); p.y = Math.max(H - mh, Math.min(0, p.y + dy));
     $('wpan').style.transform = `translate(${p.x}px,${p.y}px)`;
   }
+  toggleSound() {
+    this.save.muted = !this.save.muted; this.persist();
+    if (this.sound.setMuted) this.sound.setMuted(this.save.muted);
+    if (!this.save.muted) this.sound.click();
+    this.setBars(); this.toast(this.save.muted ? '🔇 הצליל כבוי' : '🔊 הצליל פועל', 1200);
+  }
   setBars() {
+    for (const e of document.querySelectorAll('[data-snd]')) e.classList.toggle('off', !!this.save.muted);
     const m = this.save.meta;
     // very large sums are shortened in the top bar (50.2M) so the bar never overflows; sheets still show the full number
     for (const e of document.querySelectorAll('[data-wallet] span')) { const w = this.save.wallet; e.textContent = w >= 1e7 ? (Math.floor(w / 1e5) / 10).toLocaleString('en-US') + 'M' : fmt(w); }
@@ -1285,8 +1329,7 @@ export class Meta {
         { el: () => q('[data-wallet]'), t: 'הכסף שלך', x: 'כאן רואים כמה באט יש לך. כל נסיעה ממלאת את הארנק.' },
         { el: () => q('[data-lvl]'), t: 'הכרטיס שלך', x: 'השם, התמונה והרמה שלך. כל נסיעה וכל עסק מעלים אותך ברמה, וברמות גבוהות נפתחים יעדים חדשים. לחיצה כאן משנה את השם.' },
         { el: () => q('.biz[data-k="shake"]') || q('.biz'), t: 'עסקים למכירה', x: 'עם הכסף מהנסיעות קונים עסקים. כל עסק מרוויח לך כסף גם כשאתה לא משחק, ואפשר לשדרג אותו עד 4 רמות.' },
-        { el: () => $('rideBtn'), t: 'נסיעה בכביש', x: `כאן יוצאים לנסיעה ב${veh}: מחליקים ימינה ושמאלה, אוספים מטבעות ונזהרים מהמכשולים.` },
-        { el: () => (seaOn ? $('seaBtn') : null), t: 'ויש גם מסלול מים', x: $('seaBtn') && $('seaBtn').classList.contains('locked') ? `בכל יעד יש גם מסלול שייט. הוא נפתח אחרי ${this.seaNeed(c)} נסיעות בכביש, אז מתחילים בכביש!` : 'מעדיף מים? בכל יעד יש גם מסלול שייט, עם כלי שייט ומכשולים משלו. בוחרים מה שבא לך.' },
+        { el: () => document.querySelector('#cityScr .rcards'), t: 'יוצאים לדרך', x: 'כאן בוחרים מסלול ויוצאים: מחליקים ימינה ושמאלה, אוספים מטבעות ונזהרים מהמכשולים. בכל יעד יש מסלול בכביש ומסלול במים.' },
       ] },
       { key: 'rider', on: ob >= 1, steps: [
         { el: () => $('riderBox'), t: 'בוחרים נוסע', x: 'לכל נוסע יש בקשה משלו, ומי שעומד בה מקבל טיפ גדול. לחיצה כאן מחליפה נוסע.' },
@@ -1328,8 +1371,8 @@ export class Meta {
       const e = s.el && s.el();
       const dots = steps.length > 1 ? steps.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('') : '';
       const last = i === steps.length - 1;
-      card.innerHTML = `<span class="ar"></span><div class="hd"><img class="av" src="assets/agent.webp" alt=""><div><b>${s.t}</b>${steps.length > 1 ? `<small>${i + 1} מתוך ${steps.length}</small>` : ''}</div></div><p>${s.x}</p>
-        ${s.tap ? `<div class="rw"><span class="tapme">👆 ${s.tap}</span></div>` : `<div class="rw"><button class="nx">${last ? 'יאללה, מתחילים!' : 'הבא'}</button><span class="dots">${dots}</span>${last ? '' : '<button class="sk">דלג</button>'}</div>`}`;
+      card.innerHTML = `<span class="ar"></span><img class="crown" src="assets/tour_crown.webp" alt=""><div class="tbody"><div class="txt"><b class="tt"><span>${s.t}</span><i class="rays"></i></b><p>${s.x}</p></div><span class="avw"><img class="av" src="assets/agent2.webp" alt=""></span></div>
+        ${s.tap ? `<div class="rw"><span class="tapme">👆 ${s.tap}</span></div>` : `<div class="rw"><button class="nx">${last ? 'יאללה, מתחילים!' : 'הבא'} <i class="pl"></i></button><span class="dots">${dots}</span>${last ? '' : '<button class="sk">דלג</button>'}</div>`}`;
       card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
       if (!e) { hole.className = 'th none'; card.className = 'tc mid'; card.style.top = ''; card.style.top = Math.round(H * 0.45 - card.offsetHeight / 2) + 'px'; }
       else {
@@ -1338,7 +1381,7 @@ export class Meta {
         hole.className = 'th'; Object.assign(hole.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
         const below = y + h / 2 < H / 2, ch = card.offsetHeight;
         card.className = 'tc ' + (below ? 'up' : 'down');
-        const top = below ? Math.min(y + h + 16, H - ch - 10) : Math.max(10, y - ch - 16);
+        const top = below ? Math.min(y + h + 22, H - ch - 10) : Math.max(44, y - ch - 16); // room for the crown above the card
         card.style.top = top + 'px';
         // the little arrow points at the middle of the lit-up part
         const cr = card.getBoundingClientRect(), ax = Math.max(18, Math.min(cr.width - 36, x + w / 2 - (cr.left - sr.left) - 9));
@@ -1447,7 +1490,7 @@ export class Meta {
       <button class="st-skip">דלג</button>
       <div class="st-cap"><p></p><div class="st-dots">${slides.map(() => '<i></i>').join('')}</div><button class="big st-go"></button></div>`;
     // the story opens only once its first picture is in, so the poster stays up instead of an empty screen
-    const first = pre[0], open = () => { if (el.isConnected) return; $('stage').appendChild(el); next(); if (onOpen) setTimeout(onOpen, 60); };
+    const first = pre[0], open = () => { if (el.isConnected) return; $('stage').appendChild(el); t0 = performance.now(); next(); if (onOpen) setTimeout(onOpen, 60); };
     let i = -1, front = 0;
     const imgs = el.querySelectorAll('.st-img');
     const finish = () => { this.sound.click(); this.sound.storyMood = 'dark'; this.save.meta.intro = true; this.save.meta.city = 'bkk'; this.persist(); el.classList.add('out'); setTimeout(() => el.remove(), 500); this.showWorld(); this.worldIntro(); };
@@ -1462,7 +1505,7 @@ export class Meta {
     };
     el.querySelector('.st-skip').onclick = (e) => { e.stopPropagation(); finish(); };
     el.querySelector('.st-go').onclick = (e) => { e.stopPropagation(); next(); };
-    el.onclick = () => next();
+    let t0 = 1e12; el.onclick = () => { if (performance.now() - t0 < 600) return; next(); }; // the tap that opened the story never skips its first picture
     if (first.complete && first.naturalWidth) open(); else { first.onload = open; first.onerror = open; setTimeout(open, 8000); }
   }
   // the very first look at the Thailand map: the SIAM TOURS agent says hello and points at Bangkok; the player taps it to start
@@ -1562,13 +1605,14 @@ export class Meta {
     $('cityView').classList.add('loading'); $('cityBg').onload = () => $('cityView').classList.remove('loading'); $('cityBg').src = c.img; if ($('cityBg').complete) $('cityView').classList.remove('loading');
     { const sea = !!SEA[c.id], lockd = sea && !this.seaOpen(c); // both route cards from the start; the water one opens after a few street rides
       $('seaBtn').classList.toggle('locked', lockd);
-      { let lb = $('seaBtn').querySelector('.lockb'); if (lockd) { if (!lb) { lb = document.createElement('span'); lb.className = 'lockb'; $('seaBtn').appendChild(lb); } lb.innerHTML = `🔒 ${Math.min(this.cs(c.id).rides || 0, this.seaNeed(c))}/${this.seaNeed(c)}`; } else if (lb) lb.remove(); }
+      { let lb = $('seaBtn').querySelector('.lockb'); if (lockd) { if (!lb) { lb = document.createElement('span'); lb.className = 'lockb'; $('seaBtn').appendChild(lb); } lb.innerHTML = `🔒 רמה ${this.seaNeed(c)}`; this.cs(c.id).seaLk = 1; } else if (lb) lb.remove(); }
       $('rideBtn').querySelector('b').textContent = CARD[c.id] ? CARD[c.id][0] : `נסיעה ב${c.street}`;
       $('rideBtn').querySelector('.art').style.backgroundImage = `url(assets/card_${c.id}_street.webp)`;
       $('seaBtn').style.display = sea ? '' : 'none'; $('seaBtn').parentNode.classList.toggle('one', !sea);
       if (SEA[c.id]) { $('seaBtn').querySelector('b').textContent = CARD[c.id] ? CARD[c.id][1] : SEA[c.id].name; $('seaBtn').querySelector('.art').style.backgroundImage = `url(assets/card_${c.id}_sea.webp)`; } }
     this.setupPan();
     this.renderCity();
+    { const cs0 = this.cs(c.id); if (SEA[c.id] && cs0.seaLk && !cs0.seaOn && this.seaOpen(c)) { cs0.seaOn = 1; this.persist(); (this.goalMsgs = this.goalMsgs || []).push({ icon: 'boat', title: 'מסלול המים נפתח!', sub: `${CARD[c.id] ? CARD[c.id][1] : SEA[c.id].name} מחכה לך. מעכשיו בוחרים בין הכביש למים`, rewards: [] }); } }
     if (this.goalMsgs && this.goalMsgs.length) { const g = this.goalMsgs.splice(0); setTimeout(() => this.celebrate(g), 500); }
     const cs = this.cs(c.id);
     if (this.hasAgent(c) && !cs.agent) { cs.agent = 1; this.persist(); setTimeout(() => this.agentIntro(c), 500); } // the agent's welcome takes this visit's SIAM TOURS moment
@@ -1724,7 +1768,7 @@ export class Meta {
         const ok = this.save.wallet >= nextCost;
         state = `lot|${ok}|${this.obStage()}`;
         e.className = 'biz no';
-        const coach = this.obStage() === 1 && k === 'shake' ? '<span class="coach first"><b>👆 פתח כאן את העסק הראשון שלך</b><small>העסק הראשון מתוך 4 בעיר</small></span>' : '';
+        const coach = this.obStage() === 1 && k === 'shake' ? '<span class="coach fbiz" role="button"><img src="assets/btn_first_biz.webp" alt="הקם את העסק הראשון שלך · 1 מתוך 4 עסקים"></span>' : '';
         inner = coach + `<span class="lot"><span class="sale"><span class="post"></span><span class="board"><b>למכירה</b><span class="what">${this.bizIcon(c, k)} ${signText(c, k, 1) || this.bizName(c, k, 1)}</span><span class="pr ${ok ? '' : 'no'}">${COIN}${fmt(nextCost)}</span></span></span></span>`;
       } else {
         state = `${b.lv}|${p}|${full}|${vip}|${k === hintK}`;
@@ -1812,18 +1856,21 @@ export class Meta {
   openSheet(html, bind, scroll = false) { if (!/class="shx/.test(html)) html = `<button class="shx shx-a" aria-label="סגור"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/></svg></button>` + html; $('sheet').innerHTML = html; { const x = $('sheet').querySelector('.shx-a'); if (x) x.onclick = () => { this.sound.click(); this.closeSheet(); }; } $('sheet').classList.toggle('scrolly', !!scroll); $('sheet').scrollTop = 0; $('sheet').classList.add('on'); $('sheetBg').classList.add('on'); bind && bind(); }
   sheetOpen() { return $('sheet') && $('sheet').classList.contains('on'); }
   // end card: who rides next (a new random passenger), tap to swipe through them and go
-  fillNextRider(el, rb) {
-    if (!el) return; this._nextEl = el;
-    if (this.obStage() === 0) { el.innerHTML = ''; return; }
-    const r = this.rider();
-    el.innerHTML = `<button class="onext" aria-label="החלפת נוסע">${riderFace(r, 'fm')}<span class="ont"><small>הנוסע הבא</small><b>${r.name}</b></span><span class="onc">החלף נוסע</span></button>`;
-    const open = () => { this.sound.click(); this.openBrief(); };
-    el.querySelector('.onext').onclick = open;
-    if (rb) rb.onclick = open;
-  }
+  fillNextRider(el) { if (el) el.innerHTML = ''; } // the end card stays short: no 'next passenger' row
   closeSheet() { $('sheet') && $('sheet').classList.remove('on'); $('sheetBg') && $('sheetBg').classList.remove('on'); clearInterval(this.sheetTick); if (this._nextEl && this._nextEl.isConnected && this._nextEl.offsetParent) this.fillNextRider(this._nextEl); }
+  // the first time a business for sale is opened: a picture card explains the four kinds of business in every city
+  showHowto(then) {
+    const d = document.createElement('div'); d.id = 'howto';
+    d.innerHTML = '<div class="hbg"></div><div class="hcard"><img src="assets/howto_biz.webp" alt="בכל עיר אפשר לפתוח ארבעה סוגי עסקים: לינה, אוכל ושתייה, אטרקציות ושירותים"><button class="hx" aria-label="סגור"></button><button class="hgo" aria-label="הבנתי, מתחילים!"></button></div>';
+    $('stage').appendChild(d); this.sound.stageUp && this.sound.stageUp();
+    const close = (go) => { this.sound.click(); d.classList.add('out'); setTimeout(() => d.remove(), 250); if (go && then) setTimeout(then, 200); };
+    d.querySelector('.hgo').onclick = (e) => { e.stopPropagation(); close(true); };
+    d.querySelector('.hx').onclick = (e) => { e.stopPropagation(); close(false); };
+    d.querySelector('.hbg').onclick = () => close(false);
+  }
   openBiz(k) {
     const c = this.city(), b = this.cs(c.id).biz[k], lv = b.lv, nx = lv + 1;
+    if (!b.lv && !b.bld && !this.save.meta.howtoBiz) { this.save.meta.howtoBiz = 1; this.persist(); this.showHowto(() => this.openBiz(k)); return; }
     if (b.bld) { // under construction: wait or pay stars (the sheet is built once, then only its numbers update)
       const tot = this.buildMs(k, b.bld.to);
       this.openSheet(`${c.sprites ? '<img class="sprbig" src="assets/biz_bld.webp" alt="">' : '<div class="em">🏗️</div>'}<h3>בונים: ${this.bizName(c, k, b.bld.to)}</h3>
@@ -1932,14 +1979,14 @@ export class Meta {
       ['מה עושים עם הכסף?', 'קונים עסקים בעיר ומשדרגים אותם עד רמה 4. כל עסק מכניס כסף כל הזמן, עד 6 שעות, אז כדאי לחזור ולאסוף.'],
       ['למה צריך כוכבים?', 'כוכבים מקבלים על נסיעות טובות ומשימות. בעזרתם מקצרים בנייה ומשלמים על הטיסה ליעד הבא.'],
       ['איך פותחים יעד חדש?', 'במפת תאילנד מקישים על יעד מעורפל ורואים מה צריך: רמה מסוימת, כרטיס בבאט וכוכבים.'],
-      ['איך נפתח מסלול המים?', 'בכל יעד מתחילים בכביש. אחרי כמה נסיעות בכביש נפתח גם מסלול המים, עם כלי שייט ומכשולים משלו.'],
+      ['איך נפתח מסלול המים?', 'בכל יעד מתחילים בכביש. כשמגיעים לרמה מסוימת (בבנגקוק רמה 3) נפתח גם מסלול המים, עם כלי שייט ומכשולים משלו.'],
       ['מה זה הנוסעים?', 'לכל נוסע יש בקשה משלו, ואם עומדים בה מקבלים טיפ גדול. מי שמרצה את כל הנוסעים ביעד משלים משימה.'],
       ['ההתקדמות שלי נשמרת?', 'כן, הכול נשמר אוטומטית במכשיר הזה, ושינויים במשחק מתעדכנים לבד.'],
     ];
     this.openSheet(`<div class="em" id="sEm">⚙️</div><h3>הגדרות ועזרה</h3>
-      <button class="alt sett" id="lTour"><span class="sti"><img src="assets/agent.webp" alt=""></span><span class="stx"><b>סיור עם הסוכן של <img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS"></b><small>הסוכן עובר איתך שוב על כל חלקי המסך ומסביר מה כל דבר עושה</small></span></button>
-      <button class="alt sett" id="lStory"><span class="sti big">🎬</span><span class="stx"><b>לצפות שוב בסיפור הפתיחה</b><small>איך הכול התחיל: המזוודות שנעלמו בבנגקוק</small></span></button>
-      <button class="alt sett" id="lSnd"><span class="sti big">${this.save.muted ? '🔇' : '🔊'}</span><span class="stx"><b>${this.save.muted ? 'הצליל כבוי' : 'הצליל פועל'}</b><small>הקש כדי ${this.save.muted ? 'להפעיל' : 'לכבות'} מוזיקה וצלילים</small></span></button>
+      <button class="alt sett" id="lTour"><span class="sti"><img src="assets/agent2.webp" alt=""></span><span class="stx"><b>סיור עם הסוכן של <img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS"></b><small>הסוכן עובר איתך שוב על כל חלקי המסך ומסביר מה כל דבר עושה</small></span></button>
+      <button class="alt sett" id="lStory"><span class="sti"><img src="assets/story1.webp" alt=""><i class="stplay"></i></span><span class="stx"><b>לצפות שוב בסיפור הפתיחה</b><small>איך הכול התחיל: המזוודות שנעלמו בבנגקוק</small></span></button>
+      <button class="alt sett" id="lSnd"><span class="sti snd${this.save.muted ? ' off' : ''}"><svg class="snd-on" viewBox="0 0 24 24" width="30" height="30"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><svg class="snd-off" viewBox="0 0 24 24" width="30" height="30"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="#ff8fa3" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="stx"><b>${this.save.muted ? 'הצליל כבוי' : 'הצליל פועל'}</b><small>הקש כדי ${this.save.muted ? 'להפעיל' : 'לכבות'} מוזיקה וצלילים</small></span></button>
       <h3 class="fqh">שאלות ותשובות</h3>
       <div class="faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
       <button class="alt" id="lTools" style="display:${tm ? 'flex' : 'none'}">🧪 כלי בדיקה</button><div id="lTest" style="display:none"><button class="alt" id="lStats">📊 נתוני המשחק במכשיר הזה</button><button class="alt" id="lCnx">🧪 מצב בדיקה: סיימתי את בנגקוק</button>
@@ -1950,9 +1997,9 @@ export class Meta {
       <button class="alt" id="lBoss">🧪 מצב יוצר: 50 מיליון ฿ ורמה 40</button>
       <button class="alt" id="lFull">🧪 מצב בדיקה: השלם את העיר הנוכחית ל־100%</button></div>
       <button class="alt" id="lNew" style="border-color:#d43a5a;color:#d43a5a;box-shadow:0 4px 0 #d43a5a">משחק חדש מההתחלה</button>
-      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 12.12 · 18:00</p>`, () => {
+      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 12.12 · 19:30</p>`, () => {
       $('lBack').onclick = () => { this.sound.click(); this.openLevel(); };
-      $('lSnd').onclick = () => { this.save.muted = !this.save.muted; this.persist(); this.sound.setMuted && this.sound.setMuted(this.save.muted); this.sound.click(); this.openSettings(); };
+      $('lSnd').onclick = () => { this.toggleSound(); this.openSettings(); };
       for (const d of document.querySelectorAll('.faq details')) d.addEventListener('toggle', () => { if (d.open) { this.sound.click(); for (const o of document.querySelectorAll('.faq details')) if (o !== d) o.open = false; } });
       // test mode is hidden from players: five taps on the medal show or hide the test buttons (remembered on this device)
       let taps = 0; $('sEm').onclick = () => { if (++taps < 5) return; taps = 0; const on = $('lTools').style.display === 'none'; $('lTools').style.display = on ? 'flex' : 'none'; $('lTest').style.display = 'none'; try { localStorage.setItem('tl_test', on ? '1' : '0'); } catch (e) {} this.toast(on ? '🧪 מצב בדיקה פעיל' : 'מצב בדיקה כבוי', 1400); };

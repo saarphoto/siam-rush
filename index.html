@@ -24,7 +24,7 @@
    site for the newest id (never from the phone's cache). If a newer version is out, the page reloads itself into it,
    but never in the middle of a ride. Progress lives on the phone, so it is kept. */
 (function () {
-  var B = 'mxkllep5', busy = false;
+  var B = 'mxknm7ci', busy = false;
   function go(v) {
     try { if (sessionStorage.getItem('tl_upd') === v) return; sessionStorage.setItem('tl_upd', v); } catch (e) {}
     var q = new URLSearchParams(location.search); q.set('v', v);
@@ -85,7 +85,16 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <div id="rotate" aria-hidden="true"><div><svg viewBox="0 0 64 64" width="72" height="72"><rect x="20" y="6" width="24" height="44" rx="5" fill="none" stroke="#ffc928" stroke-width="4"/><path d="M50 40a18 18 0 01-18 18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M28 54l4 4-4 4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><b>סובבו את הטלפון</b><span>המשחק עובד במצב עומד</span></div></div>
 <style>#rotate{display:none;position:fixed;inset:0;z-index:9999;background:linear-gradient(180deg,#1f4fae,#0b2a6b);color:#fff;align-items:center;justify-content:center;text-align:center;font-family:Rubik,sans-serif}
 #rotate div{display:flex;flex-direction:column;align-items:center;gap:8px}#rotate b{font-size:24px;font-weight:800}#rotate span{font-size:16px;opacity:.85}
-@media (orientation:landscape) and (max-height:540px) and (pointer:coarse){#rotate{display:flex}}</style>
+html.land #rotate{display:flex}</style>
+<script>/* the turn-your-phone screen follows how the phone is really held, never the page's height: the keyboard opening for
+   the name field shrinks the page and used to look like landscape */
+(function(){function chk(){var ae=document.activeElement,typing=ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA'||ae.isContentEditable);
+var land=screen.orientation&&screen.orientation.type?/landscape/.test(screen.orientation.type):Math.abs(window.orientation||0)===90;
+var phone=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600;
+document.documentElement.classList.toggle('land',!!(land&&phone&&!typing));}
+chk();window.addEventListener('resize',chk);window.addEventListener('orientationchange',function(){setTimeout(chk,150)});
+if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',chk);
+document.addEventListener('focusin',chk);document.addEventListener('focusout',function(){setTimeout(chk,300)});})();</script>
 <div id="app"><div id="stage">
 <canvas id="c" aria-label="SIAM RUSH game view"></canvas>
 
@@ -318,7 +327,7 @@ body:not([data-screen=play]) #mult,body:not([data-screen=play]) #speedfx,body:no
 .record{display:inline-block;background:var(--coral);color:#fff;font-weight:700;padding:3px 12px;border-radius:10px;transform:rotate(-2deg);margin-bottom:6px}
 .msg{font-size:17px;color:#24345f;margin:2px 0}
 @media (max-height:640px){.card{padding:14px 14px 12px;border-radius:22px}.logo{font-size:42px}.story{font-size:14px;margin:8px 2px 4px}.big{padding:10px;font-size:24px;margin:10px 0 4px}.how{font-size:12px}.keys,.disclaimer{display:none}.powered{margin-top:8px}.stats{gap:6px;margin:8px 0 2px}.stat b{font-size:18px}.stat.hero b{font-size:28px}.h2{font-size:28px}}
-#loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:#2a1640 url(assets/poster_logo.webp) center top/cover no-repeat;color:#fff;z-index:9;transition:opacity .5s;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 4vh) 24px calc(env(safe-area-inset-bottom,0px) + 28px)}
+#loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 9vh)!important;background:#2a1640 url(assets/poster_logo.webp) center top/cover no-repeat;color:#fff;z-index:9;transition:opacity .5s;text-align:center;padding:calc(env(safe-area-inset-top,0px) + 4vh) 24px calc(env(safe-area-inset-bottom,0px) + 28px)}
 #loading:after{content:'';position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(transparent,rgba(20,10,40,.85));pointer-events:none}
 #loading>*{position:relative;z-index:1}
 #loading.done{opacity:0;pointer-events:none}
@@ -355,7 +364,7 @@ body:not([data-screen=play]) #mult,body:not([data-screen=play]) #speedfx,body:no
     </div>
     <p class="keys" dir="rtl">החלקה למעלה צופר · מקלדת: ← → או A D · ↑ צופר · P הפסקה</p>
     <div class="stats-mini"><span>ארנק ฿ <b id="startWallet">0</b></span><span>שיא <b id="startBest">0 מ׳</b></span></div>
-    <div class="powered"><span><svg viewBox="0 0 16 16" width="14" height="14"><path d="M1 9l14-5-4 9-3-3z" fill="#fff"/></svg></span>בחסות <img src="assets/st_logo_w.webp" alt="SIAM TOURS" style="height:1.25em;width:auto;vertical-align:-.3em"></div>
+    <div class="powered"><span><svg viewBox="0 0 16 16" width="14" height="14"><path d="M1 9l14-5-4 9-3-3z" fill="#fff"/></svg></span><span dir="ltr" style="unicode-bidi:isolate">by <img src="assets/st_logo_r_w.webp" alt="SIAM TOURS" style="height:1.3em;width:auto;vertical-align:-.32em;margin-left:3px"></span></div>
     <p class="disclaimer">הבאט במשחק הוא כסף משחק בלבד, בלי ערך אמיתי.</p>
   </div>
 </div>
@@ -410,10 +419,12 @@ body:not([data-screen=play]) #mult,body:not([data-screen=play]) #speedfx,body:no
 <button id="mapBtn" aria-label="חזרה למפה">🗺️</button>
 <style>#mapBtn{position:absolute;right:64px;top:calc(env(safe-area-inset-top,0px) + 10px);width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.92);font-size:22px;display:none;place-items:center;box-shadow:0 3px 0 rgba(11,42,107,.35);z-index:4;padding:0}
 body[data-screen=play] #mapBtn,body[data-screen=intro] #mapBtn{display:grid}</style>
-<div id="loading" role="img" aria-label="SIAM RUSH — The Thai Adventure"><div class="lbot"><div id="loadTrack"><div id="loadBar"></div></div><div id="loadTxt">טוען את מפת תאילנד…</div><button id="playGo" class="playgo"><span class="pg-ic"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></span><b>שחק</b></button><div class="lpow">בחסות <img src="assets/st_logo_w.webp" alt="SIAM TOURS" style="height:1.25em;width:auto;vertical-align:-.3em"></div></div></div>
-<script>/* tap on שחק before the game has loaded: remember it, unlock sound, show the loading bar; the game starts itself when ready */
-(function(){var g=document.getElementById('playGo');g.onclick=function(e){e.stopPropagation();window.__goTapped=1;try{var A=window.AudioContext||window.webkitAudioContext;if(A&&!window.__earlyAC){var c=new A(),b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);c.resume&&c.resume();window.__earlyAC=c;}}catch(x){}document.getElementById('loading').classList.add('wait');};})();</script>
+<div id="loading" role="img" aria-label="SIAM RUSH — The Thai Adventure"><div class="lbot"><div id="loadTrack"><div id="loadBar"></div></div><div id="loadTxt">טוען את מפת תאילנד…</div><button id="playGo" class="playgo"><span class="pg-ic"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></span><b>שחק</b></button><div class="lpow"><span dir="ltr" style="unicode-bidi:isolate">by <img src="assets/st_logo_r_w.webp" alt="SIAM TOURS" style="height:1.3em;width:auto;vertical-align:-.32em;margin-left:3px"></span></div></div></div>
+<script>/* the play button answers the moment a finger touches it (not on the later 'click', which iOS can swallow while the
+   page is busy loading or while its toolbar animates). Before the game has loaded: remember the tap, unlock sound, show the loading bar */
+(function(){var g=document.getElementById('playGo');window.__goHandler=function(){if(window.__goTapped)return;window.__goTapped=1;try{var A=window.AudioContext||window.webkitAudioContext;if(A&&!window.__earlyAC){var c=new A(),b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);c.resume&&c.resume();window.__earlyAC=c;}}catch(x){}document.getElementById('loading').classList.add('wait');if(window.__goStart)window.__goStart();};
+var h=function(e){e.stopPropagation();if(e.cancelable&&e.type!=='click')e.preventDefault();window.__goHandler();};g.addEventListener('touchstart',h,{passive:false});g.addEventListener('pointerdown',h);g.addEventListener('click',h);})();</script>
 </div></div>
-<script src="g-mxkllep5.js" defer></script>
+<script src="g-mxknm7ci.js" defer></script>
 </body>
 </html>

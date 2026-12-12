@@ -62,7 +62,14 @@ export class Sound {
     this.muted = m;
     if (this.ctx) this.master.gain.setTargetAtTime(m ? 0 : 0.8, this.ctx.currentTime, 0.05);
   }
-  pause(p) { if (!this.ctx) return; try { p ? this.ctx.suspend() : this.ctx.resume(); } catch (e) {} }
+  pause(p) { this._paused = !!p; if (!this.ctx) return; try { p ? this.ctx.suspend() : this.ctx.resume(); } catch (e) {} }
+  // iPhones stop web audio on their own now and then (a notification, the lock screen, another app's sound): the context goes
+  // 'interrupted' or 'suspended'. It is woken again on the next touch, on coming back to the page, and right away when allowed
+  wake() { if (!this.ctx || this._paused) return; if (this.ctx.state !== 'running') { try { this.ctx.resume().catch(() => {}); } catch (e) {} } }
+  watch() {
+    if (!this.ctx || this._watching) return; this._watching = true;
+    this.ctx.onstatechange = () => { if (!this._paused && this.ctx.state !== 'running') setTimeout(() => this.wake(), 250); };
+  }
   get t() { return this.ctx.currentTime; }
   tone(freq, dur, { type = 'sine', vol = 0.3, slide = 0, attack = 0.005, when = 0, dest } = {}) {
     if (!this.ctx) return;

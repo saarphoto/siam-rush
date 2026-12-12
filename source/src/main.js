@@ -613,13 +613,18 @@ async function boot() {
 
   // the game opens on the Thailand map; the very first visit gets the one-line story card
   document.addEventListener('pointerdown', () => { sound.init(); sound.setMuted(save.muted); }, { once: true, capture: true });
+  // keep the sound alive: every touch and every return to the page wakes it if the phone switched it off by itself
+  for (const ev of ['pointerdown', 'touchend', 'keydown']) document.addEventListener(ev, () => { sound.wake(); sound.watch(); }, { capture: true, passive: true });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(() => sound.wake(), 200); });
+  window.addEventListener('pageshow', () => sound.wake());
   meta.showWorld();
   // the title screen: logo over the poster and one big play button. The tap also lets the phone play sound,
   // so the story opens with its music instead of starting silent
   const L = $('loading'), go = $('playGo');
   L.classList.add('ready');
-  const start = (e) => {
-    if (e) e.stopPropagation(); go.onclick = null;
+  let started = false;
+  const start = () => {
+    if (started) return; started = true;
     sound.init(); sound.setMuted(save.muted); sound.click();
     let boss = false; try { boss = new URLSearchParams(location.search).has('boss'); } catch (e) {}
     if (boss) { meta.creatorBoost(); history.replaceState(null, '', location.pathname); } // the creator link: no story, straight in with everything unlocked
@@ -631,7 +636,7 @@ async function boot() {
     }
     L.classList.add('done');
   };
-  if (window.__goTapped) start(); else go.onclick = start; // tapped while it was still loading: go straight in
+  if (window.__goTapped) start(); else window.__goStart = start; // tapped while it was still loading: go straight in; otherwise the button's own touch handler calls it
 
   // ---------- speed lines: streaks from the vanishing point that grow with speed (and blaze during turbo) ----------
   const sfx = $('speedfx'), sctx = sfx.getContext('2d'); const streaks = [];
