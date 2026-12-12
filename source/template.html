@@ -124,7 +124,16 @@ body:not([data-screen=play]) #hud{opacity:0}
 #goalLbl{display:flex;gap:5px;align-items:baseline;font-size:12px;color:#fff;white-space:nowrap;overflow:hidden}
 #goalLbl b{color:var(--gold)}#goalLbl span{flex:1;overflow:hidden;text-overflow:ellipsis}#goalLbl em{font-style:normal;font-weight:700;font-size:14px;color:#7fffee;font-variant-numeric:tabular-nums}
 #goalBar{height:8px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:3px}
-#goalFill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+#goalFill{height:100%;width:var(--p,0%);background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+#goalTuk{display:none}
+/* vertical progress bar (settings option): a tall rail on the left edge, the finish flag on top, a tuk-tuk riding up it */
+html.vbar #goal{position:fixed;left:7px;top:calc(env(safe-area-inset-top,0px) + 205px);bottom:calc(env(safe-area-inset-bottom,0px) + 150px);width:30px;max-width:none;margin:0;padding:22px 0 26px;display:flex;flex-direction:column;align-items:center;border-radius:16px}
+html.vbar #goalLbl{position:absolute;left:0;right:0;bottom:4px;display:block;text-align:center;overflow:visible}html.vbar #goalLbl b,html.vbar #goalLbl span{display:none}html.vbar #goalLbl em{font-size:11px}
+html.vbar #goal::before{content:'🏁';position:absolute;top:2px;left:0;right:0;text-align:center;font-size:15px}
+html.vbar #goalBar{position:relative;flex:1;width:10px;height:auto;margin:0;overflow:visible;border-radius:6px}
+html.vbar #goalFill{position:absolute;left:0;right:0;bottom:0;width:100%;height:var(--p,0%);border-radius:6px;background:linear-gradient(0deg,var(--teal),var(--gold));transition:height .3s}
+html.vbar #goalTuk{display:block;position:absolute;left:50%;bottom:var(--p,0%);transform:translate(-50%,50%);font-size:17px;line-height:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));transition:bottom .3s}
+html.vbar #powers{left:46px}
 #powers{position:absolute;left:12px;top:calc(env(safe-area-inset-top,0px) + 100px);display:flex;flex-direction:column;gap:8px}
 .pow{position:relative;width:62px;height:62px}
 .pow .ring{position:absolute;left:0;top:0;width:100%;height:100%;transform:rotate(-90deg)}
@@ -216,7 +225,7 @@ body:not([data-screen=play]) #mult,body:not([data-screen=play]) #speedfx,body:no
   </div>
   <div class="row2">
     <span id="dist">0 מ׳</span>
-    <div id="goal"><div id="goalLbl"><b id="stageNo">שלב 1</b> <span id="stageName">רחוב קאו סאן</span> <em id="stagePct">0%</em></div><div id="goalBar"><div id="goalFill"></div></div></div>
+    <div id="goal"><div id="goalLbl"><b id="stageNo">שלב 1</b> <span id="stageName">רחוב קאו סאן</span> <em id="stagePct">0%</em></div><div id="goalBar"><div id="goalFill"></div><i id="goalTuk">🛺</i></div></div>
   </div>
 </div>
 <div id="powers"></div>

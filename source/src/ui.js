@@ -53,7 +53,7 @@ export class UI {
     const pct = Math.min(99, Math.floor(frac * 100));
     if (pct === this.lastPct && n === this.lastStage && name === this.lastName) return;
     this.lastPct = pct; this.lastStage = n; this.lastName = name;
-    $('goalFill').style.width = (frac * 100).toFixed(1) + '%';
+    $('goal').style.setProperty('--p', (frac * 100).toFixed(1) + '%'); // the fill grows sideways, or upwards in the vertical bar
     $('stageNo').textContent = 'שלב 1';
     $('stageName').textContent = name;
     $('stagePct').textContent = pct + '%';

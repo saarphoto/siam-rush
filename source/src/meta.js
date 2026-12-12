@@ -351,7 +351,7 @@ const PERKS = [
   { id: 'shield', r: 'c', ride: 1, img: 'shield', chip: 'ברכת הנזיר', t: 'נזיר בירך את הטוק־טוק שלך!', x: 'בדרך למקדש פגשת נזיר שהעניק לך ברכה לנסיעה בטוחה.', g: 'ההתנגשות הראשונה בנסיעה הבאה לא מורידה לב' },
   { id: 'turbo', r: 'c', ride: 1, img: 'turbo', chip: 'טורבו', t: 'הכביש כולו שלך!', x: 'יצאת מוקדם במיוחד והצלחת להקדים את הפקקים של תאילנד.', g: 'הנסיעה הבאה מתחילה בטורבו' },
   { id: 'ease', r: 'c', ride: 1, img: 'happy', chip: 'נוסע סלחן', t: 'הנוסע שלך בחופשה טובה!', x: 'הנוסע הבא שלך בדיוק חזר ממסאז׳ מפנק. שום דבר לא יהרוס לו את מצב הרוח.', g: 'הנוסע מוותר לך על טעות אחת במשימה שלו' },
-  { id: 'collect', r: 'c', img: 'agent', t: 'הסוכן עשה בשבילך סיבוב!', x: 'הסוכן של SIAM TOURS עבר בכל העסקים שלך ואסף עבורך את הכסף שהצטבר.', g: '' },
+  { id: 'collect', r: 'c', img: 'agent', t: 'אסף עשה בשבילך סיבוב!', x: 'אסף, הסוכן של SIAM TOURS, עבר בכל העסקים שלך ואסף עבורך את הכסף שהצטבר.', g: '' },
   { id: 'magnet', r: 'r', ride: 1, img: 'amulet', chip: 'קמע מזל', t: 'קנית קמע מזל בשוק!', x: 'רוכל בשוק הלילה מכר לך קמע מסתורי והבטיח שהוא מושך כסף. מסתבר שהוא לא צחק!', g: 'מגנט מטבעות ב־30 השניות הראשונות של הנסיעה הבאה' },
   { id: 'xp2', r: 'r', ride: 1, img: 'xp', chip: 'ניקוד כפול', t: 'קיבלת שיעור נהיגה במתנה!', x: 'נהג טוק־טוק ותיק לימד אותך כמה מהטריקים שלו. עכשיו אתה מוכן לדרך.', g: 'ניקוד כפול לרמה בנסיעה הבאה' },
   { id: 'tip2', r: 'r', ride: 1, img: 'celeb', chip: 'טיפ כפול', t: 'הסלב פתח את הארנק!', x: 'תייר מפורסם המליץ עליך לחברים שלו והבטיח טיפ מפנק במיוחד.', g: 'אם תעמוד במשימת הנוסע בנסיעה הבאה, הטיפ כפול' },
@@ -367,7 +367,7 @@ const PERKS = [
   { id: 'mechanic', r: 'e', img: 'mechanic', t: 'המוסכניק עשה לך טובה!', x: 'עצרת אצל מוסכניק מקומי, והוא החליט לשדרג לך את כלי הרכב על חשבון הבית.', g: 'בחר שדרוג אחד לנסיעה הבאה:' },
   { id: 'revive', r: 'l', ride: 1, img: 'revive', chip: 'הזדמנות שנייה', t: 'היום המזל בצד שלך!', x: 'ביקרת במקדש וביקשת הזדמנות נוספת. נראה שמישהו שם למעלה הקשיב.', g: 'אם תיפסל בנסיעה הבאה, ממשיכים מאותה נקודה עם לבבות מלאים. פעם אחת' },
   { id: 'crew', r: 'l', img: 'crew', t: 'צוות בנייה התפנה במיוחד בשבילך!', x: 'צוות בנייה מקומי סיים פרויקט מוקדם והציע לעזור לך ללא תשלום.', g: '' },
-  { id: 'deal', r: 'l', img: 'deal', t: 'הסוכן סגר לך עסקה!', x: 'הסוכן של SIAM TOURS הפעיל את הקשרים שלו והשיג לך מחיר מיוחד.', g: '' },
+  { id: 'deal', r: 'l', img: 'deal', t: 'אסף סגר לך עסקה!', x: 'אסף, הסוכן של SIAM TOURS, הפעיל את הקשרים שלו והשיג לך מחיר מיוחד.', g: '' },
   { id: 'investor', r: 'l', img: 'investor', t: 'משקיע מקומי מאמין בך!', x: 'איש עסקים תאילנדי שמע על ההצלחה שלך והחליט להשקיע בעסק הבא שלך.', g: '' },
 ];
 const DISC = { bargain: 0.2, deal: 0.5, investor: 1 };
@@ -951,7 +951,7 @@ export class Meta {
   }
   // the SIAM TOURS agent: joins a city once all four of its businesses reach level 4, then collects there for you
   hasAgent(c) { const cs = this.cs(c.id); return BIZ_ORDER.every((k) => cs.biz[k].lv >= 4 && !cs.biz[k].bld); }
-  agentFace(cls = '') { return `<span class="face ${cls}"><img src="assets/agent2.webp" alt="" onerror="this.parentNode.classList.add('noimg')"><i>🧑‍💼</i></span>`; }
+  agentFace(cls = '') { return `<span class="face ${cls}"><img src="assets/agent_asaf.webp" alt="" onerror="this.parentNode.classList.add('noimg')"><i>🧑‍💼</i></span>`; }
   // how much of a city is done: businesses 45%, pleased riders 35%, city goals 20%
   parts(c) {
     const cs = this.cs(c.id);
@@ -1505,7 +1505,7 @@ export class Meta {
       const e = s.el && s.el();
       const dots = steps.length > 1 ? steps.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('') : '';
       const last = i === steps.length - 1;
-      card.innerHTML = `<span class="ar"></span><img class="crown" src="assets/tour_crown.webp" alt=""><div class="tbody"><div class="txt"><b class="tt"><span>${s.t}</span><i class="rays"></i></b><p>${s.x}</p></div><span class="avw"><img class="av" src="assets/agent2.webp" alt=""></span></div>
+      card.innerHTML = `<span class="ar"></span><img class="crown" src="assets/tour_crown.webp" alt=""><div class="tbody"><div class="txt"><b class="tt"><span>${s.t}</span><i class="rays"></i></b><p>${s.x}</p></div><span class="avw"><img class="av" src="assets/agent_asaf.webp" alt=""></span></div>
         ${s.tap ? `<div class="rw"><span class="tapme">👆 ${s.tap}</span></div>` : `<div class="rw"><button class="nx">${last ? 'יאללה, מתחילים!' : 'הבא'} <i class="pl"></i></button><span class="dots">${dots}</span>${last ? '' : '<button class="sk">דלג</button>'}</div>`}`;
       card.style.animation = 'none'; void card.offsetWidth; card.style.animation = '';
       if (!e) { hole.className = 'th none'; card.className = 'tc mid'; card.style.top = ''; card.style.top = Math.round(H * 0.45 - card.offsetHeight / 2) + 'px'; }
@@ -1585,7 +1585,7 @@ export class Meta {
       // no agent yet: the money waits in the city, so the bag takes you there to collect it
       if (!this.hasAgent(c)) { this.sound.click(); m.city = c.id; this.persist(); this.showCity(); this.toast(`💡 כשכל 4 העסקים כאן יגיעו לרמה 4 · הסוכן של <img class="stl" src="assets/st_logo_w.webp" alt="SIAM TOURS"> יאסוף בשבילך ישר מהמפה`, 3200); return; }
       for (const k of BIZ_ORDER) sum += this.collect(c, k);
-      if (sum > 0) { this.flyCoins(b); this.sound.bigCoin(); this.toast(`🧑‍💼 הסוכן אסף בשבילך ב${c.name}: +${fmt(sum)} ${COIN}`); }
+      if (sum > 0) { this.flyCoins(b); this.sound.bigCoin(); this.toast(`🧑‍💼 אסף הביא לך את הכסף מ${c.name}: +${fmt(sum)} ${COIN}`); }
       b.remove(); setTimeout(() => { this.setBars(); this.bump('[data-wallet]'); }, 600);
     };
     this.drawFog(0);
@@ -1652,7 +1652,7 @@ export class Meta {
       if (this.screen !== 'world' || $('tour')) return;
       const bkk = () => $('pins').querySelector('.pin[data-c="bkk"] .lab');
       this.runTour([
-        { t: `שלום, אני הסוכן של ${'<img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS">'}`, x: 'המזוודות שלך הלכו לאיבוד, אבל אל דאגה: ביחד נבנה לך חופשת חלומות בתאילנד.' },
+        { t: `היי, אני אסף, הסוכן שלך מ־${'<img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS">'}`, x: 'המזוודות שלך הלכו לאיבוד, אבל אל דאגה: ביחד נבנה לך חופשת חלומות בתאילנד.' },
         { el: bkk, t: 'המסע מתחיל בבנגקוק', x: 'כאן מרוויחים את הכסף הראשון ופותחים את העסקים הראשונים. שאר היעדים מחכים מתחת לעננים, ונפתחים ככל שמתקדמים.', tap: 'הקש על בנגקוק' },
       ], () => { seen.world = 1; this.persist(); });
     }, 700);
@@ -2000,7 +2000,7 @@ export class Meta {
   }
   agentIntro(c) {
     this.sound.stageUp && this.sound.stageUp();
-    this.openSheet(`${this.agentFace('fb')}<h3>הסוכן של <img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS"> הצטרף אליך ב${c.name}!</h3>
+    this.openSheet(`${this.agentFace('fb')}<h3>אסף, הסוכן של <img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS">, הצטרף אליך ב${c.name}!</h3>
       <p class="line">כל ארבעת העסקים שלך כאן ברמה הכי גבוהה. מעכשיו הסוכן אוסף בשבילך את הכסף מכולם.</p>
       <p class="line small">במפת תאילנד יופיע הסוכן מעל ${c.name} עם הסכום שאסף. לחיצה אחת עליו, והכסף אצלך.</p>
       <button class="big" id="agOk">מעולה! 🤝</button>`, () => { $('agOk').onclick = () => this.closeSheet(); });
@@ -2382,9 +2382,10 @@ export class Meta {
       ['ההתקדמות שלי נשמרת?', 'כן, הכול נשמר אוטומטית במכשיר הזה, ושינויים במשחק מתעדכנים לבד.'],
     ];
     this.openSheet(`<div class="em" id="sEm">⚙️</div><h3>הגדרות ועזרה</h3>
-      <button class="alt sett" id="lTour"><span class="sti"><img src="assets/agent2.webp" alt=""></span><span class="stx"><b>סיור עם הסוכן של <img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS"></b><small>הסוכן עובר איתך שוב על כל חלקי המסך ומסביר מה כל דבר עושה</small></span></button>
+      <button class="alt sett" id="lTour"><span class="sti"><img src="assets/agent_asaf.webp" alt=""></span><span class="stx"><b>סיור עם אסף, הסוכן של <img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS"></b><small>אסף עובר איתך שוב על כל חלקי המסך ומסביר מה כל דבר עושה</small></span></button>
       <button class="alt sett" id="lStory"><span class="sti"><img src="assets/story1.webp" alt=""><i class="stplay"></i></span><span class="stx"><b>לצפות שוב בסיפור הפתיחה</b><small>איך הכול התחיל: המזוודות שנעלמו בבנגקוק</small></span></button>
       <button class="alt sett" id="lSnd"><span class="sti snd${this.save.muted ? ' off' : ''}"><svg class="snd-on" viewBox="0 0 24 24" width="30" height="30"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><svg class="snd-off" viewBox="0 0 24 24" width="30" height="30"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="#ff8fa3" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="stx"><b>${this.save.muted ? 'הצליל כבוי' : 'הצליל פועל'}</b><small>הקש כדי ${this.save.muted ? 'להפעיל' : 'לכבות'} מוזיקה וצלילים</small></span></button>
+      <button class="alt sett" id="lBar"><span class="sti snd">${document.documentElement.classList.contains('vbar') ? '<svg viewBox="0 0 24 24" width="30" height="30"><rect x="9" y="3" width="6" height="18" rx="3" fill="none" stroke="#fff" stroke-width="2"/><rect x="10.5" y="11" width="3" height="8.5" rx="1.5" fill="#ffd23f"/></svg>' : '<svg viewBox="0 0 24 24" width="30" height="30"><rect x="3" y="9" width="18" height="6" rx="3" fill="none" stroke="#fff" stroke-width="2"/><rect x="4.5" y="10.5" width="8.5" height="3" rx="1.5" fill="#ffd23f"/></svg>'}</span><span class="stx"><b>מד ההתקדמות בנסיעה: ${document.documentElement.classList.contains('vbar') ? 'אנכי, בצד שמאל' : 'אופקי, למעלה'}</b><small>הקש כדי לנסות ${document.documentElement.classList.contains('vbar') ? 'את המד האופקי למעלה' : 'מד אנכי בצד שמאל של המסך'}</small></span></button>
       <h3 class="fqh">שאלות ותשובות</h3>
       <div class="faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
       <button class="alt" id="lTools" style="display:${tm ? 'flex' : 'none'}">🧪 כלי בדיקה</button><div id="lTest" style="display:none"><button class="alt" id="lStats">📊 נתוני המשחק במכשיר הזה</button><button class="alt" id="lCnx">🧪 מצב בדיקה: סיימתי את בנגקוק</button>
@@ -2398,6 +2399,7 @@ export class Meta {
       <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 13.12 · 00:30${(() => { try { const q = JSON.parse(localStorage.getItem('tl_perf') || 'null'); return q ? ` · נסיעה אחרונה: ${q.fps} פריימים בשנייה · איכות ${q.q}` : ''; } catch (e) { return ''; } })()}</p>`, () => {
       $('lBack').onclick = () => { this.sound.click(); this.openLevel(); };
       $('lSnd').onclick = () => { this.toggleSound(); this.openSettings(); };
+      $('lBar').onclick = () => { this.sound.click(); const on = !document.documentElement.classList.contains('vbar'); document.documentElement.classList.toggle('vbar', on); try { localStorage.setItem('tl_vbar', on ? '1' : '0'); } catch (e) {} this.openSettings(); };
       for (const d of document.querySelectorAll('.faq details')) d.addEventListener('toggle', () => { if (d.open) { this.sound.click(); for (const o of document.querySelectorAll('.faq details')) if (o !== d) o.open = false; setTimeout(() => { try { d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { d.scrollIntoView(false); } }, 60); } }); // an opened answer is always scrolled fully into view
       // test mode is hidden from players: five taps on the medal show or hide the test buttons (remembered on this device)
       let taps = 0; $('sEm').onclick = () => { if (++taps < 5) return; taps = 0; const on = $('lTools').style.display === 'none'; $('lTools').style.display = on ? 'flex' : 'none'; $('lTest').style.display = 'none'; try { localStorage.setItem('tl_test', on ? '1' : '0'); } catch (e) {} this.toast(on ? '🧪 מצב בדיקה פעיל' : 'מצב בדיקה כבוי', 1400); };
