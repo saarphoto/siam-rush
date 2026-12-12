@@ -356,7 +356,7 @@ const PERKS = [
   { id: 'xp2', r: 'r', ride: 1, img: 'xp', chip: 'ניקוד כפול', t: 'קיבלת שיעור נהיגה במתנה!', x: 'נהג טוק־טוק ותיק לימד אותך כמה מהטריקים שלו. עכשיו אתה מוכן לדרך.', g: 'ניקוד כפול לרמה בנסיעה הבאה' },
   { id: 'tip2', r: 'r', ride: 1, img: 'celeb', chip: 'טיפ כפול', t: 'הסלב פתח את הארנק!', x: 'תייר מפורסם המליץ עליך לחברים שלו והבטיח טיפ מפנק במיוחד.', g: 'אם תעמוד במשימת הנוסע בנסיעה הבאה, הטיפ כפול' },
   { id: 'money', r: 'r', img: 'money', t: '', x: '', g: '' },
-  { id: 'bargain', r: 'r', img: 'bargain', t: 'התמקחת כמו מקומי!', x: 'אחרי משא ומתן ארוך, הצלחת להשיג מחיר שאפילו המקומיים היו מתגאים בו.', g: 'הנחה של 20% על הבנייה או השדרוג הבאים' },
+  { id: 'bargain', r: 'r', img: 'bargain', t: 'התמקחת כמו מקומי!', x: 'אחרי משא ומתן ארוך, הצלחת להשיג מחיר שאפילו המקומיים היו מתגאים בו.', g: '' },
   { id: 'recommend', r: 'r', img: 'recommend', t: 'כולם ממליצים עליך!', x: 'הנוסעים שלך לא מפסיקים לספר לחברים על החוויה שלהם איתך.', g: 'תוספת של 50% לטיפים בשלוש הנסיעות הבאות, כשהמשימה מצליחה' },
   { id: 'cash2', r: 'e', ride: 1, img: 'storm', chip: 'מטבעות כפול', t: 'סערה של מטבעות!', x: 'סערה טרופית עברה בעיר ופיזרה מטבעות בכל הרחובות. איזה מזל שיצאת בדיוק עכשיו!', g: 'כל מטבע שווה כפול בנסיעה הבאה' },
   { id: 'gold', r: 'e', ride: 1, img: 'ticket', chip: 'כרטיס זהב מוקדם', t: 'תייר איבד כרטיס זהב!', x: 'תייר ממהר הפיל כרטיס זהב ברחוב. כדאי לפקוח עיניים בנסיעה הבאה.', g: 'כרטיס הזהב מופיע כבר אחרי 60 מטבעות, במקום בסוף המסלול' },
@@ -367,8 +367,8 @@ const PERKS = [
   { id: 'mechanic', r: 'e', img: 'mechanic', t: 'המוסכניק עשה לך טובה!', x: 'עצרת אצל מוסכניק מקומי, והוא החליט לשדרג לך את כלי הרכב על חשבון הבית.', g: 'בחר שדרוג אחד לנסיעה הבאה:' },
   { id: 'revive', r: 'l', ride: 1, img: 'revive', chip: 'הזדמנות שנייה', t: 'היום המזל בצד שלך!', x: 'ביקרת במקדש וביקשת הזדמנות נוספת. נראה שמישהו שם למעלה הקשיב.', g: 'אם תיפסל בנסיעה הבאה, ממשיכים מאותה נקודה עם לבבות מלאים. פעם אחת' },
   { id: 'crew', r: 'l', img: 'crew', t: 'צוות בנייה התפנה במיוחד בשבילך!', x: 'צוות בנייה מקומי סיים פרויקט מוקדם והציע לעזור לך ללא תשלום.', g: '' },
-  { id: 'deal', r: 'l', img: 'deal', t: 'הסוכן סגר לך עסקה!', x: 'הסוכן של SIAM TOURS הפעיל את הקשרים שלו והשיג לך מחיר מיוחד.', g: 'הנחה של 50% על הבנייה או השדרוג הבאים' },
-  { id: 'investor', r: 'l', img: 'investor', t: 'משקיע מקומי מאמין בך!', x: 'איש עסקים תאילנדי שמע על ההצלחה שלך והחליט להשקיע בעסק הבא שלך.', g: 'הבנייה או השדרוג הבאים בחינם' },
+  { id: 'deal', r: 'l', img: 'deal', t: 'הסוכן סגר לך עסקה!', x: 'הסוכן של SIAM TOURS הפעיל את הקשרים שלו והשיג לך מחיר מיוחד.', g: '' },
+  { id: 'investor', r: 'l', img: 'investor', t: 'משקיע מקומי מאמין בך!', x: 'איש עסקים תאילנדי שמע על ההצלחה שלך והחליט להשקיע בעסק הבא שלך.', g: '' },
 ];
 const DISC = { bargain: 0.2, deal: 0.5, investor: 1 };
 const PERK_ICON = (p) => `assets/gift_${p.img}.webp`;
@@ -1702,7 +1702,7 @@ export class Meta {
     if (p.id === 'viral') return BIZ_ORDER.some((k) => cs.biz[k].lv > 0) && !(m.viral && m.viral.until > now);
     if (p.id === 'collect') { const sum = CITIES.reduce((a, x) => a + BIZ_ORDER.reduce((q, k) => q + this.pending(x, k), 0), 0), hr = BIZ_ORDER.reduce((a, k) => a + this.rate(c, k, cs.biz[k].lv), 0); return sum > 0 && sum >= hr * 0.75; }
     if (p.id === 'crew') return owned && !(m.crewUntil > now) && this.unbuiltLevel();
-    if (DISC[p.id] != null) return !m.disc && this.unbuiltLevel();
+    if (DISC[p.id] != null) return !this.discNow() && this.unbuiltLevel() && this.nextBuildBase() > 0;
     if (p.id === 'recommend') return !(m.tipBoost > 0);
     if (p.id === 'mechanic') return PERKS.filter((x) => x.ride && x.id !== 'revive' && !(m.perksNext || []).includes(x.id)).length >= 3;
     return true;
@@ -1747,7 +1747,11 @@ export class Meta {
     } else if (p.id === 'collect') { let sum = 0; for (const x of CITIES) for (const k of BIZ_ORDER) sum += this.collect(x, k); out.gain = `+${fmt(sum)} ฿`; out.coins = true; out.btn = 'אסוף!'; }
     else if (p.id === 'envelope') { const amt = Math.round((45000 * c.f) / 100) * 100; this.save.wallet += amt; out.gain = `+${fmt(amt)} ฿`; out.coins = true; out.btn = 'אסוף!'; }
     else if (p.id === 'crew') { m.crewUntil = now + 24 * HOUR; out.gain = `צוות בנייה נוסף ל־24 שעות: עכשיו ${this.crews()} צוותים בונים במקביל`; }
-    else if (DISC[p.id] != null) m.disc = { pct: DISC[p.id], id: p.id };
+    else if (DISC[p.id] != null) {
+      const base = this.nextBuildBase(), amt = Math.max(500, Math.round((base * DISC[p.id]) / 500) * 500);
+      m.disc = { amt, id: p.id, until: now + 24 * HOUR };
+      out.gain = p.id === 'investor' ? `המשקיע מממן עד ${fmt(amt)} ฿ מהבנייה הבאה שלך · בתוקף 24 שעות` : `הנחה של ${fmt(amt)} ฿ על הבנייה הבאה · בתוקף 24 שעות`;
+    }
     else if (p.id === 'recommend') m.tipBoost = 3;
     else if (p.id === 'mechanic') {
       const opts = PERKS.filter((x) => x.ride && x.id !== 'revive' && !(m.perksNext || []).includes(x.id)).sort(() => Math.random() - 0.5).slice(0, 3);
@@ -1857,12 +1861,12 @@ export class Meta {
     const box = document.querySelector('#cityScr .rtop'); if (!box) return;
     const m = this.save.meta; let el = $('perkBadge');
     const list = (m.perksNext || []).map((id) => PERKS.find((p) => p.id === id)).filter(Boolean);
-    const extra = []; if (m.disc) extra.push(this.perk(m.disc.id)); if (m.tipBoost > 0) extra.push(this.perk('recommend'));
+    const dsc = this.discNow(); const extra = []; if (dsc) extra.push(this.perk(dsc.id)); if (m.tipBoost > 0) extra.push(this.perk('recommend'));
     const all = [...list, ...extra];
     if (!all.length) { if (el) el.remove(); return; }
     if (!el) { el = document.createElement('button'); el.id = 'perkBadge'; box.insertBefore(el, box.firstChild); }
     el.innerHTML = `<b>🎁 מחכה לך:</b>${all.slice(0, 4).map((p) => PKI(p)).join('')}${all.length > 4 ? `<b>+${all.length - 4}</b>` : ''}`;
-    const lines = [...list.map((p) => `${p.chip} (בנסיעה הבאה)`), ...(m.disc ? [m.disc.pct >= 1 ? 'הבנייה הבאה בחינם' : `הנחה של ${Math.round(m.disc.pct * 100)}% על הבנייה הבאה`] : []), ...(m.tipBoost > 0 ? [`טיפים +50% · עוד ${m.tipBoost} נסיעות`] : [])];
+    const lines = [...list.map((p) => `${p.chip} (בנסיעה הבאה)`), ...(dsc ? [`הנחה של ${fmt(dsc.amt)} ฿ על הבנייה הבאה · עוד ${Math.max(1, Math.ceil((dsc.until - Date.now()) / HOUR))} שעות`] : []), ...(m.tipBoost > 0 ? [`טיפים +50% · עוד ${m.tipBoost} נסיעות`] : [])];
     el.onclick = () => { this.sound.click(); this.toast(lines.join(' · '), 3200); };
   }
   // called by the game when a ride starts: the waiting ride gifts move to this ride, and only this ride
@@ -1874,8 +1878,22 @@ export class Meta {
   }
   perkOn(id) { return (this.save.meta.perksOn || []).includes(id); }
   perk(id) { return PERKS.find((p) => p.id === id); }
+  // what the next natural build costs: the cheapest level still to build, in this city first (then any open city)
+  nextBuildBase() {
+    const opts = (cs) => cs.flatMap((c) => BIZ_ORDER.filter((k) => { const b = this.cs(c.id).biz[k]; return b.lv < 4 && !b.bld; }).map((k) => this.cost(c, k, this.cs(c.id).biz[k].lv + 1)));
+    const here = opts([this.city()]); const all = here.length ? here : opts(CITIES.filter((c) => this.save.meta.reveal.includes(c.id)));
+    return all.length ? Math.min(...all) : 0;
+  }
+  // a SIAM GIFT discount is a fixed sum, worked out when it is won (so saving it for a costly build gains nothing),
+  // good for 24 hours; it goes away by itself when it runs out or when nothing is left to build
+  discNow() {
+    const m = this.save.meta, d = m.disc; if (!d) return null;
+    if (d.amt == null) { const base = this.nextBuildBase(); d.amt = Math.round((base * (d.pct || 0)) / 500) * 500; d.until = Date.now() + 24 * HOUR; this.persist(); } // older saves
+    if (d.until < Date.now() || !this.unbuiltLevel() || !(d.amt > 0)) { delete m.disc; this.persist(); return null; }
+    return d;
+  }
   // the next build or upgrade, after a SIAM GIFT discount
-  buildCost(c, k, lv) { const d = this.save.meta.disc, full = this.cost(c, k, lv); return d ? Math.round((full * (1 - d.pct)) / 500) * 500 : full; }
+  buildCost(c, k, lv) { const d = this.discNow(), full = this.cost(c, k, lv); return d ? Math.max(0, full - d.amt) : full; }
   dailyGift() {
     const m = this.save.meta, today = new Date().toDateString();
     // the gift starts on the second day of play: the first day already has the story, the agent and the first rides
@@ -2192,7 +2210,7 @@ export class Meta {
     if (this.crewsBusy()) { this.toast('כל צוותי הבנייה עסוקים'); return; }
     if (b.lv) { this.save.wallet += this.takePending(c, k); } // bank what was waiting
     this.save.wallet -= cost; b.bld = { to: nx, end: Date.now() + this.buildMs(k, nx), cost: full };
-    if (this.save.meta.disc) { delete this.save.meta.disc; this.showPerkBadge(); }
+    if (this.save.meta.disc && cost < full) { delete this.save.meta.disc; this.showPerkBadge(); }
     this.persist(); this.sound.click(); track.biz();
     this.closeSheet(); this.setBars(); this.renderLive();
     this.toast(`הבנייה התחילה · ${tfmt(this.buildMs(k, nx))}`);
