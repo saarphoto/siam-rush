@@ -22,6 +22,7 @@ export class Sound {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       this.ctx = window.__earlyAC || new AC(); window.__earlyAC = null; // the title tap may have unlocked one before the game finished loading
+      setTimeout(() => this.decodeStory(), 0);
       if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
       this.master = this.ctx.createGain(); this.master.gain.value = this.muted ? 0 : 0.8; this.master.connect(this.ctx.destination);
       this.sfx = this.ctx.createGain(); this.sfx.gain.value = 0.9; this.sfx.connect(this.master);
@@ -219,7 +220,7 @@ export class Sound {
   tock(when, f = 1800, vol = 0.05) { this.noise(0.03, { vol, f, q: 6, type: 'bandpass', when, dest: this.amb }); }
   // each new story picture: a soft cartoon 'bloop' (no cinematic booms)
   storyHit() {
-    if (!this.ctx || !this.ambOn) return;
+    if (!this.ctx || !this.ambOn || this.storyBuf) return; // the recorded track carries the story by itself
     const t0 = this.t + 0.02, o = this.ctx.createOscillator(), g = this.ctx.createGain(), up = this.storyMood === 'rise';
     o.type = 'sine'; o.frequency.setValueAtTime(up ? 420 : 640, t0); o.frequency.exponentialRampToValueAtTime(up ? 880 : 320, t0 + 0.16);
     g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.09, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2);
@@ -253,6 +254,15 @@ export class Sound {
       if (rise && i % 2 === 0) this.pluck(N(c[(i / 2) % 3] + 24), when, 0.022, 0.25); // sparkle arpeggio
       this._as++; this._an += step;
     }
+  }
+  // the story track: fetched early, decoded once the sound is unlocked
+  loadStory(url) {
+    if (this._storyReq) return; this._storyReq = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : null)).then((ab) => { this._storyRaw = ab; this.decodeStory(); }).catch(() => {});
+  }
+  decodeStory() {
+    if (!this.ctx || !this._storyRaw || this.storyBuf || this._storyDec) return; this._storyDec = true;
+    const ab = this._storyRaw.slice(0);
+    try { const p = this.ctx.decodeAudioData(ab, (b) => { this.storyBuf = b; }, () => {}); if (p && p.then) p.then((b) => { this.storyBuf = b; }).catch(() => {}); } catch (e) {}
   }
   setAmbMode(mode) { if (this.ambMode === mode) return; this.ambMode = mode; if (this.ctx) { this._as = 0; this._an = this.t + 0.15; } }
   // The map music is rendered once, off-line, into a seamless loop and then just played back:
@@ -290,8 +300,21 @@ export class Sound {
       }
       if (this._loopWas !== mapOn) { this._loopWas = mapOn; this.loopG.gain.setTargetAtTime(mapOn ? 0.75 : 0, this.t, mapOn ? 0.6 : 0.3); }
     }
+    // the opening story plays a real recorded track (looped before its fade-out); the synth tune is only a fallback
+    { const want = this.ambOn && this.ambMode === 'story' && this.storyBuf;
+      if (!this.storyG && this.storyBuf) { this.storyG = this.ctx.createGain(); this.storyG.gain.value = 0; this.storyG.connect(this.master); }
+      if (want && !this.storySrc) {
+        const s = this.ctx.createBufferSource(); s.buffer = this.storyBuf; s.loop = true; s.loopStart = 0; s.loopEnd = Math.min(this.storyBuf.duration, 27.6);
+        s.connect(this.storyG); s.start(); this.storySrc = s;
+        this.storyG.gain.cancelScheduledValues(this.t); this.storyG.gain.setValueAtTime(0.0001, this.t); this.storyG.gain.linearRampToValueAtTime(0.85, this.t + 0.4);
+      } else if (!want && this.storySrc) {
+        const s = this.storySrc; this.storySrc = null;
+        this.storyG.gain.cancelScheduledValues(this.t); this.storyG.gain.setValueAtTime(this.storyG.gain.value, this.t); this.storyG.gain.linearRampToValueAtTime(0.0001, this.t + 0.8);
+        try { s.stop(this.t + 0.85); } catch (e) {}
+      }
+    }
     if (!this.ambOn) return;
-    if (this.ambMode === 'story') { this.updateStory(); return; }
+    if (this.ambMode === 'story') { if (!this.storyBuf) this.updateStory(); return; }
     if (this.mapLoop || this._loopBusy) return; // the loop is ready or about to be: no live notes
     if (this._an < this.t) this._an = this.t + 0.05; // a stalled frame: skip the missed beats, never fire them in a burst
     this.scheduleMap();

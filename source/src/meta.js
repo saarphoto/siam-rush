@@ -213,8 +213,8 @@ export const UPGRADES = [
 const upMax = (u) => u.cost.length;
 
 // player level: early levels come fast, later ones slow down
-export const xpFor = (l) => Math.round((80 * Math.pow(l, 1.5)) / 10) * 10; // XP to go from level l to l+1
-const RACE_XP = (g, stars) => 50 + Math.floor(Math.min(1, g.dist / g.stageLen) * 100) + stars * 50;
+export const xpFor = (l) => (l === 1 ? 250 : l === 2 ? 400 : l === 3 ? 500 : Math.round((80 * Math.pow(l, 1.5)) / 10) * 10); // XP to go from level l to l+1: level 3 takes about three rides and a first business
+const RACE_XP = (g, stars) => 50 + Math.floor(Math.min(1, g.dist / g.stageLen) * 100) + stars * 35;
 const BUILD_XP = (cost) => Math.max(10, Math.round(cost / 250));
 const SKIP_STARS = (ms) => Math.max(2, Math.ceil(ms / (4 * MIN))); // 1 star per 4 minutes left (at least 2): finishing a long build is a real decision
 // extra build crews, bought once with stars: the 2nd costs 20, the 3rd 50 (3 at most)
@@ -345,12 +345,12 @@ const CTA = {
 
 // goals on the city path: each pays XP and stars once
 const GOALS = [
-  { icon: '🛺', ic: 'flag', txt: (c) => `לסיים את ${c.street}`, done: (c) => `סיימת את ${c.street} עד הסוף!`, xp: 150, stars: 3 },
+  { icon: '🛺', ic: 'flag', txt: (c) => `לסיים את ${c.street}`, done: (c) => `סיימת את ${c.street} עד הסוף!`, xp: 60, stars: 3 },
   { icon: '🏪', ic: 'shop', txt: () => 'לפתוח את כל ארבעת העסקים', done: (c) => `פתחת את כל ארבעת העסקים ב${c.name}!`, xp: 400, stars: 5 },
-  { icon: '🎫', ic: 'ticket', txt: () => 'לתפוס את כרטיס הזהב', done: () => 'תפסת את כרטיס הזהב!', xp: 250, stars: 4 },
+  { icon: '🎫', ic: 'ticket', txt: () => 'לתפוס את כרטיס הזהב', done: () => 'תפסת את כרטיס הזהב!', xp: 100, stars: 4 },
   { icon: '🧑‍🤝‍🧑', ic: 'person', txt: () => `לרצות את כל ${RIDERS.length} הנוסעים`, done: (c) => `כל ${RIDERS.length} הנוסעים ב${c.name} מרוצים!`, xp: 600, stars: 8 },
   // the water route is its own goal: finishing the canals is not finishing the street
-  { icon: '🛶', ic: 'boat', txt: (c) => `לסיים את ${SEA[c.id] ? SEA[c.id].name : 'מסלול המים'}`, done: (c) => `סיימת את ${SEA[c.id] ? SEA[c.id].name : 'מסלול המים'} עד הסוף!`, xp: 150, stars: 3 },
+  { icon: '🛶', ic: 'boat', txt: (c) => `לסיים את ${SEA[c.id] ? SEA[c.id].name : 'מסלול המים'}`, done: (c) => `סיימת את ${SEA[c.id] ? SEA[c.id].name : 'מסלול המים'} עד הסוף!`, xp: 60, stars: 3 },
 ];
 // the order the goals are shown and chased in: street, water, businesses, golden ticket, all passengers
 const GOAL_ORDER = [0, 4, 1, 2, 3];
@@ -702,8 +702,9 @@ button:active,.bag:active,[role=button]:active{scale:.96}
 #cityItems .coach.first::after{background:#0fa596!important;border-color:#fff!important}#cityItems .coach.first,#cityItems .coach.first *{text-shadow:none!important}
 @keyframes cfirst{0%,100%{transform:translateX(-50%) translateY(0) scale(1)}50%{transform:translateX(-50%) translateY(-6px) scale(1.04)}}
 .rcpick{margin:2px 0 0;font:800 22px 'Rubik',sans-serif;color:#fff;background:linear-gradient(180deg,#2ee6c9,#0fa596);border-radius:14px;padding:6px 10px;display:inline-block}.rc-hint.strong{font-weight:800;color:#0b2a6b;font-size:15px;animation:tapb 1.2s ease-in-out infinite}
+.profhead .pav.big{padding:0!important;margin:0!important;background:#0b2a6b!important;box-sizing:border-box}
 .profhead .pav.big img{width:100%!important;height:100%!important;max-width:none!important;margin:0!important;object-fit:cover;border-radius:0!important;display:block}
-.tile.sndt svg{width:28px;height:28px;margin-top:-6px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}.sndt .snd-off,.sndt.off .snd-on,.sti.snd .snd-off,.sti.snd.off .snd-on{display:none}.sndt.off .snd-off,.sti.snd.off .snd-off{display:block}
+.tile.sndt{width:40px!important;height:40px!important;border-radius:12px!important}.tile.sndt small{display:none}.tile.sndt svg{width:22px;height:22px;margin-top:0;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}.sndt .snd-off,.sndt.off .snd-on,.sti.snd .snd-off,.sti.snd.off .snd-on{display:none}.sndt.off .snd-off,.sti.snd.off .snd-off{display:block}
 .sett .sti{position:relative}.sett .sti .stplay{position:absolute;inset:0;margin:auto;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 6px rgba(0,0,0,.35)}.sett .sti .stplay::after{content:'';position:absolute;left:8px;top:6px;border-left:8px solid #0b2a6b;border-top:5px solid transparent;border-bottom:5px solid transparent}
 .sett .sti.snd svg{width:30px;height:30px}
 .rcard.locked{box-shadow:0 0 0 1.5px #3a4459,0 5px 0 #2a3247,0 9px 16px rgba(0,0,0,.4)!important;border-color:#8b97ab!important}.rcard.locked .art{filter:grayscale(.85) brightness(.55)!important}.rcard.locked b{opacity:.85}
@@ -770,7 +771,7 @@ button:active,.bag:active,[role=button]:active{scale:.96}
 #cityScr[data-ob="0"] #riderBox{display:none}
 /* the level circle stays visible from the start: it opens the menu (story, test mode, new game) */
 #cityScr[data-ob="0"] [data-world],#cityScr[data-ob="1"] [data-world]{visibility:hidden}
-#cityScr[data-ob="0"] [data-goals],#cityScr[data-ob="1"] [data-goals],#cityScr[data-ob="0"] [data-stars],#cityScr[data-ob="1"] [data-stars]{display:none}
+#cityScr[data-ob="0"] [data-goals],#cityScr[data-ob="1"] [data-goals]{display:none}
 #cityScr[data-ob="0"] #upBtn,#cityScr[data-ob="1"] #upBtn,#cityScr[data-ob="2"] #upBtn{display:none}
 #cityScr[data-ob="0"] .brow,#cityScr[data-ob="1"] .brow,#cityScr[data-ob="2"] .brow{grid-template-columns:1fr}
 .cta{display:block;margin:10px auto 0;font-size:15px;color:var(--navy);text-decoration:underline;background:none}
@@ -1981,7 +1982,7 @@ export class Meta {
       `, () => {
       $('lSet').onclick = () => { this.sound.click(); this.openSettings(); };
       $('lX').onclick = () => { this.sound.click(); this.closeSheet(); };
-      $('pSave').onclick = () => { const v = $('pName').value.replace(/\s+/g, ' ').trim().slice(0, 14); m.pname = v || 'המטייל'; $('pName').blur(); this.persist(); this.setBars(); this.sound.click(); this.closeSheet(); this.toast('השם נשמר'); };
+      $('pSave').onclick = () => { const v = $('pName').value.replace(/\s+/g, ' ').trim().slice(0, 14); m.pname = v || 'המטייל'; $('pName').value = m.pname; $('pName').blur(); this.persist(); this.setBars(); this.sound.click(); this.toast('✓ השם נשמר', 1300); };
       for (const ev of ['keydown', 'keyup', 'keypress']) $('pName').addEventListener(ev, (e) => e.stopPropagation());
       $('pName').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('pSave').click(); } };
       for (const b of document.querySelectorAll('.avpick')) b.onclick = () => { m.avatar = b.dataset.av; this.persist(); this.setBars(); this.sound.click(); this.openLevel(); };
@@ -2014,7 +2015,7 @@ export class Meta {
       <button class="alt" id="lBoss">🧪 מצב יוצר: 50 מיליון ฿ ורמה 40</button>
       <button class="alt" id="lFull">🧪 מצב בדיקה: השלם את העיר הנוכחית ל־100%</button></div>
       <button class="alt" id="lNew" style="border-color:#d43a5a;color:#d43a5a;box-shadow:0 4px 0 #d43a5a">משחק חדש מההתחלה</button>
-      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 12.12 · 19:40</p>`, () => {
+      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 12.12 · 19:50</p>`, () => {
       $('lBack').onclick = () => { this.sound.click(); this.openLevel(); };
       $('lSnd').onclick = () => { this.toggleSound(); this.openSettings(); };
       for (const d of document.querySelectorAll('.faq details')) d.addEventListener('toggle', () => { if (d.open) { this.sound.click(); for (const o of document.querySelectorAll('.faq details')) if (o !== d) o.open = false; } });
@@ -2031,7 +2032,7 @@ export class Meta {
           ${row('שחקן מאז', new Date(a.first).toLocaleDateString('he-IL'))}
           <button class="alt" id="sClose">סגור</button>`, () => { $('sClose').onclick = () => this.closeSheet(); });
       };
-      $('lStory').onclick = () => { this.closeSheet(); this.welcome(); };
+      $('lStory').onclick = () => { this.sound.loadStory && this.sound.loadStory('assets/story_music.mp3'); this.closeSheet(); this.welcome(); };
       $('lTour').onclick = () => { this.closeSheet(); if (this.screen === 'world') { m.city = m.city || 'bkk'; this.persist(); this.showCity(); setTimeout(() => this.maybeTour(true), 400); } else this.maybeTour(true); };
       // testing only (remove before launch): jump to 'Bangkok finished, flown to Chiang Mai'
       $('lBoss').onclick = () => { this.closeSheet(); this.creatorBoost(); };

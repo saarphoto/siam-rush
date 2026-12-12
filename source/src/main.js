@@ -617,6 +617,7 @@ async function boot() {
   for (const ev of ['pointerdown', 'touchend', 'keydown']) document.addEventListener(ev, () => { sound.wake(); sound.watch(); }, { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(() => sound.wake(), 200); });
   window.addEventListener('pageshow', () => sound.wake());
+  if (!save.meta.intro) sound.loadStory('assets/story_music.mp3'); // first visit: the story's music comes down while the title screen waits
   meta.showWorld();
   // the title screen: logo over the poster and one big play button. The tap also lets the phone play sound,
   // so the story opens with its music instead of starting silent
