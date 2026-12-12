@@ -319,6 +319,29 @@ const SEA_RIDERS = {
   vip: { goal: 'לאסוף 300 מטבעות ברצף בלי להיתקל בשום סירה', did: () => 'אספת 300 מטבעות ברצף בלי להיתקל בשום סירה' },
   honey: { goal: 'שייט רומנטי עד הסוף בלי אף התנגשות', did: () => 'שייט רומנטי עד הסוף בלי אף התנגשות' },
 };
+// surprise cards: "in honor of" a festival or a special happening, drawn every few rides (never by the real date)
+const CARDS = [
+  { id: 'songkran', em: '💦', t: 'לכבוד חג הסונגקרן!', x: 'מלחמת המים הכי גדולה בעולם עברה ממש על הטוק טוק שלך. התייבשת, והטיפים נשארו.', b: 16000, st: 5 },
+  { id: 'loy', em: '🪷', t: 'לכבוד לוי קרתונג', x: 'הסעת עשרות תיירים לשחרר סירות פרחים על הנהר. כולם השאירו טיפ עם חיוך.', b: 14000, st: 4 },
+  { id: 'yipeng', em: '🏮', t: 'לכבוד פסטיבל הפנסים', x: 'אלפי פנסים עפו לשמיים, וכל העיר רצתה טוק טוק לנקודת התצפית.', b: 14000, st: 4 },
+  { id: 'cny', em: '🧧', t: 'לכבוד ראש השנה הסיני', x: 'בצ׳יינה טאון חילקו מעטפות אדומות, ואחת מהן הגיעה אליך.', b: 15000, st: 4 },
+  { id: 'fullmoon', em: '🌕', t: 'לכבוד מסיבת הירח המלא', x: 'כל האי רוקד עד הבוקר, ואתה מסיע את כולם הביתה.', b: 15000, st: 5 },
+  { id: 'veggie', em: '🥬', t: 'לכבוד פסטיבל הצמחונים', x: 'דוכני האוכל הצמחוני פרחו, ואתה הובלת את התיירים בין כולם.', b: 10000, st: 3 },
+  { id: 'kids', em: '🎈', t: 'לכבוד יום הילד', x: 'הסעת ילדים לגן החיות בחינם, וההורים שלהם התעקשו לתת טיפ.', b: 10000, st: 4 },
+  { id: 'ny', em: '🎆', t: 'לכבוד השנה החדשה', x: 'ספרת לאחור עם כל העיר וראית את הזיקוקים מעל הנהר.', b: 16000, st: 5 },
+  { id: 'xmas', em: '🎄', t: 'לכבוד חג המולד', x: 'הקניונים נוצצים באורות, ומחכה לך מתנה מתחת לעץ.', b: 12000, st: 4 },
+  { id: 'hallo', em: '🎃', t: 'לכבוד ליל כל הקדושים', x: 'הרחוב התמלא תחפושות, והנוסעים השאירו טיפים מפחידים.', b: 10000, st: 3 },
+  { id: 'val', em: '💘', t: 'לכבוד יום האהבה', x: 'זוג ירח דבש הזמין אותך לכל היום. הם לא הפסיקו להצטלם.', b: 12000, st: 4 },
+  { id: 'wallet', em: '👛', t: 'מצאת ארנק במושב האחורי', x: 'החזרת אותו לתייר, והוא התעקש לתת לך פרס על הכנות.', b: 12000, st: 4 },
+  { id: 'viral', em: '📱', t: 'הטוק טוק שלך הפך לוויראלי', x: 'תייר צילם אותך בטיקטוק, ופתאום כולם רוצים נסיעה איתך.', b: 18000, st: 6 },
+  { id: 'star', em: '🕶️', t: 'סלב עלה לטוק טוק', x: 'כוכב קולנוע הסתתר מאחורי משקפי שמש, והשאיר את הטיפ הכי גדול של השבוע.', b: 20000, st: 6 },
+  { id: 'storm', em: '⛈️', t: 'סערה טרופית פתאומית', x: 'כל המוניות נעלמו, ורק אתה נשארת ברחוב. כל נסיעה נמכרה במחיר כפול.', b: 14000, st: 4 },
+  { id: 'elephant', em: '🐘', t: 'פיל חסם את הכביש', x: 'חיכית בסבלנות עד שעבר, והתיירים צילמו את כל המחזה וקפצו לך טיפ.', b: 9000, st: 3 },
+  { id: 'monk', em: '🙏', t: 'נזיר בירך את הטוק טוק', x: 'קיבלת ברכה למזל טוב לכל הנסיעות הבאות, ועוד צרור פרחים.', b: 8000, st: 5 },
+  { id: 'contest', em: '🏅', t: 'זכית בתחרות הטוק טוק היפה', x: 'הקישוטים שלך ניצחו את כל הנהגים בשכונה.', b: 15000, st: 5 },
+  { id: 'cruise', em: '🛳️', t: 'אוניית תיירים עגנה בנמל', x: 'אלפי תיירים ירדו לחוף בבת אחת, וכולם חיפשו טוק טוק.', b: 18000, st: 5 },
+  { id: 'market', em: '🍢', t: 'ערב שוק לילה מיוחד', x: 'השוק נפתח עד מאוחר, והעסקים שלך מכרו יותר מתמיד.', b: 12000, st: 4 },
+];
 // weather sets: each ride draws one, so the same street feels different from ride to ride
 export const WEATHER = [
   { id: 'bay', tod: 'sea', img: { hktsea: 'assets/backdrop_hktsea.webp' }, label: '☀️ בוקר שמשי במפרץ', w: 3 },
@@ -738,7 +761,7 @@ button:active,.bag:active,[role=button]:active{scale:.96}
 .tb2{flex-direction:column!important;gap:8px!important;left:12px!important;right:auto!important;top:calc(env(safe-area-inset-top,0px) + 78px)!important;padding:6px;border-radius:18px;background:rgba(6,40,48,.28);backdrop-filter:blur(2px)}
 .tb2 .goalsbtn em{top:-7px!important;right:-7px!important;min-width:18px!important;height:18px!important;line-height:18px!important;font-size:11px!important}
 .tb2 .tile:active{transform:translateY(2px);box-shadow:0 1px 0 #08605a!important}
-.spem{font-size:64px!important;animation:gbx 1.2s ease-in-out infinite}
+.spem{font-size:64px!important;animation:gbx 1.2s ease-in-out infinite}.spcard{margin:4px auto 12px;max-width:300px;background:linear-gradient(#fff8e6,#ffe9b8);border:4px solid #ff9f1c;border-radius:20px;padding:0 16px 14px;box-shadow:0 6px 0 rgba(0,0,0,.18);text-align:center;color:#0b2a6b;animation:spflip .6s cubic-bezier(.2,1.4,.4,1) both}.spcard .sph{background:#ff9f1c;color:#fff;font-weight:900;font-size:17px;margin:0 -16px 8px;padding:7px;border-radius:14px 14px 0 0;letter-spacing:.5px}.spcard .spem{font-size:58px!important;line-height:1.1}.spcard .spt{font-weight:900;font-size:22px;margin:4px 0}.spcard p{font-size:15px;line-height:1.45;margin:4px 0 8px;text-wrap:balance}.spcard .spr{font-weight:900;font-size:19px;color:#0a7a3a}.spcard .spl img{height:16px;margin-top:6px}@keyframes spflip{0%{transform:rotateY(90deg) scale(.7);opacity:0}100%{transform:none;opacity:1}}
 .sheet.scrolly{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 56px)!important}.faq details{scroll-margin-bottom:70px}
 #tour .tapme{flex:1;text-align:center;font:800 18px 'Rubik',sans-serif;color:#0b2a6b;animation:tapb 1s ease-in-out infinite;padding:6px 0}
 @keyframes tapb{50%{transform:scale(1.07)}}
@@ -1531,22 +1554,15 @@ export class Meta {
       ], () => { seen.world = 1; this.persist(); });
     }, 700);
   }
-  // special moments from SIAM TOURS, on top of the daily gift: real Thai holidays on their real dates (once a year each),
-  // and milestones of the player's own journey (once ever). One at a time, never over another window
+  // surprise cards, like the chance cards in Monopoly: every few rides a card pops up "in honor of" a festival
+  // or a special happening. They are not tied to the real calendar. Plus milestones of the player's own journey (once ever)
   specialGift() {
-    const m = this.save.meta, now = new Date(), y = now.getFullYear(), md = (now.getMonth() + 1) * 100 + now.getDate(), lvl = m.lvl;
-    const today = now.toDateString();
+    const m = this.save.meta, f = this.city().f || 1;
+    const today = new Date().toDateString();
     if (m.lastDay !== today) { m.lastDay = today; m.dayN = (m.dayN || 0) + 1; this.persist(); }
     if (!this.save.runs) return;
     const got = (m.sp = m.sp || {});
-    const sat2 = (() => { const d = new Date(y, 0, 1); let n = 0; while (true) { if (d.getDay() === 6 && ++n === 2) return d.getDate(); d.setDate(d.getDate() + 1); } })(); // Thai Children's Day: 2nd Saturday of January
-    const EV = [
-      { id: 'ny' + (md >= 1230 ? y + 1 : y), on: md >= 1230 || md <= 101, em: '🎆', t: 'שנה טובה מבנגקוק!', x: 'ספרת לאחור עם כל העיר וראית את הזיקוקים מעל נהר צ׳או פראיה.', b: 15000, st: 10 },
-      { id: 'kids' + y, on: md === 100 + sat2, em: '🎈', t: 'יום הילד בתאילנד', x: 'בכל הארץ חוגגים את הילדים, ו־SIAM TOURS מפנקים גם אותך.', b: 8000, st: 5 },
-      { id: 'val' + y, on: md === 214, em: '💘', t: 'ולנטיין בבנגקוק', x: 'הזוגות מציפים את העיר בפרחים, והטוק טוק שלך היה הכי מבוקש.', b: 10000, st: 5 },
-      { id: 'songkran' + y, on: md >= 413 && md <= 415, em: '💦', t: 'סונגקרן! ראש השנה התאילנדי', x: 'השתתפת במלחמת המים הכי גדולה בעולם, ברחוב קאו סאן כמובן.', b: 20000, st: 12 },
-      { id: 'hallo' + y, on: md === 1031, em: '🎃', t: 'ליל כל הקדושים בקאו סאן', x: 'הרחוב התמלא תחפושות, והנוסעים השאירו טיפים מפחידים.', b: 10000, st: 5 },
-      { id: 'xmas' + y, on: md >= 1224 && md <= 1225, em: '🎄', t: 'חג מולד בקניונים של בנגקוק', x: 'הקניונים נוצצים באורות, ומחכה לך מתנה מתחת לעץ.', b: 10000, st: 5 },
+    const MILE = [
       { id: 'd3', on: (m.dayN || 0) >= 3, em: '🧳', t: 'שלושה ימים בתאילנד!', x: 'כבר יש לך שגרה: טוק טוק בבוקר, פאד תאי בערב.', b: 6000, st: 4 },
       { id: 'd7', on: (m.dayN || 0) >= 7, em: '🌴', t: 'שבוע שלם בתאילנד!', x: 'שבוע שלם של נסיעות, עסקים ושקיעות. ככה נראית חופשה אמיתית.', b: 15000, st: 8 },
       { id: 'd30', on: (m.dayN || 0) >= 30, em: '🏝️', t: 'חודש בתאילנד!', x: 'אתה כבר כמעט מקומי. אפילו המוכרים בשוק מכירים אותך בשם.', b: 40000, st: 20 },
@@ -1554,14 +1570,29 @@ export class Meta {
       { id: 'r50', on: this.save.runs >= 50, em: '🏁', t: '50 נסיעות!', x: 'אתה מכיר כל פינה ברחוב. מגיע לך בונוס של נהג ותיק.', b: 25000, st: 12 },
       { id: 'r100', on: this.save.runs >= 100, em: '🏆', t: '100 נסיעות!', x: 'אגדה של הכביש. SIAM TOURS מורידים בפניך את הכובע.', b: 60000, st: 25 },
     ];
-    const ev = EV.find((e) => e.on && !got[e.id]); if (!ev) return;
+    let ev = MILE.find((e) => e.on && !got[e.id]), card = false;
+    // the first surprise card comes after the 3rd ride, then one every 4 to 7 rides
+    if (!ev) {
+      if (m.cardAt == null) m.cardAt = 3;
+      if (this.save.runs < m.cardAt) return;
+      let deck = Array.isArray(m.deck) ? m.deck.filter((id) => CARDS.some((c) => c.id === id)) : [];
+      if (!deck.length) { deck = CARDS.map((c) => c.id); for (let i = deck.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [deck[i], deck[j]] = [deck[j], deck[i]]; } }
+      ev = CARDS.find((c) => c.id === deck[0]); card = { deck };
+    }
     clearTimeout(this._spT); let tries = 0;
     const go = () => {
-      if (!['world', 'city'].includes(this.screen) || got[ev.id]) return;
+      if (!['world', 'city'].includes(this.screen)) return;
+      if (!card && got[ev.id]) return;
       const busy = this.sheetOpen() || $('tour') || $('cele') || $('story') || $('howto') || ($('rideLoad') && $('rideLoad').classList.contains('on'));
       if (busy) { if (++tries < 60) this._spT = setTimeout(go, 800); return; }
-      got[ev.id] = 1; const amt = ev.b * Math.max(1, lvl); this.save.wallet += amt; m.stars += ev.st; this.persist();
-      this.openSheet(`<div class="em spem">${ev.em}</div><h3>${ev.t}</h3><p class="line">${ev.x}</p><p class="line">+${fmt(amt)} ฿ · +${ev.st} ★</p><p class="small">מתנה מ־<img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS"></p><button class="big" id="spOk">קבל את המתנה!</button>`, () => {
+      let amt;
+      if (card) { m.deck = card.deck.slice(1); m.cardAt = this.save.runs + 4 + ((Math.random() * 4) | 0); amt = Math.round((ev.b * f) / 100) * 100; }
+      else { got[ev.id] = 1; amt = ev.b * Math.max(1, m.lvl); }
+      this.save.wallet += amt; m.stars += ev.st; this.persist();
+      const head = card ? `<div class="spcard"><div class="sph">כרטיס הפתעה</div><div class="spem">${ev.em}</div><div class="spt">${ev.t}</div><p>${ev.x}</p><div class="spr">+${fmt(amt)} ฿ · +${ev.st} ★</div><div class="spl"><img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS"></div></div>`
+        : `<div class="em spem">${ev.em}</div><h3>${ev.t}</h3><p class="line">${ev.x}</p><p class="line">+${fmt(amt)} ฿ · +${ev.st} ★</p><p class="small">מתנה מ־<img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS"></p>`;
+      this.openSheet(`${head}<button class="big" id="spOk">${card ? 'אסוף!' : 'קבל את המתנה!'}</button>`, () => {
+        this.sound.stageUp && this.sound.stageUp();
         $('spOk').onclick = () => { this.sound.gift && this.sound.gift(); this.setBars(); this.bump('.pill'); this.flyCoins($('spOk')); this.closeSheet(); };
       });
     };
