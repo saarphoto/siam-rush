@@ -680,9 +680,13 @@ async function boot() {
 
   // ---------- loop ----------
   const timer = new THREE.Timer(); timer.connect(document);
-  let slow = 0, avg = 16;
+  let slow = 0, avg = 16, jit = 0;
   const perf = { n: 0, sum: 0, slow: 0, worst: 0 };
-  window.__perfReset = () => { perf.n = perf.sum = perf.slow = perf.worst = 0; };
+  // the last ride's smoothness is kept on the phone and shown in settings (frames per second, quality step), to tell a slow phone from a slow game
+  window.__perfReset = () => {
+    if (perf.n > 120) { try { localStorage.setItem('tl_perf', JSON.stringify({ fps: Math.round((1000 * perf.n) / perf.sum), slow: Math.round((100 * perf.slow) / perf.n), q: qLevel, pr: +pr.toFixed(2) })); } catch (e) {} }
+    perf.n = perf.sum = perf.slow = perf.worst = 0;
+  };
   renderer.setAnimationLoop(() => {
     timer.update();
     const dt = Math.min(Math.max(timer.getDelta(), 0), 1 / 20);
@@ -714,7 +718,11 @@ async function boot() {
     if (game.state === 'playing') {
       // a steady 30 fps (iPhone battery-saver mode caps the screen at 30) is not a reason to strip the graphics: step down only below ~26 fps
       // Android phones aim higher (about 40 fps); a really struggling phone drops two steps at once
-      if (avg > (android ? 25 : 38)) slow += dt; else slow = 0;
+      // iPhones: a frame rate held near 30 with little jitter is the battery-saver cap and is left alone; anything else under ~42 fps
+      // counts as struggling (it used to wait for 26 fps, so a ride could stay at 30-40 fps and feel laggy)
+      jit = jit * 0.95 + Math.abs(dt * 1000 - avg) * 0.05;
+      const capped = avg > 30 && avg < 36.5 && jit < 3;
+      if (android ? avg > 25 : avg > 38 || (avg > 24 && !capped)) slow += dt; else slow = 0;
       if (slow > 2 && qPending < 6) { qPending = Math.min(6, Math.max(qPending, qLevel + (avg > 45 ? 2 : 1))); slow = 0; }
     }
   });

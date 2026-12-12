@@ -55,7 +55,7 @@ export class Sound {
       this.engNG = this.ctx.createGain(); this.engNG.gain.value = 0.18;
       ns.connect(this.engN); this.engN.connect(this.engNG); this.engNG.connect(this.engAM);
       this.eng.start(); this.lfo.start(); ns.start();
-      this.decodeChime(); this.decodeTrack();
+      this.decodeChime();
       this._wander = 0; this._wv = 0; this._blip = 0;
     } catch (e) { this.ctx = null; }
   }
@@ -178,6 +178,7 @@ export class Sound {
     this.noise(0.6, { vol: 0.1, f: 800, fEnd: 5000, q: 0.6, when: 0.05 });
     [0, 4, 7, 12, 16].forEach((st, i) => this.tone(523 * Math.pow(2, st / 12), 0.6, { type: 'sine', vol: 0.06, when: 0.12 + i * 0.05 }));
   }
+  chestSmoke() { this.noise(0.9, { vol: 0.09, f: 500, fEnd: 2600, q: 0.5 }); this.noise(0.6, { vol: 0.05, f: 6000, q: 0.7, type: 'highpass', when: 0.15 }); [0, 5, 9, 12].forEach((st, i) => this.tone(880 * Math.pow(2, st / 12), 0.5, { type: 'sine', vol: 0.035, when: 0.1 + i * 0.07 })); }
   giftReveal(r = 'c') { // the rarer the gift, the bigger the fanfare
     const n = { c: 3, r: 4, e: 6, l: 8 }[r] || 3, base = { c: 523, r: 587, e: 659, l: 784 }[r] || 523, sc = [0, 4, 7, 12, 16, 19, 24, 28];
     for (let i = 0; i < n; i++) this.tone(base * Math.pow(2, sc[i] / 12), 0.35, { type: 'triangle', vol: 0.1, when: i * 0.06 });
@@ -201,9 +202,12 @@ export class Sound {
     this.engG.gain.setTargetAtTime(running ? 0.05 + this._blip * 0.015 : 0, t, 0.2);
   }
   // Calm, slightly Thai map music: soft khim-like plucks on a pentatonic scale over a slow pad. Quiet by design.
+  // a gain change that cannot get stuck: any earlier automation is cleared first (a stuck fade on iPhone left two tracks playing)
+  fadeTo(param, v, sec) { try { const t = this.t; param.cancelScheduledValues(t); param.setValueAtTime(Math.max(0.0001, param.value), t); param.linearRampToValueAtTime(Math.max(0.0001, v), t + sec); } catch (e) { param.value = v; } }
+  stopSrc(src, after = 0) { if (!src) return; try { src.stop(this.t + after); } catch (e) {} setTimeout(() => { try { src.disconnect(); } catch (e) {} }, (after + 0.1) * 1000); }
   setAmbient(on) {
     if (!this.ctx || this.ambOn === on) return; this.ambOn = on;
-    this.amb.gain.setTargetAtTime(on ? 0.75 : 0, this.t, on ? 0.8 : 0.3);
+    this.fadeTo(this.amb.gain, on ? 0.75 : 0, on ? 0.8 : 0.3);
     if (on && this._an < this.t) this._an = this.t + 0.3;
   }
   pluck(freq, when, vol, dec = 0.45, type = 'triangle') { // marimba-like: quick attack, short wooden decay
@@ -311,14 +315,18 @@ export class Sound {
   }
   updateAmbient() {
     if (!this.ctx) return;
-    if (!this.mapLoop) this.buildMapLoop();
-    const mapOn = this.ambOn && this.ambMode !== 'story';
+    const mapOn = this.ambOn && this.ambMode !== 'story' && !this.musicOn; // one music at a time: never under the ride's track
+    if (!this.mapLoop && mapOn) this.buildMapLoop(); // built on the maps only, so it never competes with the opening or a ride
+    if (!this.decodedTrack && mapOn) { this.decodedTrack = true; this.decodeTrack(); }
     if (this.mapLoop) {
-      if (!this.loopG) { this.loopG = this.ctx.createGain(); this.loopG.gain.value = 0; this.loopG.connect(this.master); }
+      if (!this.loopG) { this.loopG = this.ctx.createGain(); this.loopG.gain.value = 0.0001; this.loopG.connect(this.master); }
       if (mapOn && !this.loopSrc) {
-        const s = this.ctx.createBufferSource(); s.buffer = this.mapLoop; s.loop = true; s.connect(this.loopG); s.start(); this.loopSrc = s;
+        const s = this.ctx.createBufferSource(); s.buffer = this.mapLoop; s.loop = true; s.connect(this.loopG); s.start(); this.loopSrc = s; this._loopWas = false;
       }
-      if (this._loopWas !== mapOn) { this._loopWas = mapOn; this.loopG.gain.setTargetAtTime(mapOn ? 0.75 : 0, this.t, mapOn ? 0.6 : 0.3); }
+      if (this._loopWas !== mapOn) {
+        this._loopWas = mapOn; this.fadeTo(this.loopG.gain, mapOn ? 0.75 : 0, mapOn ? 0.6 : 0.3);
+        if (!mapOn && this.loopSrc) { this.stopSrc(this.loopSrc, 0.35); this.loopSrc = null; } // stopped, not just faded
+      }
     }
     // the opening story plays a real recorded track (looped before its fade-out); the synth tune is only a fallback
     { const want = this.ambOn && this.ambMode === 'story' && this.storyBuf;
@@ -329,8 +337,7 @@ export class Sound {
         this.storyG.gain.cancelScheduledValues(this.t); this.storyG.gain.setValueAtTime(0.0001, this.t); this.storyG.gain.linearRampToValueAtTime(0.85, this.t + 0.4);
       } else if (!want && this.storySrc) {
         const s = this.storySrc; this.storySrc = null;
-        this.storyG.gain.cancelScheduledValues(this.t); this.storyG.gain.setValueAtTime(this.storyG.gain.value, this.t); this.storyG.gain.linearRampToValueAtTime(0.0001, this.t + 0.8);
-        try { s.stop(this.t + 0.85); } catch (e) {}
+        this.fadeTo(this.storyG.gain, 0, 0.6); this.stopSrc(s, 0.65);
       }
     }
     if (!this.ambOn) return;
@@ -361,9 +368,15 @@ export class Sound {
     }
   }
   // A light, original tropical loop: pentatonic marimba-like plucks over a bass and shaker.
-  setMusic(on) { this.musicOn = on; if (!this.ctx) return; this.music.gain.setTargetAtTime(on ? (this.trackBuf ? 0.55 : 0.5) : 0, this.t, 0.4); if (on && this._next < this.t) this._next = this.t + 0.1; this.ensureTrack(); }
+  setMusic(on) {
+    if (this.musicOn === on && this.ctx) { if (on) this.ensureTrack(); return; }
+    this.musicOn = on; if (!this.ctx) return;
+    this.fadeTo(this.music.gain, on ? (this.trackBuf ? 0.55 : 0.5) : 0, on ? 0.5 : 0.4);
+    if (!on && this.trackSrc) { this.stopSrc(this.trackSrc, 0.45); this.trackSrc = null; } // the next ride starts the track afresh
+    if (on) { if (this._next < this.t) this._next = this.t + 0.1; if (!this.trackBuf) this.decodeTrack(); this.ensureTrack(); }
+  }
   // Saar's Suno track: a 16-bar seamless loop (loop points on the beat grid, with padding around them)
-  setTrackData(buf, loopStart, loopLen) { this.trackData = buf; this.loopStart = loopStart; this.loopLen = loopLen; this.decodeTrack(); }
+  setTrackData(buf, loopStart, loopLen) { this.trackData = buf; this.loopStart = loopStart; this.loopLen = loopLen; if (this.ambMode !== "story") this.decodeTrack(); } // during the opening it waits: decoding then made the story music stutter
   decodeTrack() {
     if (!this.ctx || !this.trackData || this.trackBuf || this._tdec) return;
     this._tdec = true;
@@ -374,6 +387,7 @@ export class Sound {
     const s = this.ctx.createBufferSource(); s.buffer = this.trackBuf; s.loop = true;
     s.loopStart = this.loopStart; s.loopEnd = this.loopStart + this.loopLen;
     s.connect(this.music); s.start(0, this.loopStart); this.trackSrc = s;
+    this.fadeTo(this.music.gain, 0.55, 0.3);
   }
   updateMusic() {
     if (!this.ctx || !this.musicOn) return;

@@ -1,0 +1,21 @@
+import { chromium, devices } from 'playwright';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'] });
+const p = await b.newPage({ ...devices['iPhone 13'] });
+await p.goto('http://localhost:8765/index.html');
+await p.waitForFunction(() => window.__game && window.__meta, null, { timeout: 120000 });
+await p.waitForTimeout(2500);
+await p.evaluate(()=>{ document.querySelectorAll('#story,#title').forEach(e=>e.remove()); const L=document.getElementById('loading'); if(L) L.style.display='none';
+  const m=__meta, s=m.save.meta; s.intro=true; s.tour={world:1,city:1}; s.sp={d3:1,d7:1,d30:1,r10:1,r50:1,r100:1}; s.gift=new Date().toDateString(); s.day1='before'; s.howtoBiz=1; s.pickSeen=1;
+  m.save.runs=5; s.cardAt=99; s.lvl=6; s.rider='pack'; m.persist(); m.showCity(); });
+await p.waitForTimeout(1500); await p.evaluate(()=>{ document.getElementById('tour')?.remove(); __meta.closeSheet(); document.getElementById('rideBtn').click(); });
+await p.waitForTimeout(800); await p.evaluate(() => { const g=document.getElementById('bGo')||document.getElementById('slGo'); g && g.click(); });
+await p.waitForFunction(() => __game.state==='playing' || __game.state==='intro', null, {timeout: 120000});
+await p.evaluate(()=>{ __game.endIntro&&__game.endIntro(); });
+await p.waitForTimeout(4000);
+const r = await p.evaluate(async () => {
+  const g=__game; const t=[]; const orig=g.update.bind(g); g.update=(dt)=>{ const a=performance.now(); orig(dt); t.push(performance.now()-a); };
+  const fr=[]; let last=performance.now(); await new Promise(res=>{ let n=0; const f=()=>{ const now=performance.now(); fr.push(now-last); last=now; if(++n<40) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
+  g.update=orig; t.sort((a,b)=>a-b); fr.sort((a,b)=>a-b);
+  const info = renderer.info; return { updMed: t[t.length>>1].toFixed(2), upd95: t[Math.floor(t.length*.95)].toFixed(2), frameMed: fr[fr.length>>1].toFixed(1), calls: info.render.calls, tris: info.render.triangles, geo: info.memory.geometries, tex: info.memory.textures, px: renderer.getPixelRatio(), state: g.state, dist: Math.round(g.dist) };
+});
+console.log(JSON.stringify(r)); await b.close();

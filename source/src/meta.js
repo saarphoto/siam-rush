@@ -796,6 +796,12 @@ button:active,.bag:active,[role=button]:active{scale:.96}
 #gift .gfx{position:absolute;left:50%;top:44%;width:0;height:0;pointer-events:none}#gift .gfx i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px var(--rc);opacity:0;animation:cfly 1.1s cubic-bezier(.15,.8,.3,1) forwards}
 #gift.rr-e .gcard{animation:hpopE .55s cubic-bezier(.3,1.5,.5,1)}#gift.rr-l .gcard{animation:hpopE .65s cubic-bezier(.3,1.6,.5,1)}@keyframes hpopE{0%{transform:scale(.4) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
 #gift.rr-l .gcard::after{content:'';position:absolute;inset:6% 4%;border-radius:8%;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:250% 100%;animation:gshine 2.2s ease-in-out .5s infinite;pointer-events:none;mix-blend-mode:soft-light}@keyframes gshine{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+#gsmoke{position:absolute;inset:0;z-index:75;pointer-events:none;overflow:hidden}#gsmoke .sc{position:absolute;width:0;height:0;animation:gswirl 2.2s ease-out forwards}
+#gsmoke i{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle,rgba(var(--c),.92) 0,rgba(var(--c),.8) 22%,rgba(var(--c),.5) 42%,rgba(var(--c),.2) 58%,rgba(var(--c),0) 70%);opacity:0;transform:scale(.1);animation:pin .5s cubic-bezier(.2,.8,.3,1) var(--d) forwards,pout .75s ease-in calc(var(--d) + .5s + var(--h)) forwards}
+#gsmoke b{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 10px 4px rgba(255,214,110,.95);opacity:0;transform:translate(var(--x),var(--y));animation:gtw .7s ease-in-out var(--d) 2 both}
+@keyframes pin{to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1);opacity:1}}@keyframes pout{from{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1);opacity:1}to{transform:translate(calc(var(--x) * 1.9),calc(var(--y) * 1.9 - 50px)) rotate(calc(var(--r) * 2)) scale(1.45);opacity:0}}
+@keyframes gswirl{to{rotate:28deg}}@keyframes gtw{0%,100%{opacity:0;scale:.3}50%{opacity:1;scale:1}}
+#gift.pre .gcard,#gift.pre .grays,#gift.pre .gflash,#gift.pre .gfx{visibility:hidden;animation:none!important}
 #gift{position:absolute;inset:0;z-index:72;display:grid;place-items:center;direction:rtl}#gift .gbg{position:absolute;inset:0;background:rgba(6,16,44,.74)}#gift.out{opacity:0;transition:opacity .25s}
 #gift .gcard{position:relative;width:min(400px,96%);aspect-ratio:1;animation:hpop .4s cubic-bezier(.3,1.4,.5,1)}#gift .gfr{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
 #gift .gx{position:absolute;left:4.6%;top:11.2%;width:12%;aspect-ratio:1;border-radius:50%;background:transparent}
@@ -1326,6 +1332,7 @@ export class Meta {
     if (m.cta[c.id]) return;
     if (!landed && !(c.id === 'bkk' && this.cs(c.id).goal.every(Boolean))) return;
     if (Date.now() - (m.ctaT || 0) < 10 * MIN) return;
+    if (!this.claimPop()) return;
     m.cta[c.id] = 1; m.ctaT = Date.now(); this.persist();
     const head = landed ? `הגעת ל${c.name} במשחק. מה לגבי במציאות?` : `סיימת את ${c.name} במשחק. מה לגבי במציאות?`;
     setTimeout(() => this.openSheet(`<div class="em">🌴</div><h3>${head}</h3>
@@ -1477,6 +1484,7 @@ export class Meta {
       const seen = this.save.meta.tour || (this.save.meta.tour = {});
       const groups = this.tourGroups().filter((g) => g.on && (force || (g.key === 'intro' && !seen.intro))); // the agent shows up by himself only once, at the start
       if (!groups.length) return;
+      if (!force && !this.claimPop()) return;
       const steps = [].concat(...groups.map((g) => g.steps));
       this.runTour(steps, () => { for (const g of this.tourGroups()) seen[g.key] = 1; this.persist(); });
     };
@@ -1547,6 +1555,7 @@ export class Meta {
 
   // ---------- Thailand map ----------
   showWorld() {
+    this.popped = false;
     this.show('world'); setTimeout(() => this.prefetchCities(), 300);
     if ($('wUp')) $('wUp').style.visibility = 'hidden'; // ride upgrades were taken out; the empty slot keeps the bottom row centred
     const m = this.save.meta;
@@ -1664,11 +1673,12 @@ export class Meta {
       { id: 'r100', on: this.save.runs >= 100, em: '🏆', t: '100 נסיעות!', x: 'אגדה של הכביש. SIAM TOURS מורידים בפניך את הכובע.', b: 60000, st: 25 },
     ];
     const ev = MILE.find((e) => e.on && !got[e.id]);
-    if (!ev) { if (m.cardAt == null) m.cardAt = 1 + (Math.random() < 0.5 ? 1 : 0); if (this.save.runs >= m.cardAt) this.queueGiftCard(); return; }
+    if (!ev) { if (m.cardAt == null) m.cardAt = 3 + (Math.random() < 0.5 ? 1 : 0); /* the first chest comes after the 3rd or 4th ride, never straight away */ if (this.save.runs >= m.cardAt) this.queueGiftCard(); return; }
     clearTimeout(this._spT); let tries = 0;
     const go = () => {
       if (!['world', 'city'].includes(this.screen) || got[ev.id]) return;
       if (this.giftBusy()) { if (++tries < 60) this._spT = setTimeout(go, 800); return; }
+      if (!this.claimPop()) return;
       got[ev.id] = 1; const amt = ev.b * Math.max(1, m.lvl); this.save.wallet += amt; m.stars += ev.st; this.persist();
       this.openSheet(`<div class="em spem">${ev.em}</div><h3>${ev.t}</h3><p class="line">${ev.x}</p><p class="line">+${fmt(amt)} ฿ · +${ev.st} ★</p><p class="small">מתנה מ־<img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS"></p><button class="big" id="spOk">קבל את המתנה!</button>`, () => {
         $('spOk').onclick = () => { this.sound.gift && this.sound.gift(); this.setBars(); this.bump('.pill'); this.flyCoins($('spOk')); this.closeSheet(); };
@@ -1676,6 +1686,8 @@ export class Meta {
     };
     this._spT = setTimeout(go, 1500);
   }
+  // pacing: at most one popup (goals, SIAM TIP, gift chest, milestone, SIAM TOURS offer) each time a map screen opens; the rest waits for the next visit
+  claimPop() { if (this.popped) return false; this.popped = true; return true; }
   giftBusy() { return this.sheetOpen() || $('tour') || $('cele') || $('story') || $('howto') || $('gift') || $('chest') || ($('rideLoad') && $('rideLoad').classList.contains('on')); }
   // ---------- SIAM GIFT: treasure chest, then the gift ----------
   unbuiltLevel() { return CITIES.some((x) => this.save.meta.reveal.includes(x.id) && BIZ_ORDER.some((k) => this.cs(x.id).biz[k].lv < 4)); }
@@ -1710,6 +1722,7 @@ export class Meta {
     const go = () => {
       if (!['world', 'city'].includes(this.screen) || this.save.runs < (this.save.meta.cardAt || 0)) return;
       if (this.giftBusy() || $('chest')) { if (++tries < 60) this._gfT = setTimeout(go, 800); return; }
+      if (!this.claimPop()) return;
       this.openChest(this.drawGift());
     };
     this._gfT = setTimeout(go, 1500);
@@ -1771,21 +1784,46 @@ export class Meta {
           const fx = d.querySelector('.cfx');
           for (let i = 0; i < 26; i++) { const s = document.createElement('i'); const ang = (Math.random() * 140 - 70) * Math.PI / 180, dist = 90 + Math.random() * 170; s.style.setProperty('--dx', `${Math.sin(ang) * dist}px`); s.style.setProperty('--dy', `${-Math.cos(ang) * dist - 40}px`); s.style.animationDelay = `${Math.random() * 0.15}s`; fx.appendChild(s); }
         }, 380);
-        setTimeout(() => { d.classList.add('out'); this.revealGift(info); }, 1250);
-        setTimeout(() => d.remove(), 1700);
+        // genie smoke: it billows out of the open chest until the chest is gone inside it, then clears to show the gift
+        setTimeout(() => this.chestSmoke(box), 820);
+        setTimeout(() => { d.style.visibility = 'hidden'; this.revealGift(info, true); }, 1340);
+        setTimeout(() => { const g = $('gift'); if (g) this.showGift(g, info); }, 1500);
+        setTimeout(() => d.remove(), 1560);
       }
     };
     box.classList.add('idle');
     d.addEventListener('pointerdown', tap);
   }
+  chestSmoke(box) {
+    const r = box.getBoundingClientRect(), st = $('stage').getBoundingClientRect();
+    const el = document.createElement('div'); el.id = 'gsmoke';
+    const sc = document.createElement('div'); sc.className = 'sc'; sc.style.left = `${r.left - st.left + r.width / 2}px`; sc.style.top = `${r.top - st.top + r.height * 0.56}px`;
+    const cols = ['236,224,255', '255,240,210', '255,255,255', '222,206,255', '255,232,190'];
+    const W = r.width;
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('i'), core = i < 9, a = (i / 30) * Math.PI * 2 + Math.random() * 0.6;
+      const dist = core ? Math.random() * W * 0.16 : W * (0.22 + Math.random() * 0.4);
+      const size = core ? W * (1.05 + Math.random() * 0.35) : W * (0.55 + Math.random() * 0.5);
+      const up = core ? -W * 0.05 : -W * 0.12 * Math.random();
+      p.style.cssText = `--s:${size.toFixed(0)}px;--x:${(Math.cos(a) * dist).toFixed(0)}px;--y:${(Math.sin(a) * dist * 0.75 + up).toFixed(0)}px;--r:${(Math.random() * 120 - 60).toFixed(0)}deg;--c:${cols[i % cols.length]};--d:${(Math.random() * 0.16).toFixed(2)}s;--h:${(0.12 + Math.random() * 0.2).toFixed(2)}s`;
+      sc.appendChild(p);
+    }
+    for (let i = 0; i < 18; i++) { const p = document.createElement('b'); const a = Math.random() * Math.PI * 2, dist = W * (0.08 + Math.random() * 0.5); p.style.cssText = `--x:${(Math.cos(a) * dist).toFixed(0)}px;--y:${(Math.sin(a) * dist * 0.8 - W * 0.1).toFixed(0)}px;--d:${(0.12 + Math.random() * 0.55).toFixed(2)}s`; sc.appendChild(p); }
+    el.appendChild(sc); $('stage').appendChild(el);
+    this.sound.chestSmoke && this.sound.chestSmoke();
+    setTimeout(() => el.remove(), 2300);
+  }
+  // the card comes out of the clearing smoke: its pop, rays, sparkles and fanfare start only now
+  showGift(d, info) { d.classList.remove('pre'); this.sound.giftReveal && this.sound.giftReveal(info.r); }
   // stage 3: the card, in its rarity's colours; the rarer, the bigger the reveal
-  revealGift(info) {
+  revealGift(info, hidden) {
     const R = RARITY[info.r] || RARITY.c;
     const d = document.createElement('div'); d.id = 'gift'; d.className = `rr-${info.r}`; d.style.setProperty('--rc', R.col); d.style.setProperty('--rca', R.col + '88');
     const choose = info.choose ? `<div class="gch">${info.choose.map((p, i) => `<button class="gpick${i === 0 ? ' on' : ''}" data-p="${p.id}"><img src="${PERK_ICON(p)}" alt=""><span>${p.chip}</span></button>`).join('')}</div>` : '';
     d.innerHTML = `<div class="gbg"></div>${info.r === 'e' || info.r === 'l' ? '<div class="grays"></div>' : ''}${info.r === 'l' ? '<div class="gflash"></div>' : ''}<div class="gcard"><img class="gfr" src="assets/gift_frame.webp" alt="SIAM GIFT"><button class="gx" aria-label="סגור"></button>
       <div class="gin"><div class="gicw"><img class="gic" src="${info.icon}" alt=""><span class="grar">${R.name}</span></div><div class="gt">${info.title}</div><p>${info.text}</p>${info.gain ? `<div class="grw">${info.gain}</div>` : ''}${choose}${info.btn ? `<button class="ggo">${info.btn}</button>` : ''}</div></div><div class="gfx"></div>`;
-    $('stage').appendChild(d); this.sound.giftReveal && this.sound.giftReveal(info.r);
+    if (hidden) d.classList.add('pre');
+    $('stage').appendChild(d); if (!hidden) this.sound.giftReveal && this.sound.giftReveal(info.r);
     const fx = d.querySelector('.gfx'), n = { c: 0, r: 10, e: 22, l: 40 }[info.r] || 0;
     for (let i = 0; i < n; i++) { const s = document.createElement('i'); const ang = Math.random() * Math.PI * 2, dist = 120 + Math.random() * 160; s.style.setProperty('--dx', `${Math.cos(ang) * dist}px`); s.style.setProperty('--dy', `${Math.sin(ang) * dist}px`); s.style.animationDelay = `${0.15 + Math.random() * 0.25}s`; fx.appendChild(s); }
     let done = false;
@@ -1834,6 +1872,7 @@ export class Meta {
     // the gift starts on the second day of play: the first day already has the story, the agent and the first rides
     if (!m.day1) { m.day1 = this.save.runs ? 'before' : today; this.persist(); }
     if (m.gift === today || m.day1 === today || !this.save.runs || $('tour')) return;
+    if (!this.claimPop()) return;
     m.gift = today; const amt = 5000 * m.lvl, st = 5; this.save.wallet += amt; m.stars += st; this.persist();
     setTimeout(() => this.openSheet(`<div class="gifthd"><span class="gico"><img src="assets/st_icon_w.webp" alt=""></span><span class="gbox">🎁</span></div><h3>מתנה יומית מ־<img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS"></h3><p class="line">+${fmt(amt)} ฿ · +${st} ★</p><button class="big" id="gOk">קבל את המתנה!</button>`, () => {
       const take = () => { this.sound.gift && this.sound.gift(); this.setBars(); this.bump('.pill'); const b = $('gOk'); if (b) this.flyCoins(b); };
@@ -1894,6 +1933,7 @@ export class Meta {
   // quietly get every open city ready while the player looks at the map, so a tap on a city opens it at once
   prefetchCities() { for (const c of CITIES) if (this.save.meta.reveal.includes(c.id)) this.prepCity(c); }
   showCity() {
+    this.popped = false;
     const c = this.city(), token = (this._cityTok = (this._cityTok || 0) + 1);
     // not everything is in yet: stay on the current screen (the tapped pin pulses) and open the city whole once it is
     const pics = this._pics || {}, ready = this._forceCity === c.id || this.cityPics(c).every((src) => pics[src] && pics[src].done);
@@ -1922,7 +1962,7 @@ export class Meta {
     this.setupPan();
     this.renderCity();
     { const cs0 = this.cs(c.id); if (SEA[c.id] && cs0.seaLk && !cs0.seaOn && this.seaOpen(c)) { cs0.seaOn = 1; this.persist(); (this.goalMsgs = this.goalMsgs || []).push({ icon: 'boat', title: 'מסלול המים נפתח!', sub: `${CARD[c.id] ? CARD[c.id][1] : SEA[c.id].name} מחכה לך. מעכשיו בוחרים בין הכביש למים`, rewards: [] }); } }
-    if (this.goalMsgs && this.goalMsgs.length) { const g = this.goalMsgs.splice(0); setTimeout(() => this.celebrate(g), 500); }
+    if (this.goalMsgs && this.goalMsgs.length && this.claimPop()) { const g = this.goalMsgs.splice(0); setTimeout(() => this.celebrate(g), 500); }
     const cs = this.cs(c.id);
     if (this.hasAgent(c) && !cs.agent) { cs.agent = 1; this.persist(); setTimeout(() => this.agentIntro(c), 500); } // the agent's welcome takes this visit's SIAM TOURS moment
     else this.maybeCta(c);
@@ -2185,6 +2225,7 @@ export class Meta {
       const busy = this.sheetOpen() || $('tour') || $('cele') || $('story') || ($('rideLoad') && $('rideLoad').classList.contains('on'));
       if (busy) { if (++tries < 60) this._tipT = setTimeout(go, 700); return; }
       if (CITIES.some((x) => BIZ_ORDER.some((k) => { const b = this.cs(x.id).biz[k]; return b.lv > 0 || b.bld; }))) { m.howtoBiz = 1; this.persist(); return; } // bought it in the meantime
+      if (!this.claimPop()) return; // another popup took this visit: next time
       m.howtoBiz = 1; this.persist(); this.showHowto(() => this.openBiz('shake'));
     };
     this._tipT = setTimeout(go, 900);
@@ -2327,7 +2368,7 @@ export class Meta {
       <button class="alt" id="lBoss">🧪 מצב יוצר: 50 מיליון ฿ ורמה 40</button>
       <button class="alt" id="lFull">🧪 מצב בדיקה: השלם את העיר הנוכחית ל־100%</button></div>
       <button class="alt" id="lNew" style="border-color:#d43a5a;color:#d43a5a;box-shadow:0 4px 0 #d43a5a">משחק חדש מההתחלה</button>
-      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 12.12 · 22:20</p>`, () => {
+      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 13.12 · 00:30${(() => { try { const q = JSON.parse(localStorage.getItem('tl_perf') || 'null'); return q ? ` · נסיעה אחרונה: ${q.fps} פריימים בשנייה · איכות ${q.q}` : ''; } catch (e) { return ''; } })()}</p>`, () => {
       $('lBack').onclick = () => { this.sound.click(); this.openLevel(); };
       $('lSnd').onclick = () => { this.toggleSound(); this.openSettings(); };
       for (const d of document.querySelectorAll('.faq details')) d.addEventListener('toggle', () => { if (d.open) { this.sound.click(); for (const o of document.querySelectorAll('.faq details')) if (o !== d) o.open = false; setTimeout(() => { try { d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { d.scrollIntoView(false); } }, 60); } }); // an opened answer is always scrolled fully into view
