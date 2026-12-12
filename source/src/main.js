@@ -545,6 +545,7 @@ async function boot() {
     try { const cid = meta.rideCity(); if (cityOn !== cid) { await applyCity(cid); if (warmed[cid] === 'done') warmed[cid] = false; } warmUp(cid); } catch (e) {}
   }; wait(0); };
   const play = async () => {
+    meta.beginRide(); // SIAM GIFT ride perks move onto this ride
     meta.showRideLoad(); // the loading screen with the passenger and the mission comes up at once
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); // let it paint before the heavy work
     if (!late.bkkProps) await assetsReady;

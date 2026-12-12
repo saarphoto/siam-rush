@@ -537,7 +537,7 @@ export class Game {
 
   startRun() {
     this.resetRun();
-    this.state = 'playing'; this.goldTarget = GOLD_TARGET;
+    this.state = 'playing'; this.goldTarget = this.mods.goldEasy ? 60 : GOLD_TARGET; this.goldAt = this.mods.goldEasy ? 0.3 : GOLD_AT; // SIAM GIFT 'lost ticket': the gold card comes early
     // each city's signature moment: a ~20 s stretch somewhere in the middle of the street, a different spot every ride
     const ev = {
       bkk: { id: 'rush', title: '🚦 שעת עומס!', name: 'מוניות וטוק־טוקים עוברים נתיב · השחל ביניהם בלי לגעת' },
@@ -578,7 +578,7 @@ export class Game {
   }
   endIntro() {
     if (this.state !== 'intro') return;
-    this.state = 'playing'; this.introT = 0; if (this.mods.magnet > 0) this.power.magnet = this.mods.magnet;
+    this.state = 'playing'; this.introT = 0; if (this.mods.magnet > 0) this.power.magnet = this.mods.magnet; if (this.mods.turboStart) this.power.turbo = POWER_DUR.turbo + 2;
     this.camPos.copy(this.camera.position);
     document.body.dataset.screen = 'play';
     if (this.tutor) this.ui.showHint('החלק ◀ ▶ כדי להחליף נתיב', 2.6);
@@ -656,7 +656,7 @@ export class Game {
     else if (idx > 3 && this.setIdx < (this.sets || SETS).length && rowDist > (this.sets || SETS)[this.setIdx].at * LEVEL.length) { kind = (this.sets || SETS)[this.setIdx++].kind; }
     else if (idx > 4 && d < 0.8 && this.sinceRest >= this.restEvery) { kind = 'coins'; this.sinceRest = 0; this.restEvery = 12 + ri(5); } // a short breather between challenge blocks
     else if (idx > 2 && this.heartIdx < 2 && rowDist > HEART_AT[this.heartIdx] * LEVEL.length) { kind = 'double'; special = 'heart'; this.heartIdx++; }
-    else if (!this.goldSpawned && rowDist > GOLD_AT * LEVEL.length && rowDist < 0.95 * LEVEL.length && this.coinsCollected >= GOLD_TARGET) {
+    else if (!this.goldSpawned && rowDist > (this.goldAt || GOLD_AT) * LEVEL.length && rowDist < 0.95 * LEVEL.length && this.coinsCollected >= (this.goldTarget || GOLD_TARGET)) {
       // the gold card: its own tight row, alone in the one open lane, no coins anywhere near it
       kind = 'double'; special = 'gold'; this.goldSpawned = true;
     } else {

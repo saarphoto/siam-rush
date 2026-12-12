@@ -15,7 +15,7 @@ export const riderFace = (r, cls = '', mood = '') =>
 const GAME_URL = 'https://saarphoto.github.io/thai-life/';
 const fmt = (n) => Math.floor(n).toLocaleString('en-US');
 const MIN = 60 * 1000, HOUR = 60 * MIN;
-const CAP_H = 6;                 // a business holds at most 6 hours of income, so players come back to collect
+const CAP_H = 8;                 // a business holds at most 8 hours (econ round 2: 6 h left one-visit-a-day players far behind) of income, so players come back to collect
 const COIN = '<i class="bc">฿</i>';
 const STAR = '<i class="st">★</i>';
 const tfmt = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
@@ -342,6 +342,26 @@ const CARDS = [
   { id: 'cruise', em: '🛳️', t: 'אוניית תיירים עגנה בנמל', x: 'אלפי תיירים ירדו לחוף בבת אחת, וכולם חיפשו טוק טוק.', b: 18000, st: 5 },
   { id: 'market', em: '🍢', t: 'ערב שוק לילה מיוחד', x: 'השוק נפתח עד מאוחר, והעסקים שלך מכרו יותר מתמיד.', b: 12000, st: 4 },
 ];
+// SIAM GIFT perks: about half of the surprise cards give something other than money. Ride perks wait for the next ride
+// (any route, any city), work for that one ride only and end with it; business perks act at once. No card gives stars.
+const PERKS = [
+  { id: 'heart', ride: 1, img: 'heart', ic: '❤️', chip: 'לב נוסף', t: 'מוכר השייקים פינק אותך', x: 'הנסיעה הבאה מתחילה עם לב רביעי.' },
+  { id: 'cash2', ride: 1, img: 'storm', ic: '💰', chip: 'מטבעות כפול', t: 'סערה טרופית', x: 'כל המוניות נעלמו מהרחוב. בנסיעה הבאה כל מטבע שווה כפול.' },
+  { id: 'tip2', ride: 1, img: 'celeb', ic: '😎', chip: 'טיפ כפול', t: 'הסלב השאיר טיפ כפול', x: 'אם תרצה את הנוסע בנסיעה הבאה, הטיפ שלו כפול.' },
+  { id: 'shield', ride: 1, img: 'shield', ic: '🛡️', chip: 'מגן', t: 'נזיר בירך את הטוק טוק', x: 'בנסיעה הבאה ההתנגשות הראשונה לא מורידה לב.' },
+  { id: 'revive', ride: 1, img: 'revive', ic: '🪽', chip: 'הזדמנות שנייה', t: 'הזדמנות שנייה', x: 'אם תיפסל בנסיעה הבאה, ממשיכים מאותה נקודה עם לבבות מלאים. פעם אחת.' },
+  { id: 'magnet', ride: 1, img: 'magnet', ic: '🧲', chip: 'מגנט', t: 'מגנט מזל', x: 'ב־30 השניות הראשונות של הנסיעה הבאה כל המטבעות נמשכים אליך.' },
+  { id: 'turbo', ride: 1, img: 'turbo', ic: '🔥', chip: 'טורבו', t: 'כביש פתוח', x: 'הנסיעה הבאה מתחילה בטורבו. מה שבדרך פשוט עף.' },
+  { id: 'gold', ride: 1, img: 'ticket', ic: '🎫', chip: 'כרטיס זהב מוקדם', t: 'מישהו איבד כרטיס', x: 'בנסיעה הבאה כרטיס הזהב מופיע כבר אחרי 60 מטבעות, ולא בסוף הדרך.' },
+  { id: 'ease', ride: 1, img: 'happy', ic: '😊', chip: 'נוסע סלחן', t: 'נוסע במצב רוח טוב', x: 'הנוסע בנסיעה הבאה סלחן: הוא מוותר לך על טעות אחת במשימה שלו.' },
+  { id: 'xp2', ride: 1, img: 'xp', ic: '⭐', chip: 'ניקוד כפול', t: 'מורה נהיגה בחינם', x: 'בנסיעה הבאה מקבלים ניקוד כפול לרמה.' },
+  { id: 'build', img: 'build', t: 'פועלי בניין התנדבו', x: '' },
+  { id: 'boost', img: 'bus', t: 'אוטובוס תיירים עצר', x: 'כל העסקים שלך מרוויחים כפול בשעתיים הקרובות.' },
+  { id: 'collect', img: 'agent', t: 'הסוכן עבר בעסקים', x: '' },
+  { id: 'crew', img: 'crew', t: 'צוות בנייה בהשאלה', x: 'צוות בנייה נוסף לחינם ל־24 השעות הקרובות. אפשר לבנות עוד עסק במקביל.' },
+];
+const PERK_ICON = (p) => `assets/gift_${p.img}.webp`;
+const PKI = (p) => `<img class="pki" src="${PERK_ICON(p)}" alt="">`;
 // weather sets: each ride draws one, so the same street feels different from ride to ride
 export const WEATHER = [
   { id: 'bay', tod: 'sea', img: { hktsea: 'assets/backdrop_hktsea.webp' }, label: '☀️ בוקר שמשי במפרץ', w: 3 },
@@ -739,6 +759,19 @@ button:active,.bag:active,[role=button]:active{scale:.96}
 .rrow.lk{opacity:.55;filter:grayscale(.8)}
 #cityItems .coach.fbiz{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;width:min(250px,64vw)!important;max-width:none!important;animation:cfirst 1.3s ease-in-out infinite;pointer-events:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
 #cityItems .coach.fbiz::after{display:none}#cityItems .coach.fbiz img{width:100%;display:block}
+#gift{position:absolute;inset:0;z-index:72;display:grid;place-items:center;direction:rtl}#gift .gbg{position:absolute;inset:0;background:rgba(6,16,44,.74)}#gift.out{opacity:0;transition:opacity .25s}
+#gift .gcard{position:relative;width:min(400px,96%);aspect-ratio:1;animation:hpop .4s cubic-bezier(.3,1.4,.5,1)}#gift .gfr{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
+#gift .gx{position:absolute;left:4.6%;top:11.2%;width:12%;aspect-ratio:1;border-radius:50%;background:transparent}
+#gift .gin{position:absolute;left:9%;right:9%;top:25%;bottom:8.5%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;color:#0b2a6b}
+#gift .gic{width:34%;aspect-ratio:1;object-fit:cover;border-radius:18%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));animation:gbx 1.6s ease-in-out infinite}
+#gift .gt{font-weight:900;font-size:clamp(17px,5.4vw,22px);line-height:1.15;text-wrap:balance}#gift p{margin:0;font-size:clamp(13px,3.9vw,15px);line-height:1.35;font-weight:600;color:#24324f;text-wrap:balance}
+#gift .grw{font-weight:900;font-size:clamp(14px,4.4vw,17px);color:#0a7a3a;background:#fff3c4;border-radius:999px;padding:3px 12px}
+#gift .ggo{width:86%;padding:9px 0;border-radius:999px;font-weight:900;font-size:clamp(17px,5vw,21px);color:#0b2a6b;background:linear-gradient(#ffe66d,#ffc21a);box-shadow:0 4px 0 #c98a00,0 6px 12px rgba(0,0,0,.2)}
+#perkBadge{display:inline-flex;align-items:center;background:#ffd23f;color:#0b2a6b;border-radius:999px;padding:4px 10px;font-weight:800;font-size:14px;box-shadow:0 3px 0 #c98a00;animation:gbx 1.6s ease-in-out infinite}#perkBadge b{font-weight:900}
+#perkChip{position:absolute;top:calc(env(safe-area-inset-top,0px) + 124px);right:12px;z-index:6;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:46%;pointer-events:none;direction:rtl}#perkChip img{width:30px;height:30px;border-radius:8px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+body:not([data-screen="play"]):not([data-screen="intro"]):not([data-screen="pause"]) #perkChip{display:none!important}
+#rideLoad .rlperk{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 auto 10px}#rideLoad .rlperk span{display:inline-flex;align-items:center;gap:5px;background:#ffd23f;color:#0b2a6b;font-weight:900;font-size:13px;border-radius:999px;padding:3px 10px 3px 4px}
+.pki{width:22px;height:22px;border-radius:6px;vertical-align:middle;display:inline-block}#perkBadge .pki{width:24px;height:24px;flex:0 0 24px;object-fit:cover;margin-inline-start:4px}#perkBadge b{white-space:nowrap}#gift .grw .pki{width:22px;height:22px;margin-inline-end:4px}
 #howto{position:absolute;inset:0;z-index:70;display:grid;place-items:center;direction:rtl}#howto .hbg{position:absolute;inset:0;background:rgba(6,16,44,.72)}#howto.out{opacity:0;transition:opacity .25s}
 #howto .hcard{position:relative;width:min(390px,96%);animation:hpop .35s cubic-bezier(.3,1.4,.5,1)}#howto .hcard img{width:100%;display:block;filter:drop-shadow(0 12px 24px rgba(0,0,0,.5))}
 #howto .hx{position:absolute;left:4.5%;top:11.5%;width:12%;aspect-ratio:1;border-radius:50%;background:transparent}#howto .hgo{position:absolute;left:12%;right:12%;top:78%;height:12.5%;border-radius:60px;background:transparent}
@@ -855,7 +888,10 @@ export class Meta {
   rawPending(city, k, now = Date.now()) {
     const b = this.cs(city.id).biz[k]; if (!b.lv) return 0;
     const h = Math.min(CAP_H, Math.max(0, now - b.t) / HOUR);
-    return h * this.rate(city, k, b.lv);
+    // tourist-bus card: income earned inside the boost window counts twice
+    const bo = this.save.meta.boost; let extra = 0;
+    if (bo && bo.until > now - CAP_H * HOUR) { const a = Math.max(now - h * HOUR, bo.from), z = Math.min(now, bo.until); if (z > a) extra = (z - a) / HOUR; }
+    return (h + extra) * this.rate(city, k, b.lv);
   }
   pending(city, k, now = Date.now()) { const st = this.step(city); return Math.floor(this.rawPending(city, k, now) / st) * st; }
   // the smallest amount a business shows as a coin bubble (and the map counts): the same rule in both places
@@ -940,12 +976,12 @@ export class Meta {
   upLevel(id) { const u = UPGRADES.find((x) => x.id === id); return u ? Math.max(0, Math.min(upMax(u), this.save.meta.up[id] | 0)) : 0; }
   // every business under construction right now (one per build crew)
   builds() { const out = []; for (const c of CITIES) { const cs = this.cs(c.id); for (const k of BIZ_ORDER) if (cs.biz[k].bld) out.push({ c, k, b: cs.biz[k] }); } return out; }
-  crews() { return this.save.meta.crews || 1; }
+  crews() { const m = this.save.meta; return (m.crews || 1) + (m.crewUntil > Date.now() ? 1 : 0); } // + the borrowed crew from a SIAM GIFT card, for 24 hours
   crewsBusy() { return this.builds().length >= this.crews(); }
   buyCrew(k) {
-    const m = this.save.meta, n = this.crews(), cost = CREW_COST[n]; if (!cost || m.stars < cost) return;
+    const m = this.save.meta, n = m.crews || 1, cost = CREW_COST[n]; if (!cost || m.stars < cost) return;
     m.stars -= cost; m.crews = n + 1; this.persist(); this.setBars(); this.sound.bigCoin && this.sound.bigCoin();
-    this.celebrate({ icon: 'build', title: 'צוות בנייה חדש!', sub: `עכשיו יש לך ${m.crews} צוותי בנייה. אפשר לבנות ${m.crews} עסקים במקביל.`, rewards: [] });
+    this.celebrate({ icon: 'build', title: 'צוות בנייה חדש!', sub: `עכשיו יש לך ${this.crews()} צוותי בנייה. אפשר לבנות ${this.crews()} עסקים במקביל.`, rewards: [] });
     if (k) setTimeout(() => this.openBiz(k), 50);
   }
 
@@ -985,11 +1021,15 @@ export class Meta {
     return {
       bigCoin: 10, // ride upgrades were taken out: every ride plays the same, money goes to businesses and cities
       turboAdd: 0,
-      magnet: 0,
-      hearts: 3,
+      magnet: this.perkOn('magnet') ? 30 : 0,
+      hearts: this.perkOn('heart') ? 4 : 3,
       brakes: 0,
       finishMul: 1,
-      cash: c.f,
+      cash: c.f * (this.perkOn('cash2') ? 2 : 1),
+      shields: this.perkOn('shield') ? 1 : 0,
+      revive: this.perkOn('revive') ? 4 : 0,
+      turboStart: this.perkOn('turbo'),
+      goldEasy: this.perkOn('gold'),
       rampGoal: this.save.meta.rider === 'acro' ? 10 : 0, // the acrobat counts ramp jumps
       noBig: this.save.meta.rider === 'shanti',
     };
@@ -1140,12 +1180,14 @@ export class Meta {
     const route = this.save.runs === 0 ? (CARD.bkk[0]) : water ? (CARD[c.id] ? CARD[c.id][1] : SEA[c.id].name) : (CARD[c.id] ? CARD[c.id][0] : c.street);
     const art = `assets/card_${/sea$/.test(rid) ? rid.replace(/sea$/, '') : rid}_${/sea$/.test(rid) ? 'sea' : 'street'}.webp`;
     let el = $('rideLoad'); if (!el) { el = document.createElement('div'); el.id = 'rideLoad'; $('stage').appendChild(el); }
-    const tip = r.per ? r.note : `${fmt(Math.round(r.tip * c.f))} ฿`;
+    const tip = r.per ? r.note : `${fmt(Math.round(r.tip * c.f) * (this.perkOn('tip2') ? 2 : 1))} ฿`;
+    const pk = (this.save.meta.perksOn || []).map((id) => PERKS.find((p) => p.id === id)).filter(Boolean);
     el.innerHTML = `<div class="rlbg" style="background-image:url(${art})"></div><div class="rlc">
       <div class="rlroute">${route}</div>
       <div class="rlface">${riderFace(r, 'fb')}</div><h3>${r.name}</h3>
       <div class="rlgoal"><b>${gw(r, 'המשימה שלו', 'המשימה שלה', 'המשימה שלהם')}</b><span>${this.rgoal(r, c)}</span></div>
       <div class="rltip">${r.per ? '' : 'טיפ אם תצליח: '}<b>${tip}</b></div>
+      ${pk.length ? `<div class="rlperk">${pk.map((p) => `<span>${PKI(p)}${p.chip}</span>`).join('')}</div>` : ''}
       <div class="rlbar"><i></i></div><small>${water ? 'מכינים את הסירה…' : 'מתניעים את הטוק טוק…'}</small></div>`;
     el.classList.remove('out'); el.classList.add('on'); this._rlT = performance.now();
   }
@@ -1172,8 +1214,17 @@ export class Meta {
   runEnd(g) {
     const c = this.city(), cs = this.cs(c.id), out = [], m = this.save.meta;
     m.best = m.best || {}; g.cityBest = m.best[c.id] || 0; g.cityF = c.f;
-    const r = this.rider(), met = r.met(g);
-    const tip = Math.round(r.tip * (met || r.per ? r.pay(g) : 0) * c.f);
+    const r = this.rider(); let met = r.met(g);
+    // forgiving passenger (SIAM GIFT): one mistake is let go - a hit, a missed coin, a heart, one item too many or too few
+    if (!met && this.perkOn('ease')) {
+      const lenOk = g.won || g.dist >= g.stageLen * 0.85;
+      const a = { ...g, won: lenOk, hitsTaken: Math.max(0, g.hitsTaken - 1), hearts: g.hearts + 1, bigMissed: Math.max(0, (g.bigMissed || 0) - 1), bigCoins: g.bigCoins + 1,
+        shakesTaken: Math.max(0, g.shakesTaken - 1), stickyTaken: Math.max(0, (g.stickyTaken || 0) - 1), heartsTaken: g.heartsTaken + 1, rampJumps: g.rampJumps + 2,
+        coinsCollected: Math.round(g.coinsCollected * 1.2), earnings: Math.round(g.earnings * 1.2), maxChain: Math.round((g.maxChain || 0) * 1.25) };
+      const b = { ...a, shakesTaken: g.shakesTaken + 1, bigCoins: Math.max(0, g.bigCoins - 1) };
+      met = !!(r.met(a) || r.met(b)); if (met) g.forgiven = true;
+    }
+    const tip = Math.round(r.tip * (met || r.per ? r.pay(g) : 0) * c.f) * (this.perkOn('tip2') ? 2 : 1);
     if (tip > 0) out.push({ label: `${r.icon} טיפ מ${r.name}`, amount: tip, rider: true });
     // a weak first ride still has to reach the first business: top up to its price
     const firstCost = this.cost(c, 'shake', 1), sum = g.earnings + tip;
@@ -1184,7 +1235,7 @@ export class Meta {
     // ride review: a star for finishing, one for the passenger's wish, one for a clean drive
     const stars = (g.won ? 1 : 0) + (met ? 1 : 0) + (g.won && g.hitsTaken <= 1 ? 1 : 0);
     g.rideStars = stars;
-    const xp = RACE_XP(g, stars);
+    const xp = RACE_XP(g, stars) * (this.perkOn('xp2') ? 2 : 1);
     if (g.floodLost) out.push({ label: `🌊 ההצפה סחפה לך ${fmt(g.floodLost)} ฿`, amount: 0, info: true, loss: true });
     if (g.rushBonus) out.push({ label: g.cityEvent && g.cityEvent.id === 'party' ? '🌕 עברת את מסיבת הירח המלא בלי לגעת באש' : g.cityEvent && g.cityEvent.id === 'fireworks' ? '🎆 עברת את פסטיבל הזיקוקים בלי פגיעה' : `🚦 עברת את שעת העומס בלי לגעת באף רכב`, amount: 0, info: true });
     if (g.lanterns) out.push({ label: `🏮 תפסת ${g.lanterns} פנסים בפסטיבל`, amount: 0, info: true });
@@ -1208,6 +1259,7 @@ export class Meta {
       if (n === RIDERS.length) this.claimGoal(c, 3, true);
     } else if (!met) out.push({ label: `${r.icon} ${r.name} ${gw(r, 'רצה', 'רצתה', 'רצו')}: ${this.rgoal(r, c)}`, amount: 0, info: true, rider: true });
     this.addXp(xp);
+    if ((m.perksOn || []).length) { m.perksOn = []; const pc = $('perkChip'); if (pc) pc.style.display = 'none'; } // ride perks end with the ride
     if (!this.onWater()) cs.rides = (cs.rides || 0) + 1;
     // the next passenger: a new random one after every ride (never the same one twice in a row),
     // from those not satisfied yet in this city (any other one once all are). The player can still swipe to another before riding.
@@ -1570,34 +1622,110 @@ export class Meta {
       { id: 'r50', on: this.save.runs >= 50, em: '🏁', t: '50 נסיעות!', x: 'אתה מכיר כל פינה ברחוב. מגיע לך בונוס של נהג ותיק.', b: 25000, st: 12 },
       { id: 'r100', on: this.save.runs >= 100, em: '🏆', t: '100 נסיעות!', x: 'אגדה של הכביש. SIAM TOURS מורידים בפניך את הכובע.', b: 60000, st: 25 },
     ];
-    let ev = MILE.find((e) => e.on && !got[e.id]), card = false;
-    // the first surprise card comes after the 3rd ride, then one every 4 to 7 rides
-    if (!ev) {
-      if (m.cardAt == null) m.cardAt = 3;
-      if (this.save.runs < m.cardAt) return;
-      let deck = Array.isArray(m.deck) ? m.deck.filter((id) => CARDS.some((c) => c.id === id)) : [];
-      if (!deck.length) { deck = CARDS.map((c) => c.id); for (let i = deck.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [deck[i], deck[j]] = [deck[j], deck[i]]; } }
-      ev = CARDS.find((c) => c.id === deck[0]); card = { deck };
-    }
+    const ev = MILE.find((e) => e.on && !got[e.id]);
+    if (!ev) { if (m.cardAt == null) m.cardAt = 3; if (this.save.runs >= m.cardAt) this.queueGiftCard(); return; }
     clearTimeout(this._spT); let tries = 0;
     const go = () => {
-      if (!['world', 'city'].includes(this.screen)) return;
-      if (!card && got[ev.id]) return;
-      const busy = this.sheetOpen() || $('tour') || $('cele') || $('story') || $('howto') || ($('rideLoad') && $('rideLoad').classList.contains('on'));
-      if (busy) { if (++tries < 60) this._spT = setTimeout(go, 800); return; }
-      let amt;
-      if (card) { m.deck = card.deck.slice(1); m.cardAt = this.save.runs + 4 + ((Math.random() * 4) | 0); amt = Math.round((ev.b * f) / 100) * 100; }
-      else { got[ev.id] = 1; amt = ev.b * Math.max(1, m.lvl); }
-      this.save.wallet += amt; m.stars += ev.st; this.persist();
-      const head = card ? `<div class="spcard"><div class="sph">כרטיס הפתעה</div><div class="spem">${ev.em}</div><div class="spt">${ev.t}</div><p>${ev.x}</p><div class="spr">+${fmt(amt)} ฿ · +${ev.st} ★</div><div class="spl"><img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS"></div></div>`
-        : `<div class="em spem">${ev.em}</div><h3>${ev.t}</h3><p class="line">${ev.x}</p><p class="line">+${fmt(amt)} ฿ · +${ev.st} ★</p><p class="small">מתנה מ־<img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS"></p>`;
-      this.openSheet(`${head}<button class="big" id="spOk">${card ? 'אסוף!' : 'קבל את המתנה!'}</button>`, () => {
-        this.sound.stageUp && this.sound.stageUp();
+      if (!['world', 'city'].includes(this.screen) || got[ev.id]) return;
+      if (this.giftBusy()) { if (++tries < 60) this._spT = setTimeout(go, 800); return; }
+      got[ev.id] = 1; const amt = ev.b * Math.max(1, m.lvl); this.save.wallet += amt; m.stars += ev.st; this.persist();
+      this.openSheet(`<div class="em spem">${ev.em}</div><h3>${ev.t}</h3><p class="line">${ev.x}</p><p class="line">+${fmt(amt)} ฿ · +${ev.st} ★</p><p class="small">מתנה מ־<img class="stl" src="assets/st_logo_n.webp" alt="SIAM TOURS"></p><button class="big" id="spOk">קבל את המתנה!</button>`, () => {
         $('spOk').onclick = () => { this.sound.gift && this.sound.gift(); this.setBars(); this.bump('.pill'); this.flyCoins($('spOk')); this.closeSheet(); };
       });
     };
     this._spT = setTimeout(go, 1500);
   }
+  giftBusy() { return this.sheetOpen() || $('tour') || $('cele') || $('story') || $('howto') || $('gift') || ($('rideLoad') && $('rideLoad').classList.contains('on')); }
+  // ---------- SIAM GIFT surprise cards ----------
+  // the deck alternates money cards and perk cards; a perk that would do nothing right now is skipped for the next card
+  perkOk(p) {
+    const m = this.save.meta, now = Date.now(), c = this.city(), cs = this.cs(c.id);
+    if (p.ride) return !(m.perksNext || []).includes(p.id);
+    const owned = CITIES.some((x) => BIZ_ORDER.some((k) => this.cs(x.id).biz[k].lv > 0));
+    if (p.id === 'build') return this.builds().some((bl) => bl.b.bld.end - now > 3 * MIN);
+    if (p.id === 'boost') return owned && !(m.boost && m.boost.until > now);
+    if (p.id === 'collect') { const sum = CITIES.reduce((a, x) => a + BIZ_ORDER.reduce((q, k) => q + this.pending(x, k), 0), 0), hr = BIZ_ORDER.reduce((a, k) => a + this.rate(c, k, cs.biz[k].lv), 0); return sum > 0 && sum >= hr * 0.75; }
+    if (p.id === 'crew') return owned && !(m.crewUntil > now) && CITIES.some((x) => m.reveal.includes(x.id) && BIZ_ORDER.some((k) => this.cs(x.id).biz[k].lv < 4));
+    return true;
+  }
+  drawGift() {
+    const m = this.save.meta;
+    const fresh = () => {
+      const sh = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+      const mo = sh(CARDS.map((c) => 'm:' + c.id)), pe = sh(PERKS.map((p) => 'p:' + p.id)), out = []; let first = Math.random() < 0.5;
+      while (mo.length || pe.length) { const from = (first && pe.length) || !mo.length ? pe : mo; out.push(from.shift()); first = !first; }
+      return out;
+    };
+    let deck = Array.isArray(m.deck) ? m.deck.filter((k) => /^[mp]:/.test(k) && (k[0] === 'm' ? CARDS.some((c) => 'm:' + c.id === k) : PERKS.some((p) => 'p:' + p.id === k))) : [];
+    if (!deck.length) deck = fresh();
+    for (let tries = 0; tries < 2; tries++) {
+      const i = deck.findIndex((k) => k[0] === 'm' || this.perkOk(PERKS.find((p) => 'p:' + p.id === k)));
+      if (i >= 0) { const k = deck.splice(i, 1)[0]; m.deck = deck; return k[0] === 'm' ? { money: CARDS.find((c) => 'm:' + c.id === k) } : { perk: PERKS.find((p) => 'p:' + p.id === k) }; }
+      deck = fresh();
+    }
+    return { money: CARDS[0] };
+  }
+  queueGiftCard() {
+    clearTimeout(this._gfT); let tries = 0;
+    const go = () => {
+      if (!['world', 'city'].includes(this.screen) || this.save.runs < (this.save.meta.cardAt || 0)) return;
+      if (this.giftBusy()) { if (++tries < 60) this._gfT = setTimeout(go, 800); return; }
+      this.showGiftCard(this.drawGift());
+    };
+    this._gfT = setTimeout(go, 1500);
+  }
+  // apply the card at once (so closing it never loses anything), then show it
+  showGiftCard(card) {
+    const m = this.save.meta, c = this.city(), now = Date.now();
+    m.cardAt = this.save.runs + 4 + ((Math.random() * 4) | 0);
+    let icon, title, text, reward = '', btn = 'מעולה!', ride = false;
+    if (card.money) {
+      const amt = Math.round((card.money.b * c.f) / 100) * 100; this.save.wallet += amt;
+      icon = 'assets/gift_money.webp'; title = `${card.money.em} ${card.money.t}`; text = card.money.x; reward = `+${fmt(amt)} ฿`; btn = 'אסוף!';
+    } else {
+      const p = card.perk; icon = PERK_ICON(p); title = p.t; text = p.x;
+      if (p.ride) { m.perksNext = [...(m.perksNext || []), p.id]; ride = true; btn = this.screen === 'city' ? 'יוצאים לנסיעה!' : 'מעולה!'; reward = `${PKI(p)} ${p.chip} · לנסיעה הבאה`; }
+      if (p.id === 'build') {
+        const bl = this.builds().filter((x) => x.b.bld.end - now > 3 * MIN).sort((a, b) => b.b.bld.end - a.b.bld.end)[0];
+        if (bl) { text = `${this.bizName(bl.c, bl.k, bl.b.bld.to)} ב${bl.c.name} מוכן עכשיו, בלי לחכות.`; this.finishBuild(bl.c, bl.k); }
+      }
+      if (p.id === 'boost') { m.boost = { from: now, until: now + 2 * HOUR }; reward = '⏱️ פעיל לשעתיים'; }
+      if (p.id === 'collect') { let sum = 0; for (const x of CITIES) for (const k of BIZ_ORDER) sum += this.collect(x, k); text = 'הוא אסף בשבילך את כל הכסף שחיכה בעסקים, בכל הערים.'; reward = `+${fmt(sum)} ฿`; }
+      if (p.id === 'crew') { m.crewUntil = now + 24 * HOUR; reward = `🏗️ ${this.crews()} צוותי בנייה עד מחר`; }
+    }
+    this.persist();
+    const d = document.createElement('div'); d.id = 'gift';
+    d.innerHTML = `<div class="gbg"></div><div class="gcard"><img class="gfr" src="assets/gift_frame.webp" alt="SIAM GIFT"><button class="gx" aria-label="סגור"></button>
+      <div class="gin"><img class="gic" src="${icon}" alt=""><div class="gt">${title}</div><p>${text}</p>${reward ? `<div class="grw">${reward}</div>` : ''}<button class="ggo">${btn}</button></div></div>`;
+    $('stage').appendChild(d); this.sound.stageUp && this.sound.stageUp();
+    const close = (go) => {
+      if (d.classList.contains('out')) return;
+      this.sound.gift && this.sound.gift(); d.classList.add('out'); setTimeout(() => d.remove(), 250);
+      this.setBars(); this.bump('.pill'); if (this.screen === 'city') { this.renderLive(); this.showPerkBadge(); }
+      if (go && ride && this.screen === 'city') setTimeout(() => $('rideBtn') && $('rideBtn').click(), 260);
+    };
+    d.querySelector('.ggo').onclick = (e) => { e.stopPropagation(); if (card.money || card.perk.id === 'collect') this.flyCoins(e.currentTarget); close(true); };
+    d.querySelector('.gx').onclick = (e) => { e.stopPropagation(); close(false); };
+    d.querySelector('.gbg').onclick = () => close(false);
+  }
+  // ride perks waiting for the next ride: a small badge above the route cards
+  showPerkBadge() {
+    const box = document.querySelector('#cityScr .rtop'); if (!box) return;
+    let el = $('perkBadge'); const list = (this.save.meta.perksNext || []).map((id) => PERKS.find((p) => p.id === id)).filter(Boolean);
+    if (!list.length) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('button'); el.id = 'perkBadge'; box.insertBefore(el, box.firstChild); }
+    el.innerHTML = `<b>לנסיעה הבאה:</b>${list.slice(0, 4).map((p) => PKI(p)).join('')}${list.length > 4 ? `<b>+${list.length - 4}</b>` : ''}`;
+    el.onclick = () => { this.sound.click(); this.toast(list.map((p) => p.chip).join(' · ') + ' · פעיל בנסיעה הבאה בלבד', 3000); };
+  }
+  // called by the game when a ride starts: the waiting perks move to this ride, and only this ride
+  beginRide() {
+    const m = this.save.meta; m.perksOn = (m.perksNext || []).filter((id) => PERKS.some((p) => p.id === id && p.ride)); m.perksNext = []; this.persist();
+    let el = $('perkChip'); if (!el) { el = document.createElement('div'); el.id = 'perkChip'; $('stage').appendChild(el); }
+    el.innerHTML = m.perksOn.map((id) => { const p = PERKS.find((x) => x.id === id); return `<img src="${PERK_ICON(p)}" alt="${p.chip}">`; }).join('');
+    el.style.display = m.perksOn.length ? '' : 'none';
+  }
+  perkOn(id) { return (this.save.meta.perksOn || []).includes(id); }
+  perk(id) { return PERKS.find((p) => p.id === id); }
   dailyGift() {
     const m = this.save.meta, today = new Date().toDateString();
     // the gift starts on the second day of play: the first day already has the story, the agent and the first rides
@@ -1698,6 +1826,7 @@ export class Meta {
     this.maybeTour();
     this.maybeTip();
     this.specialGift();
+    this.showPerkBadge();
   }
   agentIntro(c) {
     this.sound.stageUp && this.sound.stageUp();
@@ -1985,7 +2114,7 @@ export class Meta {
       return;
     }
     const cost = nx <= 4 ? this.cost(c, k, nx) : 0, can = nx <= 4 && this.save.wallet >= cost;
-    const p = this.pending(c, k), cap = this.rate(c, k, lv) * CAP_H, busy = this.crewsBusy(), crewCost = CREW_COST[this.crews()];
+    const p = this.pending(c, k), cap = this.rate(c, k, lv) * CAP_H, busy = this.crewsBusy(), crewCost = CREW_COST[this.save.meta.crews || 1];
     const body = lv
       ? `<p class="line small" style="margin:2px 6px 6px">${story(c, k, lv)}</p>
          <p class="line">מכניס <b>${fmt(this.rate(c, k, lv))} ฿</b> לשעה</p>
@@ -2072,7 +2201,8 @@ export class Meta {
     let tm = false; try { tm = localStorage.getItem('tl_test') === '1'; } catch (e) {}
     const faq = [
       ['איך מרוויחים כסף?', 'יוצאים לנסיעות בכביש או במים, אוספים מטבעות ומשלימים את המשימה של הנוסע בשביל טיפ. עסקים שקונים מרוויחים בשבילך גם כשאתה לא משחק.'],
-      ['מה עושים עם הכסף?', 'קונים עסקים בעיר ומשדרגים אותם עד רמה 4. כל עסק מכניס כסף כל הזמן, עד 6 שעות, אז כדאי לחזור ולאסוף.'],
+      ['מה עושים עם הכסף?', 'קונים עסקים בעיר ומשדרגים אותם עד רמה 4. כל עסק מכניס כסף כל הזמן, עד 8 שעות, אז כדאי לחזור ולאסוף.'],
+      ['מה זה כרטיסי SIAM GIFT?', 'כל כמה נסיעות קופץ כרטיס הפתעה. חלק נותנים כסף, וחלק נותנים הטבה: לב נוסף, מגן, טורבו, טיפ כפול ועוד. הטבה לנסיעה עובדת בנסיעה הבאה בלבד, בכל מסלול, ונגמרת בסופה.'],
       ['למה צריך כוכבים?', 'כוכבים מקבלים על נסיעות טובות ומשימות. בעזרתם מקצרים בנייה ומשלמים על הטיסה ליעד הבא.'],
       ['איך פותחים יעד חדש?', 'במפת תאילנד מקישים על יעד מעורפל ורואים מה צריך: רמה מסוימת, כרטיס בבאט וכוכבים.'],
       ['איך נפתח מסלול המים?', 'בכל יעד מתחילים בכביש. כשמגיעים לרמה מסוימת (בבנגקוק רמה 3) נפתח גם מסלול המים, עם כלי שייט ומכשולים משלו.'],
@@ -2093,7 +2223,7 @@ export class Meta {
       <button class="alt" id="lBoss">🧪 מצב יוצר: 50 מיליון ฿ ורמה 40</button>
       <button class="alt" id="lFull">🧪 מצב בדיקה: השלם את העיר הנוכחית ל־100%</button></div>
       <button class="alt" id="lNew" style="border-color:#d43a5a;color:#d43a5a;box-shadow:0 4px 0 #d43a5a">משחק חדש מההתחלה</button>
-      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 12.12 · 20:55</p>`, () => {
+      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 12.12 · 22:20</p>`, () => {
       $('lBack').onclick = () => { this.sound.click(); this.openLevel(); };
       $('lSnd').onclick = () => { this.toggleSound(); this.openSettings(); };
       for (const d of document.querySelectorAll('.faq details')) d.addEventListener('toggle', () => { if (d.open) { this.sound.click(); for (const o of document.querySelectorAll('.faq details')) if (o !== d) o.open = false; setTimeout(() => { try { d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { d.scrollIntoView(false); } }, 60); } }); // an opened answer is always scrolled fully into view
