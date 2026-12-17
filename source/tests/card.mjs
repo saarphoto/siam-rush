@@ -1,0 +1,15 @@
+import { chromium, devices } from 'playwright';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'] });
+const p = await b.newPage({ ...devices['iPhone 13'] });
+const errs=[]; p.on('pageerror', e => errs.push(e.message));
+await p.goto('http://localhost:8765/index.html');
+await p.waitForFunction(() => window.__game && window.__meta, null, { timeout: 120000 });
+await p.waitForTimeout(3000); await p.evaluate(()=>{ const t=document.getElementById('title')||document.getElementById('loading'); document.querySelectorAll('#story,#title').forEach(e=>e.remove()); const L=document.getElementById('loading'); if(L) L.style.display='none'; __meta.save.meta.intro=true; __meta.showWorld(); });
+await p.evaluate(() => { const m=__meta; document.getElementById('tour')?.remove(); m.closeSheet(); const s=m.save.meta; s.tour={world:1,city:1}; s.sp={d3:1,d7:1,d30:1,r10:1,r50:1,r100:1}; s.gift=new Date().toDateString(); s.day1='before'; m.save.runs=5; m.persist(); m.showCity(); });
+await p.waitForTimeout(1500); await p.evaluate(()=>{ document.getElementById('tour')?.remove(); __meta.closeSheet(); }); await p.waitForTimeout(3000);
+await p.screenshot({ path: '/tmp/card1.png' });
+console.log(await p.evaluate(()=>[document.querySelector('.spcard .spt')?.textContent, __meta.save.meta.cardAt, (__meta.save.meta.deck||[]).length]));
+await p.evaluate(()=>document.getElementById('spOk')?.click()); await p.waitForTimeout(800);
+await p.evaluate(() => { const m=__meta; m.save.runs=7; m.persist(); m.showCity(); }); await p.waitForTimeout(1200); await p.evaluate(()=>{ document.getElementById('tour')?.remove(); __meta.closeSheet(); }); await p.waitForTimeout(3000);
+console.log('at7', await p.evaluate(()=>[document.querySelector('.spcard .spt')?.textContent, __meta.save.meta.cardAt, __meta.save.runs, (__meta.save.meta.deck||[]).length])); await p.screenshot({path:'/tmp/card2.png'});
+console.log(errs); await b.close();
