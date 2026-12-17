@@ -2401,7 +2401,7 @@ export class Meta {
       <button class="alt" id="lBoss">🧪 מצב יוצר: 50 מיליון ฿ ורמה 40</button>
       <button class="alt" id="lFull">🧪 מצב בדיקה: השלם את העיר הנוכחית ל־100%</button></div>
       <button class="alt" id="lNew" style="border-color:#d43a5a;color:#d43a5a;box-shadow:0 4px 0 #d43a5a">משחק חדש מההתחלה</button>
-      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 17.12 · 08:00${(() => { try { const q = JSON.parse(localStorage.getItem('tl_perf') || 'null'); return q ? ` · נסיעה אחרונה: ${q.fps} פריימים בשנייה · איכות ${q.q}` : ''; } catch (e) { return ''; } })()}</p>`, () => {
+      <button class="alt" id="lBack">חזרה לפרופיל</button><p class="small" style="margin:10px 0 0;opacity:.6">גרסה 17.12 · 08:45${(() => { try { const q = JSON.parse(localStorage.getItem('tl_perf') || 'null'); return q ? ` · נסיעה אחרונה: ${q.fps} פריימים בשנייה · איכות ${q.q}` : ''; } catch (e) { return ''; } })()}</p>`, () => {
       $('lBack').onclick = () => { this.sound.click(); this.openLevel(); };
       $('lSnd').onclick = () => { this.toggleSound(); this.openSettings(); };
       $('lBar').onclick = () => { this.sound.click(); const on = !document.documentElement.classList.contains('vbar'); document.documentElement.classList.toggle('vbar', on); try { localStorage.setItem('tl_vbar2', on ? '1' : '0'); } catch (e) {} this.openSettings(); };
