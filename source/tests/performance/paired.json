@@ -1,0 +1,542 @@
+[
+  {
+    "id": "bkk",
+    "dist": 147.77899589347956,
+    "measurements": [
+      {
+        "v2": false,
+        "ms": 2317,
+        "frame": 86,
+        "calls": 213,
+        "triangles": 430378,
+        "points": 700,
+        "lines": 0
+      },
+      {
+        "v2": true,
+        "ms": 1697.7000000000698,
+        "frame": 102,
+        "calls": 206,
+        "triangles": 429198,
+        "points": 103,
+        "lines": 0
+      },
+      {
+        "v2": true,
+        "ms": 1690.1999999999534,
+        "frame": 118,
+        "calls": 206,
+        "triangles": 429198,
+        "points": 103,
+        "lines": 0
+      },
+      {
+        "v2": false,
+        "ms": 1284.3000000000466,
+        "frame": 134,
+        "calls": 213,
+        "triangles": 430378,
+        "points": 700,
+        "lines": 0
+      }
+    ],
+    "shadowMs": 30,
+    "worldMs": 949.0999999999767,
+    "postMs": 32.5
+  },
+  {
+    "id": "cnx",
+    "dist": 147.77899589347956,
+    "measurements": [
+      {
+        "v2": false,
+        "ms": 1158,
+        "frame": 182,
+        "calls": 227,
+        "triangles": 535476,
+        "points": 700,
+        "lines": 12
+      },
+      {
+        "v2": true,
+        "ms": 953.2000000000698,
+        "frame": 198,
+        "calls": 213,
+        "triangles": 535386,
+        "points": 48,
+        "lines": 12
+      },
+      {
+        "v2": true,
+        "ms": 986.5999999999767,
+        "frame": 214,
+        "calls": 213,
+        "triangles": 535386,
+        "points": 48,
+        "lines": 12
+      },
+      {
+        "v2": false,
+        "ms": 990.5999999999767,
+        "frame": 230,
+        "calls": 227,
+        "triangles": 535476,
+        "points": 700,
+        "lines": 12
+      }
+    ],
+    "shadowMs": 23.20000000006985,
+    "worldMs": 958.0999999999767,
+    "postMs": 25.699999999953434
+  },
+  {
+    "id": "hkt",
+    "dist": 147.77899589347956,
+    "measurements": [
+      {
+        "v2": false,
+        "ms": 903.5,
+        "frame": 278,
+        "calls": 209,
+        "triangles": 357203,
+        "points": 700,
+        "lines": 0
+      },
+      {
+        "v2": true,
+        "ms": 882.7000000000698,
+        "frame": 294,
+        "calls": 201,
+        "triangles": 356051,
+        "points": 36,
+        "lines": 0
+      },
+      {
+        "v2": true,
+        "ms": 815.2999999999302,
+        "frame": 310,
+        "calls": 201,
+        "triangles": 356051,
+        "points": 36,
+        "lines": 0
+      },
+      {
+        "v2": false,
+        "ms": 814.9000000000233,
+        "frame": 326,
+        "calls": 209,
+        "triangles": 357203,
+        "points": 700,
+        "lines": 0
+      }
+    ],
+    "shadowMs": 9.400000000023283,
+    "worldMs": 779,
+    "postMs": 25
+  },
+  {
+    "id": "usm",
+    "dist": 147.77899589347956,
+    "measurements": [
+      {
+        "v2": false,
+        "ms": 880,
+        "frame": 374,
+        "calls": 194,
+        "triangles": 517851,
+        "points": 700,
+        "lines": 0
+      },
+      {
+        "v2": true,
+        "ms": 839,
+        "frame": 390,
+        "calls": 193,
+        "triangles": 517849,
+        "points": 46,
+        "lines": 0
+      },
+      {
+        "v2": true,
+        "ms": 828.0999999999767,
+        "frame": 406,
+        "calls": 193,
+        "triangles": 517849,
+        "points": 46,
+        "lines": 0
+      },
+      {
+        "v2": false,
+        "ms": 816.3000000000466,
+        "frame": 422,
+        "calls": 194,
+        "triangles": 517851,
+        "points": 700,
+        "lines": 0
+      }
+    ],
+    "shadowMs": 46.09999999997672,
+    "worldMs": 744.5,
+    "postMs": 61
+  },
+  {
+    "id": "kpg",
+    "dist": 147.77899589347956,
+    "measurements": [
+      {
+        "v2": false,
+        "ms": 804.2999999999302,
+        "frame": 470,
+        "calls": 226,
+        "triangles": 464854,
+        "points": 700,
+        "lines": 0
+      },
+      {
+        "v2": true,
+        "ms": 808.8999999999069,
+        "frame": 486,
+        "calls": 215,
+        "triangles": 464764,
+        "points": 115,
+        "lines": 0
+      },
+      {
+        "v2": true,
+        "ms": 737.5,
+        "frame": 502,
+        "calls": 215,
+        "triangles": 464764,
+        "points": 115,
+        "lines": 0
+      },
+      {
+        "v2": false,
+        "ms": 779.1999999999534,
+        "frame": 518,
+        "calls": 226,
+        "triangles": 464854,
+        "points": 700,
+        "lines": 0
+      }
+    ],
+    "shadowMs": 27.79999999993015,
+    "worldMs": 723.8000000000466,
+    "postMs": 28.199999999953434
+  },
+  {
+    "id": "pty",
+    "dist": 147.77899589347956,
+    "measurements": [
+      {
+        "v2": false,
+        "ms": 720.5,
+        "frame": 566,
+        "calls": 201,
+        "triangles": 339795,
+        "points": 700,
+        "lines": 0
+      },
+      {
+        "v2": true,
+        "ms": 788.4000000000233,
+        "frame": 582,
+        "calls": 193,
+        "triangles": 335395,
+        "points": 31,
+        "lines": 0
+      },
+      {
+        "v2": true,
+        "ms": 691,
+        "frame": 598,
+        "calls": 193,
+        "triangles": 335395,
+        "points": 31,
+        "lines": 0
+      },
+      {
+        "v2": false,
+        "ms": 701.9000000000233,
+        "frame": 614,
+        "calls": 201,
+        "triangles": 339795,
+        "points": 700,
+        "lines": 0
+      }
+    ],
+    "shadowMs": 14.20000000006985,
+    "worldMs": 665.9000000000233,
+    "postMs": 26
+  },
+  {
+    "id": "bkksea",
+    "dist": 147.77899589347956,
+    "measurements": [
+      {
+        "v2": false,
+        "ms": 698.4000000000233,
+        "frame": 662,
+        "calls": 253,
+        "triangles": 404460,
+        "points": 700,
+        "lines": 12
+      },
+      {
+        "v2": true,
+        "ms": 688.2000000000698,
+        "frame": 678,
+        "calls": 251,
+        "triangles": 404456,
+        "points": 27,
+        "lines": 12
+      },
+      {
+        "v2": true,
+        "ms": 703,
+        "frame": 694,
+        "calls": 251,
+        "triangles": 404456,
+        "points": 27,
+        "lines": 12
+      },
+      {
+        "v2": false,
+        "ms": 690.0999999999767,
+        "frame": 710,
+        "calls": 253,
+        "triangles": 404460,
+        "points": 700,
+        "lines": 12
+      }
+    ],
+    "shadowMs": 9.800000000046566,
+    "worldMs": 641.7999999999302,
+    "postMs": 55
+  },
+  {
+    "id": "cnxsea",
+    "dist": 147.77899589347956,
+    "measurements": [
+      {
+        "v2": false,
+        "ms": 1037,
+        "frame": 758,
+        "calls": 217,
+        "triangles": 619223,
+        "points": 700,
+        "lines": 0
+      },
+      {
+        "v2": true,
+        "ms": 1105,
+        "frame": 774,
+        "calls": 217,
+        "triangles": 619223,
+        "points": 71,
+        "lines": 0
+      },
+      {
+        "v2": true,
+        "ms": 1062.8000000000466,
+        "frame": 790,
+        "calls": 217,
+        "triangles": 619223,
+        "points": 71,
+        "lines": 0
+      },
+      {
+        "v2": false,
+        "ms": 1031.6999999999534,
+        "frame": 806,
+        "calls": 217,
+        "triangles": 619223,
+        "points": 700,
+        "lines": 0
+      }
+    ],
+    "shadowMs": 9.400000000023283,
+    "worldMs": 999.0999999999767,
+    "postMs": 54
+  },
+  {
+    "id": "hktsea",
+    "dist": 147.77899589347956,
+    "measurements": [
+      {
+        "v2": false,
+        "ms": 821.2999999999302,
+        "frame": 854,
+        "calls": 189,
+        "triangles": 681185,
+        "points": 700,
+        "lines": 0
+      },
+      {
+        "v2": true,
+        "ms": 808.9000000000233,
+        "frame": 870,
+        "calls": 189,
+        "triangles": 681185,
+        "points": 40,
+        "lines": 0
+      },
+      {
+        "v2": true,
+        "ms": 844.0999999999767,
+        "frame": 886,
+        "calls": 189,
+        "triangles": 681185,
+        "points": 40,
+        "lines": 0
+      },
+      {
+        "v2": false,
+        "ms": 811.6999999999534,
+        "frame": 902,
+        "calls": 189,
+        "triangles": 681185,
+        "points": 700,
+        "lines": 0
+      }
+    ],
+    "shadowMs": 29.70000000006985,
+    "worldMs": 792.6999999999534,
+    "postMs": 26
+  },
+  {
+    "id": "usmsea",
+    "dist": 147.77899589347956,
+    "measurements": [
+      {
+        "v2": false,
+        "ms": 1159.6999999999534,
+        "frame": 950,
+        "calls": 296,
+        "triangles": 757979,
+        "points": 700,
+        "lines": 0
+      },
+      {
+        "v2": true,
+        "ms": 1122.5999999999767,
+        "frame": 966,
+        "calls": 296,
+        "triangles": 757979,
+        "points": 49,
+        "lines": 0
+      },
+      {
+        "v2": true,
+        "ms": 1155,
+        "frame": 982,
+        "calls": 296,
+        "triangles": 757979,
+        "points": 49,
+        "lines": 0
+      },
+      {
+        "v2": false,
+        "ms": 1131.2000000000698,
+        "frame": 998,
+        "calls": 296,
+        "triangles": 757979,
+        "points": 700,
+        "lines": 0
+      }
+    ],
+    "shadowMs": 21.900000000023283,
+    "worldMs": 1280.5999999999767,
+    "postMs": 64.69999999995343
+  },
+  {
+    "id": "kpgsea",
+    "dist": 147.77899589347956,
+    "measurements": [
+      {
+        "v2": false,
+        "ms": 993.9000000000233,
+        "frame": 1046,
+        "calls": 260,
+        "triangles": 660701,
+        "points": 700,
+        "lines": 6
+      },
+      {
+        "v2": true,
+        "ms": 973.5,
+        "frame": 1062,
+        "calls": 260,
+        "triangles": 660701,
+        "points": 46,
+        "lines": 6
+      },
+      {
+        "v2": true,
+        "ms": 1004,
+        "frame": 1078,
+        "calls": 260,
+        "triangles": 660701,
+        "points": 46,
+        "lines": 6
+      },
+      {
+        "v2": false,
+        "ms": 1003.8000000000466,
+        "frame": 1094,
+        "calls": 260,
+        "triangles": 660701,
+        "points": 700,
+        "lines": 6
+      }
+    ],
+    "shadowMs": 21.699999999953434,
+    "worldMs": 954.2000000000698,
+    "postMs": 24
+  },
+  {
+    "id": "ptysea",
+    "dist": 147.77899589347956,
+    "measurements": [
+      {
+        "v2": false,
+        "ms": 839.6999999999534,
+        "frame": 1142,
+        "calls": 299,
+        "triangles": 515385,
+        "points": 700,
+        "lines": 12
+      },
+      {
+        "v2": true,
+        "ms": 877,
+        "frame": 1158,
+        "calls": 293,
+        "triangles": 515313,
+        "points": 21,
+        "lines": 12
+      },
+      {
+        "v2": true,
+        "ms": 811,
+        "frame": 1174,
+        "calls": 293,
+        "triangles": 515313,
+        "points": 21,
+        "lines": 12
+      },
+      {
+        "v2": false,
+        "ms": 859.4000000000233,
+        "frame": 1190,
+        "calls": 299,
+        "triangles": 515385,
+        "points": 700,
+        "lines": 12
+      }
+    ],
+    "shadowMs": 11.79999999993015,
+    "worldMs": 819.2000000000698,
+    "postMs": 54
+  }
+]
