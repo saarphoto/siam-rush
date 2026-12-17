@@ -698,6 +698,7 @@ async function boot() {
     if (perf.n > 120) { try { localStorage.setItem('tl_perf', JSON.stringify({ fps: Math.round((1000 * perf.n) / perf.sum), slow: Math.round((100 * perf.slow) / perf.n), q: qLevel, pr: +pr.toFixed(2) })); } catch (e) {} }
     perf.n = perf.sum = perf.slow = perf.worst = 0;
   };
+  const trimParticles = enabled("particlebuffers");
   renderer.setAnimationLoop(() => {
     timer.update();
     const dt = Math.min(Math.max(timer.getDelta(), 0), 1 / 20);
@@ -720,6 +721,7 @@ async function boot() {
     // spare power for smooth map music (a busy phone is what made the music crackle)
     const onMap = (document.body.dataset.screen === 'world' || document.body.dataset.screen === 'cityScr') && !document.getElementById('story');
     if (lowShadow) renderer.shadowMap.needsUpdate = (++frameN & 1) === 0;
+    if (!onMap && trimParticles) particles.prepareDraw();
     if (!onMap) { if (useBloom) composer.render(dt); else renderer.render(scene, camera); }
     // adaptive quality. A change in the middle of a ride (glow off, smaller shadows, lower resolution) shows as a flash and a
     // short freeze, so the ride only notes that the phone is struggling; the next ride starts one quality step lower, and

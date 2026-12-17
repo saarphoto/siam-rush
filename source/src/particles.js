@@ -35,6 +35,19 @@ export class Particles {
     scene.add(this.points);
     this.geo = g;
   }
+  // Run after all emissions, immediately before the frame is submitted.
+  // Dead slots discard in the shader. Preserve their order across ring wrap,
+  // and upload the entire span (including holes cleared since the last run).
+  prepareDraw() {
+    let lo = 0, hi = N;
+    while (lo < hi && this.alpha[lo] <= 0) lo++;
+    while (hi > lo && this.alpha[hi - 1] <= 0) hi--;
+    this.geo.setDrawRange(lo, hi - lo);
+    for (const attr of Object.values(this.geo.attributes)) {
+      attr.clearUpdateRanges();
+      if (hi > lo) attr.addUpdateRange(lo * attr.itemSize, (hi - lo) * attr.itemSize);
+    }
+  }
   setScale(h) { this.points.material.uniforms.scale.value = h * 0.6; }
   emit(x, y, z, { n = 10, color = 0xffffff, speed = 3, up = 2, life = 0.7, size = 0.6, grav = -6, spread = 1, grow = 0, world = 1, colors } = {}) {
     const c = new THREE.Color();
