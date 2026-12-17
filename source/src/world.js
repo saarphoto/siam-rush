@@ -273,10 +273,29 @@ export class World {
     }
     this.trail = kind || null;
     if (kind) {
+      const reuse = enabled('trailcache') && opts.ground && opts.side;
+      if (reuse) {
+        this.trailNormals ??= new WeakMap();
+        // Only the clones made below belong to these materials.
+        for (const mat of [this.trailRoadMat, this.trailSideMat, ...this.trailVergeMats]) {
+          mat.map?.dispose();
+        }
+        this.trailRoadMat.normalMap?.dispose();
+      }
       const set = (mat, tex, rx, ry) => { if (!tex) return; const t = tex.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.needsUpdate = true; mat.map = t; mat.needsUpdate = true; return t; };
       const rw = ROAD_HALF * 2 + 0.6;
       this.trailRoadTex = set(this.trailRoadMat, opts.ground, 1, LEN / rw);
+      const cached = reuse && this.trailNormals.get(opts.ground);
+      if (cached) {
+        // Rebind the scrolling coordinates to the new colour texture.
+        cached.offset = this.trailRoadTex.offset;
+        cached.repeat = this.trailRoadTex.repeat;
+        cached.needsUpdate = true;
+        this.trailRoadMat.normalMap = cached;
+      } else {
       const nm = opts.ground && T.reliefMaps(this.trailRoadTex, { strength: 3, rough: [0.85, 1] }); if (nm) { nm.normal.repeat.copy(this.trailRoadTex.repeat); nm.normal.wrapS = nm.normal.wrapT = THREE.RepeatWrapping; this.trailRoadMat.normalMap = nm.normal; this.trailRoadMat.normalScale = new THREE.Vector2(1, 1); this.trailRoadMat.needsUpdate = true; }
+        if (reuse && nm) this.trailNormals.set(opts.ground, nm.normal);
+      }
       const st = kind === 'market' ? rw : 6; // the market floor: same slabs everywhere, no edge between the aisle and the stalls
       this.trailSideTex = set(this.trailSideMat, opts.side, 60 / st, LEN / st);
       this.trailVergeTex = this.trailVergeMats.map((m) => set(m, opts.side, 1.8 / st, LEN / st));
