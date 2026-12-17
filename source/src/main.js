@@ -439,6 +439,13 @@ async function boot() {
       sc.onload = async () => {
         const raw = window['__CITY_' + key] || {}, out = {};
         await Promise.all(Object.entries(raw).map(([k, b64]) => new Promise((r2) => {
+          if (enabled("modeldecode") && typeof Uint8Array.fromBase64 === "function") {
+            try {
+              const bytes = Uint8Array.fromBase64(b64);
+              gltfLoader().parse(bytes.buffer, "", (g) => { out[k] = g.scene; r2(); }, () => r2());
+              return;
+            } catch { /* Fall through to the original decoder. */ }
+          }
           try { const bin = atob(b64), buf = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i); gltfLoader().parse(buf.buffer, '', (g) => { out[k] = g.scene; r2(); }, () => r2()); } catch (e) { r2(); }
         })));
         window['__CITY_' + key] = null; res(out);
