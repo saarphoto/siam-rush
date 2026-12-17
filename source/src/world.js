@@ -1,3 +1,4 @@
+import { enabled } from './perf.js';
 // The endless street: fixed road planes with scrolling textures, recycled scenery segments,
 // a static horizon (sky, skyline, golden prang), the BTS viaduct and train, walkers and flags.
 import * as THREE from 'three';
@@ -433,8 +434,13 @@ export class World {
       wood.add(K.box.clone(), 0x3a2a20, { pos: [x, 5.0, z], scale: [0.02, 0.5, 0.02] });
       lit.add(K.bulb.clone(), 0xffd27a, { pos: [x - sd * 0.2, 4.4, z], scale: 0.05 }); // the candle glowing through the paper
     }
+    const mergedStart = g.children.length;
     for (const [mat, list] of byMat) { const mesh = new THREE.Mesh(mergeGeometries(list, false), mat); g.add(mesh); }
     g.add(lit.build(this.litMat)); g.add(wood.build(MAT.vc, { cast: false }));
+    // Only these freshly merged meshes are owned by this segment.
+    if (enabled("marketbuffers")) {
+      s.marketBuffers = g.children.slice(mergedStart).map(mesh => mesh.geometry);
+    }
   }
   propShadow(g, x, z, r) { // a soft shade on the tiles under a tree or planter
     if (!this.propShadowMat) { this.propShadowMat = new THREE.MeshBasicMaterial({ map: T.contactShadowTexture(), transparent: true, depthWrite: false, opacity: 0.7 }); this.propShadowGeo = new THREE.PlaneGeometry(1, 1); this.propShadowGeo.rotateX(-Math.PI / 2); }
@@ -693,6 +699,10 @@ export class World {
   }
 
   dress(s, idx) {
+    if (s.marketBuffers) {
+      for (const geometry of s.marketBuffers) geometry.dispose();
+      s.marketBuffers = null;
+    }
     const g = s.group;
     while (g.children.length) g.remove(g.children[0]);
     s.steam = []; s.sevens = [];
