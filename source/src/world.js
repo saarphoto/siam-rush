@@ -342,8 +342,6 @@ export class World {
       if (O.boulder && rv() < 0.55) { const b = O.boulder.clone(), H = 0.9 + rv() * 1.6; b.scale.multiplyScalar(H); b.position.set(side * (5 + rv() * 3), 0, -rv() * SEG_L); b.rotation.y = rv() * 6.28; g.add(b); }
       if (O.log && rv() < 0.3) { const b = O.log.clone(); b.position.set(side * (6.5 + rv() * 2), 0, -rv() * SEG_L); b.rotation.y = rv() * 0.6 - 0.3 + Math.PI / 2; g.add(b); }
       if (P.pot && rv() < 0.06) { const p = one(P.pot).clone(); p.position.set(side * 5.2, 0, -rv() * SEG_L); p.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2; g.add(p); } // a little spirit house in the trees
-      // a shaft of morning light through the canopy
-      if (rv() < 0.7) { const b = new THREE.Mesh(this.beamGeo, this.beamMat); b.position.set(side * (2 + rv() * 6), 0, -rv() * SEG_L); b.rotation.set(0, (rv() - 0.5) * 0.8, side * (0.25 + rv() * 0.2)); g.add(b); }
     }
   }
   dressBeach(s) {
