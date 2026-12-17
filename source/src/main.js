@@ -1,3 +1,5 @@
+import { enabled } from './perf.js';
+import { installBounds } from './bounds.js';
 // Boot: renderer, lights, fonts, world, game loop, overlays, pause/resume, adaptive resolution.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -85,6 +87,7 @@ async function boot() {
   sun.castShadow = true;
   sun.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
   const sc = sun.shadow.camera; sc.left = -9; sc.right = 9; sc.top = 26; sc.bottom = -10; sc.near = 1; sc.far = 60;
+  if (enabled('bounds') || enabled('shadowbounds')) installBounds(renderer, camera, sc, enabled('bounds'), enabled('shadowbounds'));
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
   scene.add(sun); scene.add(sun.target);
   const fill = new THREE.DirectionalLight(0xffd9e8, 0.45); fill.position.set(-8, 6, 10); scene.add(fill);
