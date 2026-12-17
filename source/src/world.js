@@ -458,7 +458,12 @@ export class World {
     g.add(lit.build(this.litMat)); g.add(wood.build(MAT.vc, { cast: false }));
     // Only these freshly merged meshes are owned by this segment.
     if (enabled("marketbuffers")) {
-      s.marketBuffers = g.children.slice(mergedStart).map(mesh => mesh.geometry);
+      s.marketBuffers = [];
+      for (let i = mergedStart; i < g.children.length; i++) {
+        g.children[i].traverse(node => {
+          if (node.isMesh) s.marketBuffers.push(node.geometry);
+        });
+      }
     }
   }
   propShadow(g, x, z, r) { // a soft shade on the tiles under a tree or planter
