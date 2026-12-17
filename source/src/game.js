@@ -494,9 +494,11 @@ export class Game {
     if (type === 'ramp') { o.hd = 1.4; o.rampH = 0.8; }
     this.scene.add(o.group);
     this.obstacles.push(o);
+    this.wardrobe?.dress(o, this.cityId);
     return o;
   }
   releaseObstacle(o) {
+    this.wardrobe?.restore(o);
     this.scene.remove(o.group);
     if (o.group.userData.pusher) { o.group.remove(o.group.userData.pusher); o.group.userData.pusher = null; o.group.userData.mixer = null; }
     if (o.group.userData.indicator) o.group.userData.indicator.emissiveIntensity = 0.15;
@@ -548,6 +550,7 @@ export class Game {
   }
 
   startRun() {
+    this.wardrobe?.reset();
     this.resetRun();
     this.state = 'playing'; this.goldTarget = this.mods.goldEasy ? 60 : GOLD_TARGET; this.goldAt = this.mods.goldEasy ? 0.3 : GOLD_AT; this.turboAts = this.mods.shake3 ? [0.24, 0.5, 0.76] : TURBO_AT; // SIAM GIFT: a third shake // SIAM GIFT 'lost ticket': the gold card comes early
     // each city's signature moment: a ~20 s stretch somewhere in the middle of the street, a different spot every ride

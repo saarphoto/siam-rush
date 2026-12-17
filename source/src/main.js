@@ -1,3 +1,5 @@
+import { on as gfxOn } from './gfx/options.js';
+import { wardrobe } from './gfx/wardrobe.js';
 import { enabled } from './perf.js';
 import { installBounds } from './bounds.js';
 // Boot: renderer, lights, fonts, world, game loop, overlays, pause/resume, adaptive resolution.
@@ -25,6 +27,7 @@ import { Input } from './input.js';
 import { loadSave, writeSave } from './storage.js';
 import { seedPlay } from './util.js';
 import { Atmosphere } from './atmosphere.js';
+import { createVisuals } from './gfx/visuals.js';
 
 const $ = (id) => document.getElementById(id);
 const progress = (p, t) => { $('loadBar').style.width = Math.round(p * 100) + '%'; if (t) $('loadTxt').textContent = t; };
@@ -137,6 +140,7 @@ async function boot() {
   const ui = new UI(camera); ui.sound = sound;
   ui.onNextRider = (el, rb) => meta.fillNextRider(el, rb); // end card: the next passenger, with a way to change them right there
   const game = new Game({ scene, camera, world, particles, sound, ui, save });
+  if (gfxOn('newobs')) game.wardrobe = wardrobe();
   fetch('assets/shake_chime.mp3').then((r) => (r.ok ? r.arrayBuffer() : null)).then((b) => { if (b) sound.setChimeData(b); }).catch(() => {});
   game.baseFov = 70;
   if (tukGLB) game.useTukModel(tukGLB.clone(true));
@@ -237,6 +241,7 @@ async function boot() {
   const weakGpu = /Mali-(T|G[1-6]\d\b)|Adreno \(TM\) ([1-5]\d\d|6[0-4]\d)(?!\d)|PowerVR|Adreno.*\b(5\d\d|6[0-4]\d)(?!\d)/i.test(gpu);
   if (android) qPending = Math.max(qPending, weakGpu ? 3 : 1);
   window.__gpu = gpu;
+  const visuals = gfxOn('gfx') ? createVisuals({ game, world, atmo, scene, renderer, fill, bloom, grade, composer }, gpu, weakGpu, qPending) : null;
   const applyQuality = () => {
     if (qPending <= qLevel) return;
     const L = qLevel = qPending;
@@ -729,6 +734,7 @@ async function boot() {
     const onMap = (document.body.dataset.screen === 'world' || document.body.dataset.screen === 'cityScr') && !document.getElementById('story');
     if (lowShadow) renderer.shadowMap.needsUpdate = (++frameN & 1) === 0;
     if (!onMap && trimParticles) particles.prepareDraw();
+    if (!onMap) visuals?.frame(dt, sctx);
     if (!onMap) { if (useBloom) composer.render(dt); else renderer.render(scene, camera); }
     // adaptive quality. A change in the middle of a ride (glow off, smaller shadows, lower resolution) shows as a flash and a
     // short freeze, so the ride only notes that the phone is struggling; the next ride starts one quality step lower, and
