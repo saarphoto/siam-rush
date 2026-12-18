@@ -1,0 +1,234 @@
+{
+  "start-on": {
+    "scene": "start",
+    "at": 0,
+    "calls": 63,
+    "triangles": 557978,
+    "points": 32,
+    "textures": 16
+  },
+  "launch-on": {
+    "scene": "launch",
+    "at": 0.375,
+    "calls": 99,
+    "triangles": 599274,
+    "points": 106,
+    "textures": 19
+  },
+  "market-on": {
+    "scene": "market",
+    "at": 1.7,
+    "calls": 120,
+    "triangles": 685436,
+    "points": 94,
+    "textures": 22
+  },
+  "pickup-on": {
+    "scene": "pickup",
+    "at": 1.83,
+    "calls": 116,
+    "triangles": 642926,
+    "points": 94,
+    "textures": 23
+  },
+  "street-on": {
+    "scene": "street",
+    "at": 3.65,
+    "calls": 122,
+    "triangles": 544226,
+    "points": 108,
+    "textures": 25
+  },
+  "bridge-on": {
+    "scene": "bridge",
+    "at": 7,
+    "calls": 109,
+    "triangles": 306450,
+    "points": 68,
+    "textures": 25
+  },
+  "gate-on": {
+    "scene": "gate",
+    "at": 10.25,
+    "calls": 138,
+    "triangles": 607400,
+    "points": 96,
+    "textures": 27
+  },
+  "finale-on": {
+    "scene": "finale",
+    "at": 14.35,
+    "calls": 72,
+    "triangles": 257293,
+    "points": 246,
+    "textures": 27
+  },
+  "market-off": {
+    "scene": "market",
+    "at": 1.7,
+    "calls": 120,
+    "triangles": 637788,
+    "points": 74,
+    "textures": 19
+  },
+  "lanterns-off": {
+    "scene": "market",
+    "at": 1.7,
+    "calls": 120,
+    "triangles": 658556,
+    "points": 94,
+    "textures": 19
+  },
+  "glow-off": {
+    "scene": "street",
+    "at": 3.65,
+    "calls": 85,
+    "triangles": 543046,
+    "points": 108,
+    "textures": 19
+  },
+  "palms-off": {
+    "scene": "market",
+    "at": 1.7,
+    "calls": 112,
+    "triangles": 652796,
+    "points": 94,
+    "textures": 18
+  },
+  "crowd-off": {
+    "scene": "market",
+    "at": 1.7,
+    "calls": 113,
+    "triangles": 652278,
+    "points": 94,
+    "textures": 12
+  },
+  "gates-off": {
+    "scene": "gate",
+    "at": 10.25,
+    "calls": 126,
+    "triangles": 573750,
+    "points": 96,
+    "textures": 17
+  },
+  "temples-off": {
+    "scene": "bridge",
+    "at": 7,
+    "calls": 84,
+    "triangles": 237420,
+    "points": 68,
+    "textures": 11
+  },
+  "skyline-off": {
+    "scene": "bridge",
+    "at": 7,
+    "calls": 107,
+    "triangles": 283266,
+    "points": 68,
+    "textures": 11
+  },
+  "sun-off": {
+    "scene": "bridge",
+    "at": 7,
+    "calls": 109,
+    "triangles": 306450,
+    "points": 68,
+    "textures": 11
+  },
+  "fog-off": {
+    "scene": "bridge",
+    "at": 7,
+    "calls": 109,
+    "triangles": 306450,
+    "points": 68,
+    "textures": 11
+  },
+  "reflections-off": {
+    "scene": "bridge",
+    "at": 7,
+    "calls": 58,
+    "triangles": 153579,
+    "points": 68,
+    "textures": 10
+  },
+  "wet-off": {
+    "scene": "market",
+    "at": 1.7,
+    "calls": 120,
+    "triangles": 685436,
+    "points": 94,
+    "textures": 19
+  },
+  "chrome-off": {
+    "scene": "start",
+    "at": 0,
+    "calls": 63,
+    "triangles": 557978,
+    "points": 32,
+    "textures": 16
+  },
+  "tail-off": {
+    "scene": "start",
+    "at": 0,
+    "calls": 59,
+    "triangles": 557958,
+    "points": 32,
+    "textures": 16
+  },
+  "motion-off": {
+    "scene": "launch",
+    "at": 0.375,
+    "calls": 105,
+    "triangles": 615358,
+    "points": 106,
+    "textures": 19
+  },
+  "spray-off": {
+    "scene": "market",
+    "at": 1.7,
+    "calls": 120,
+    "triangles": 685436,
+    "points": 44,
+    "textures": 19
+  },
+  "steam-off": {
+    "scene": "stalls",
+    "at": 2.94,
+    "calls": 126,
+    "triangles": 603526,
+    "points": 64,
+    "textures": 20
+  },
+  "sparks-off": {
+    "scene": "pickup",
+    "at": 1.83,
+    "calls": 116,
+    "triangles": 642926,
+    "points": 76,
+    "textures": 20
+  },
+  "fireworks-off": {
+    "scene": "finale",
+    "at": 14.35,
+    "calls": 72,
+    "triangles": 257293,
+    "points": 54,
+    "textures": 7
+  },
+  "lite-off": {
+    "scene": "bridge",
+    "at": 7,
+    "calls": 104,
+    "triangles": 272084,
+    "points": 38,
+    "textures": 11
+  },
+  "stalls-on": {
+    "scene": "stalls",
+    "at": 2.94,
+    "calls": 126,
+    "triangles": 603526,
+    "points": 84,
+    "textures": 20
+  }
+}

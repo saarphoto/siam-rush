@@ -15,3 +15,6 @@ fs.writeFileSync('dist/version.json', JSON.stringify({ v: BUILD }));
 // app definition for 'add to home screen': opens as an app, locked to portrait
 fs.writeFileSync('dist/manifest.webmanifest', JSON.stringify({ name: 'SIAM RUSH', short_name: 'SIAM RUSH', start_url: './', scope: './', display: 'standalone', orientation: 'portrait', background_color: '#0b2a6b', theme_color: '#0b2a6b', icons: [{ src: 'assets/icon192.png', sizes: '192x192', type: 'image/png' }, { src: 'assets/icon180.png', sizes: '180x180', type: 'image/png' }] }));
 console.log('bytes', out.length);
+
+// Explicit review build only. The regular game never imports the Bangkok demo.
+if (process.argv.includes('--bangkok')) await import('./bangkok/build.mjs');

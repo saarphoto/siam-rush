@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="he">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <title>SIAM RUSH — The Thai Adventure</title>
+    <script>
+      if (new URLSearchParams(location.search).get('gfx') !== '1') location.replace('../' + location.search);
+    </script>
+    <style>
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #100d29;
+        font:
+          900 20px Arial,
+          sans-serif;
+        color: white;
+      }
+      main {
+        position: relative;
+        width: min(100vw, 63vh);
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+        margin: auto;
+        background: #271c46;
+        isolation: isolate;
+      }
+      canvas,
+      #impact,
+      .fade {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .fade,
+      #impact {
+        pointer-events: none;
+      }
+      .fade {
+        background:
+          radial-gradient(ellipse at 50% 48%, transparent 50%, #0f052644 100%),
+          linear-gradient(#11053242, transparent 16%, transparent 87%, #12093755);
+      }
+      #impact {
+        opacity: 0;
+        box-shadow: inset 0 0 74px 15px #ff4314;
+      }
+      #mark {
+        position: absolute;
+        top: calc(3% + env(safe-area-inset-top));
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(62%, 29vh);
+        pointer-events: none;
+        filter: drop-shadow(0 7px 7px #21081ca6);
+      }
+      button {
+        cursor: pointer;
+        appearance: none;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        color: #fff;
+      }
+      button:active {
+        scale: 0.94;
+      }
+      button:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 4px;
+      }
+      #go {
+        position: absolute;
+        left: 50%;
+        bottom: calc(10% + env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        height: min(10vh, 78px);
+        aspect-ratio: 2.17;
+        border: 3px solid #fff7cd;
+        border-radius: 50px;
+        background: linear-gradient(#fff5b7, #ffde54 10%, #ffc121 50%, #ffa611 50%, #ffcb37);
+        box-shadow:
+          inset 0 2px 0 white,
+          inset 0 -5px 1px #ff8706,
+          0 5px 0 #ad4119,
+          0 8px 0 #211446,
+          0 11px 25px #110326ad,
+          0 0 26px #ffb12880;
+      }
+      #go svg {
+        height: 65%;
+        fill: #12286e;
+        filter: drop-shadow(0 2px #fff5a7);
+      }
+      #go:active {
+        transform: translate(-50%, 3px);
+        scale: 1;
+      }
+      #go .again,
+      [data-mode='finish'] #go .play,
+      [data-mode='failed'] #go .play {
+        display: none;
+      }
+      [data-mode='finish'] #go .again,
+      [data-mode='failed'] #go .again {
+        display: block;
+      }
+      #brand {
+        position: absolute;
+        bottom: calc(3.5% + env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(29%, 14vh);
+        pointer-events: none;
+        filter: drop-shadow(0 1px 2px #180a33);
+      }
+      #hud {
+        position: absolute;
+        top: calc(14px + env(safe-area-inset-top));
+        left: 13px;
+        right: 13px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        pointer-events: none;
+      }
+      .glass {
+        border-radius: 25px;
+        background: linear-gradient(#322b69e8, #161750e8);
+        box-shadow:
+          0 4px 0 #13092866,
+          inset 0 2px #ffffff27;
+        border: 2px solid #ffd95f;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 39px;
+      }
+      button.glass {
+        min-width: 41px;
+        height: 41px;
+        pointer-events: auto;
+      }
+      button.glass svg {
+        width: 23px;
+        height: 23px;
+      }
+      #cash {
+        min-width: 70px;
+        gap: 6px;
+        padding: 0 12px 0 6px;
+        font-size: 21px;
+        text-shadow: 0 2px #110734;
+      }
+      #cash i {
+        font: 900 19px Arial;
+        font-style: normal;
+        text-align: center;
+        line-height: 22px;
+        background: linear-gradient(135deg, #fff6aa, #ffb927 50%, #fff573);
+        border-radius: 50%;
+        border: 2px solid #fff5b8;
+        box-shadow: 0 2px #da7300;
+        width: 25px;
+        height: 25px;
+        color: #ae5403;
+      }
+      #progress {
+        height: 26px;
+        position: relative;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        margin: 0 3px;
+      }
+      #progress b {
+        display: block;
+        flex: 1;
+        background: #150c3bc4;
+        overflow: hidden;
+        border-radius: 20px;
+        border: 1px solid #fff5d9aa;
+        padding: 2px;
+      }
+      #line {
+        display: block;
+        width: 100%;
+        height: 5px;
+        border-radius: 9px;
+        transform-origin: left;
+        background: linear-gradient(90deg, #ff9a04, #fff585);
+      }
+      #seconds {
+        font-size: 17px;
+        min-width: 22px;
+        text-align: center;
+        text-shadow:
+          0 1px 3px #08113b,
+          0 -1px 3px #08113b;
+        margin-right: 3px;
+      }
+      #audio {
+        margin-left: auto;
+      }
+      .muted .waves,
+      #audio:not(.muted) .mute {
+        display: none;
+      }
+      [data-mode='run'] #go,
+      [data-mode='run'] #mark,
+      [data-mode='run'] #brand,
+      [data-mode='loading'] #go,
+      [data-mode='loading'] #hud,
+      [data-mode='failed'] #hud,
+      body:not([data-mode='run']) #pause,
+      [data-mode='ready'] #cash,
+      [data-mode='ready'] #progress,
+      body:not([data-mode='loading']) progress {
+        display: none;
+      }
+      [data-mode='finish'] #mark,
+      [data-mode='pause'] #mark {
+        top: 13%;
+        width: min(49%, 24vh);
+      }
+      progress {
+        position: absolute;
+        bottom: 15%;
+        left: 25%;
+        width: 50%;
+        height: 12px;
+        accent-color: #ffc92a;
+      }
+      @media (max-height: 570px) {
+        #hud {
+          top: 4px;
+          transform: scale(0.85);
+          transform-origin: right top;
+          left: -10%;
+        }
+        #mark {
+          max-width: 45%;
+        }
+      }
+    </style>
+  </head>
+  <body data-mode="loading">
+    <main>
+      <canvas aria-label="SIAM RUSH"></canvas>
+      <div class="fade"></div>
+      <div id="impact"></div>
+      <img id="mark" src="art/logo_s.webp" alt="SIAM RUSH" />
+      <progress value="0" max="1"></progress>
+      <div id="hud">
+        <div id="cash" class="glass"><i>฿</i><span id="n">0</span></div>
+        <div id="progress">
+          <span id="seconds">15</span><b><span id="line"></span></b>
+        </div>
+        <button class="glass muted" id="audio" aria-pressed="false" aria-label="צליל">
+          <svg viewBox="0 0 24 24" fill="white">
+            <path d="M2 8h4l6-5v18l-6-5H2Z" />
+            <g fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round">
+              <path class="waves" d="M15 8q4 4 0 8 M19 5q6 7 0 14" />
+              <path class="mute" d="m16 9 6 6m-6 0 6-6" />
+            </g>
+          </svg>
+        </button>
+        <button class="glass" id="pause" aria-label="השהיה">
+          <svg viewBox="0 0 24 24" fill="white">
+            <rect x="4" y="3" width="6" height="18" rx="2" />
+            <rect x="14" y="3" width="6" height="18" rx="2" />
+          </svg>
+        </button>
+      </div>
+      <button id="go" aria-label="הפעלת נסיעה">
+        <svg class="play" viewBox="0 0 50 50">
+          <path d="M12 9Q12 4 17 6L43 22Q47 25 43 28L17 44Q12 46 12 41Z" />
+        </svg>
+        <svg class="again" viewBox="0 0 50 50">
+          <path d="M11 11A20 20 0 1 1 5 29L13 29A12 12 0 1 0 17 17L25 25H4V4Z" />
+        </svg>
+      </button>
+      <img id="brand" alt="SIAM TOURS" src="art/st_logo_w.webp" />
+      <audio src="art/music.mp3" preload="none" loop></audio>
+    </main>
+    <script>
+      if (new URLSearchParams(location.search).get('gfx') === '1') {
+        const tag = document.createElement('script');
+        tag.src = 'ride.js';
+        document.body.append(tag);
+      }
+    </script>
+  </body>
+</html>
