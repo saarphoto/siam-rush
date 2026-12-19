@@ -18,3 +18,9 @@ console.log('bytes', out.length);
 
 // Explicit review build only. The regular game never imports the Bangkok demo.
 if (process.argv.includes('--bangkok')) await import('./bangkok/build.mjs');
+
+// Only the explicitly requested preview contains the full-length test ride.
+if (process.argv.includes('--full')) {
+  await import('./bangkok/build.mjs');
+  await import('./full/build.mjs');
+}

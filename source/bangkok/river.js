@@ -230,3 +230,5 @@ export function river() {
   for (let d = 270; d <= 320; d += 10) bridge(d);
   skyline();
 }
+
+export { bridge, gate, shrine, chedi, skyline };

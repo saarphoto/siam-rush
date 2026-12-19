@@ -34,10 +34,16 @@ function horizon() {
  }`,
       `
  varying vec3 ray;uniform sampler2D sky;
+   #ifdef FULL_RIDE
+   uniform float dusk;
+   #endif
  void main(){
    vec3 v=normalize(ray);
    vec2 uv=vec2(.49+atan(v.x,-v.z)*.53,.48+.775*v.y);
    vec3 base=texture2D(sky,clamp(uv,.002,.998)).rgb;
+   #ifdef FULL_RIDE
+   base=mix(base,base*vec3(.48,.42,.78)+vec3(.016,.008,.064),dusk);
+   #endif
    base=mix(base,vec3(.21,.13,.46),smoothstep(.43,.72,v.y));
    float glow=distance(v,normalize(vec3(.16,.214,-1.)));
    ${
@@ -68,6 +74,9 @@ const groundVertex = `
  }`;
 const common = `
  uniform sampler2D roadNoise,glass;
+   #ifdef FULL_RIDE
+   uniform float travelled,clarity;
+   #endif
  uniform float time,stretch;
  uniform vec3 vehicle;
  varying vec3 P;varying vec2 u;varying vec4 ndc;
@@ -99,6 +108,9 @@ function road() {
         `
  void main(){
    float d=-P.z;
+   #ifdef FULL_RIDE
+   d+=travelled;
+   #endif
    float x=(u.x-.5)*7.85;
    float ax=abs(x);
    float depth=length(cameraPosition-P);
@@ -130,6 +142,9 @@ function road() {
      vec3 reflections=${reflect ? 'mirrored(offset,.006+rough*.008)' : 'vec3(.145,.134,.245)'};
      reflections=reflections*(.45+reflections*.81);
      base=mix(base,reflections,shine*(1.-paint*.67-yellow*.45));
+   #ifdef FULL_RIDE
+   base=mix(base,mix(asphalt,vec3(.97,.97,.98),paint*.93),clarity*(.39+.26*paint)*(1.-smoothstep(3.08,3.46,ax)));
+   #endif
      float strips=pow(max(0.,1.-abs(ax-2.71)*.92),2.);
      base+=strips*(.5+rough)*(.14+.1*cos(.78*d+x))*mix(vec3(.03,.48,1.),vec3(1.,.105,.12),.5+.5*sin(d*.31+x*.78));
    `
@@ -202,6 +217,7 @@ export function draw(vehicle) {
   if (reflect) {
     mirror.copy(camera);
     mirror.layers.set(0);
+    if (vehicle.userData.streetMirror) mirror.layers.enable(3);
     if (quality.value) mirror.layers.enable(2);
     mirror.position.y *= -1;
     camera.getWorldDirection(point);
