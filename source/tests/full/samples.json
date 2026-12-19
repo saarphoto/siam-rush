@@ -1,0 +1,452 @@
+{
+  "max": [
+    {
+      "d": 51,
+      "state": "playing",
+      "calls": 171,
+      "triangles": 623477,
+      "points": 117,
+      "textures": 33,
+      "geometries": 71,
+      "earned": 70,
+      "ramps": 0
+    },
+    {
+      "d": 166,
+      "state": "playing",
+      "calls": 130,
+      "triangles": 304637,
+      "points": 105,
+      "textures": 36,
+      "geometries": 86,
+      "earned": 130,
+      "ramps": 0
+    },
+    {
+      "d": 450,
+      "state": "playing",
+      "calls": 138,
+      "triangles": 553696,
+      "points": 145,
+      "textures": 38,
+      "geometries": 94,
+      "earned": 460,
+      "ramps": 1
+    },
+    {
+      "d": 1136,
+      "state": "playing",
+      "calls": 145,
+      "triangles": 334846,
+      "points": 83,
+      "textures": 39,
+      "geometries": 96,
+      "earned": 2850,
+      "ramps": 3
+    },
+    {
+      "d": 2245,
+      "state": "playing",
+      "calls": 127,
+      "triangles": 522947,
+      "points": 104,
+      "textures": 39,
+      "geometries": 100,
+      "earned": 6760,
+      "ramps": 7
+    },
+    {
+      "d": 3592,
+      "state": "playing",
+      "calls": 197,
+      "triangles": 593658,
+      "points": 134,
+      "textures": 44,
+      "geometries": 102,
+      "earned": 16260,
+      "ramps": 10
+    },
+    {
+      "d": 3800,
+      "state": "finishing",
+      "calls": 75,
+      "triangles": 326636,
+      "points": 446,
+      "textures": 46,
+      "geometries": 106,
+      "earned": 20660,
+      "ramps": 10
+    },
+    {
+      "d": 3800,
+      "state": "over",
+      "calls": 0,
+      "triangles": 0,
+      "points": 0,
+      "textures": 46,
+      "geometries": 106,
+      "earned": 20660,
+      "ramps": 10
+    }
+  ],
+  "baseline": [
+    {
+      "d": 51,
+      "state": "playing",
+      "calls": 171,
+      "triangles": 878051,
+      "points": 117,
+      "textures": 33,
+      "geometries": 62,
+      "earned": 70,
+      "ramps": 0
+    },
+    {
+      "d": 166,
+      "state": "playing",
+      "calls": 130,
+      "triangles": 355152,
+      "points": 107,
+      "textures": 36,
+      "geometries": 74,
+      "earned": 130,
+      "ramps": 0
+    },
+    {
+      "d": 450,
+      "state": "playing",
+      "calls": 138,
+      "triangles": 822431,
+      "points": 139,
+      "textures": 38,
+      "geometries": 80,
+      "earned": 460,
+      "ramps": 1
+    },
+    {
+      "d": 1136,
+      "state": "playing",
+      "calls": 145,
+      "triangles": 422770,
+      "points": 87,
+      "textures": 39,
+      "geometries": 81,
+      "earned": 2850,
+      "ramps": 3
+    },
+    {
+      "d": 2245,
+      "state": "playing",
+      "calls": 127,
+      "triangles": 975309,
+      "points": 107,
+      "textures": 39,
+      "geometries": 85,
+      "earned": 6760,
+      "ramps": 7
+    },
+    {
+      "d": 3592,
+      "state": "playing",
+      "calls": 197,
+      "triangles": 798724,
+      "points": 129,
+      "textures": 44,
+      "geometries": 87,
+      "earned": 16260,
+      "ramps": 10
+    },
+    {
+      "d": 3800,
+      "state": "finishing",
+      "calls": 75,
+      "triangles": 486964,
+      "points": 452,
+      "textures": 46,
+      "geometries": 91,
+      "earned": 20660,
+      "ramps": 10
+    },
+    {
+      "d": 3800,
+      "state": "over",
+      "calls": 0,
+      "triangles": 0,
+      "points": 0,
+      "textures": 46,
+      "geometries": 91,
+      "earned": 20660,
+      "ramps": 10
+    }
+  ],
+  "lite": [
+    {
+      "d": 51,
+      "state": "playing",
+      "calls": 154,
+      "triangles": 474014,
+      "points": 71,
+      "textures": 33,
+      "geometries": 68,
+      "earned": 70,
+      "ramps": 0
+    },
+    {
+      "d": 166,
+      "state": "playing",
+      "calls": 123,
+      "triangles": 243373,
+      "points": 69,
+      "textures": 36,
+      "geometries": 82,
+      "earned": 130,
+      "ramps": 0
+    },
+    {
+      "d": 450,
+      "state": "playing",
+      "calls": 127,
+      "triangles": 425553,
+      "points": 94,
+      "textures": 38,
+      "geometries": 92,
+      "earned": 460,
+      "ramps": 1
+    },
+    {
+      "d": 1136,
+      "state": "playing",
+      "calls": 138,
+      "triangles": 280716,
+      "points": 54,
+      "textures": 39,
+      "geometries": 94,
+      "earned": 2850,
+      "ramps": 3
+    },
+    {
+      "d": 2245,
+      "state": "playing",
+      "calls": 110,
+      "triangles": 373251,
+      "points": 71,
+      "textures": 39,
+      "geometries": 98,
+      "earned": 6760,
+      "ramps": 7
+    },
+    {
+      "d": 3592,
+      "state": "playing",
+      "calls": 184,
+      "triangles": 486740,
+      "points": 87,
+      "textures": 44,
+      "geometries": 101,
+      "earned": 16260,
+      "ramps": 10
+    },
+    {
+      "d": 3800,
+      "state": "finishing",
+      "calls": 64,
+      "triangles": 220938,
+      "points": 185,
+      "textures": 46,
+      "geometries": 105,
+      "earned": 20660,
+      "ramps": 10
+    },
+    {
+      "d": 3800,
+      "state": "over",
+      "calls": 0,
+      "triangles": 0,
+      "points": 0,
+      "textures": 46,
+      "geometries": 105,
+      "earned": 20660,
+      "ramps": 10
+    }
+  ],
+  "noTrafficLod": [
+    {
+      "d": 51,
+      "state": "playing",
+      "calls": 171,
+      "triangles": 743819,
+      "points": 113,
+      "textures": 33,
+      "geometries": 68,
+      "earned": 70,
+      "ramps": 0
+    },
+    {
+      "d": 166,
+      "state": "playing",
+      "calls": 130,
+      "triangles": 355152,
+      "points": 102,
+      "textures": 36,
+      "geometries": 80,
+      "earned": 130,
+      "ramps": 0
+    },
+    {
+      "d": 450,
+      "state": "playing",
+      "calls": 138,
+      "triangles": 666543,
+      "points": 153,
+      "textures": 38,
+      "geometries": 86,
+      "earned": 460,
+      "ramps": 1
+    },
+    {
+      "d": 1136,
+      "state": "playing",
+      "calls": 145,
+      "triangles": 422770,
+      "points": 77,
+      "textures": 39,
+      "geometries": 87,
+      "earned": 2850,
+      "ramps": 3
+    },
+    {
+      "d": 2245,
+      "state": "playing",
+      "calls": 127,
+      "triangles": 841077,
+      "points": 115,
+      "textures": 39,
+      "geometries": 91,
+      "earned": 6760,
+      "ramps": 7
+    },
+    {
+      "d": 3592,
+      "state": "playing",
+      "calls": 197,
+      "triangles": 712244,
+      "points": 126,
+      "textures": 44,
+      "geometries": 93,
+      "earned": 16260,
+      "ramps": 10
+    },
+    {
+      "d": 3800,
+      "state": "finishing",
+      "calls": 75,
+      "triangles": 326636,
+      "points": 453,
+      "textures": 46,
+      "geometries": 97,
+      "earned": 20660,
+      "ramps": 10
+    },
+    {
+      "d": 3800,
+      "state": "over",
+      "calls": 0,
+      "triangles": 0,
+      "points": 0,
+      "textures": 46,
+      "geometries": 97,
+      "earned": 20660,
+      "ramps": 10
+    }
+  ],
+  "straight": [
+    {
+      "d": 51,
+      "state": "playing",
+      "calls": 171,
+      "triangles": 623477,
+      "points": 116,
+      "textures": 33,
+      "geometries": 71,
+      "earned": 70,
+      "ramps": 0
+    },
+    {
+      "d": 166,
+      "state": "playing",
+      "calls": 130,
+      "triangles": 304637,
+      "points": 93,
+      "textures": 36,
+      "geometries": 86,
+      "earned": 130,
+      "ramps": 0
+    },
+    {
+      "d": 450,
+      "state": "playing",
+      "calls": 138,
+      "triangles": 553696,
+      "points": 148,
+      "textures": 38,
+      "geometries": 94,
+      "earned": 460,
+      "ramps": 1
+    },
+    {
+      "d": 1136,
+      "state": "playing",
+      "calls": 145,
+      "triangles": 334846,
+      "points": 90,
+      "textures": 39,
+      "geometries": 96,
+      "earned": 2850,
+      "ramps": 3
+    },
+    {
+      "d": 2245,
+      "state": "playing",
+      "calls": 127,
+      "triangles": 522947,
+      "points": 110,
+      "textures": 39,
+      "geometries": 100,
+      "earned": 6760,
+      "ramps": 7
+    },
+    {
+      "d": 3592,
+      "state": "playing",
+      "calls": 197,
+      "triangles": 593658,
+      "points": 140,
+      "textures": 44,
+      "geometries": 102,
+      "earned": 16260,
+      "ramps": 10
+    },
+    {
+      "d": 3800,
+      "state": "finishing",
+      "calls": 75,
+      "triangles": 326636,
+      "points": 448,
+      "textures": 46,
+      "geometries": 106,
+      "earned": 20660,
+      "ramps": 10
+    },
+    {
+      "d": 3800,
+      "state": "over",
+      "calls": 0,
+      "triangles": 0,
+      "points": 0,
+      "textures": 46,
+      "geometries": 106,
+      "earned": 20660,
+      "ramps": 10
+    }
+  ]
+}

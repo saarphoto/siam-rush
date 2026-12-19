@@ -1,0 +1,55 @@
+/* Only the single-route sandbox is available in this build. */
+#mapBtn,
+#menuBtn,
+#shareBtn,
+#pauseMapBtn,
+#oGoal {
+  display: none !important;
+}
+#stage {
+  height: 100dvh;
+  max-width: 63dvh;
+}
+#loading {
+  background: #251839 url(assets/poster_logo.webp) center top/cover no-repeat;
+}
+#loading.ready {
+  background: none;
+}
+#loading.ready:before {
+  content: '';
+  position: absolute;
+  inset: calc(3% + env(safe-area-inset-top)) 0 auto;
+  height: 31%;
+  background: url(assets/logo_s.webp) center/contain no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(0 7px 10px #21081c93);
+}
+#loading:not(.ready) #playGo {
+  display: none;
+}
+#loading:not(.ready) #loadTrack {
+  display: block;
+}
+#loading .lbot {
+  z-index: 1;
+}
+#stage #loading.done {
+  visibility: hidden;
+}
+#stage #hud {
+  filter: drop-shadow(0 2px 3px #150d36a8);
+}
+#speedfx {
+  pointer-events: none;
+}
+#stage .playgo {
+  cursor: pointer;
+}
+
+body:not([data-screen='play']) :is(#hint, #popups, .comboBig, #banner, #stageBanner) {
+  visibility: hidden;
+}
+body[data-screen='play']:has(#hint.on) .comboBig {
+  top: calc(env(safe-area-inset-top, 0px) + 157px);
+}

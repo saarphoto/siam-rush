@@ -354,3 +354,6 @@ export function market() {
     block(far.build(), d, 52, 125);
   }
 }
+
+// Reusable scenery for the optional full-length course.
+export { shop, festoon };

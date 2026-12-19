@@ -182,3 +182,28 @@ export function effects(dist, t, hero, lowMotion, pickups) {
   pointCloud.visible = !!count;
   positions.needsUpdate = colors.needsUpdate = styles.needsUpdate = true;
 }
+
+// Use the same bounded point buffer in player-relative coordinates.
+export function roadEffects(game, t, stalls) {
+  const low = quality.value === 0;
+  count = 0;
+  pixels.value = renderer.domElement.height * 0.72;
+  if (!game.reduced) {
+    if (game.dist > 0 && spray) sprayWheels(t, game.tuk.position, low);
+    if (sparks) flash(t, low);
+    if (steam) for (const p of stalls) {
+      for (let j = 0; j < (low ? 4 : 8); j++) {
+        const u = (t * 0.86 + j * 0.38) % 1;
+        dot(p.x + 0.13 * sin(j + t * 3), 1.4 + u, p.z + j * 0.1, 0.53 + u * 0.52, mist, 0.27 * (1 - u));
+      }
+    }
+    if (finale && game.dist > game.stageLen - 145) {
+      const start = count;
+      celebrate(13 + ((game.dist - game.stageLen + 145) % 79) / 37, low);
+      for (let i = start; i < count; i++) positions.setZ(i, positions.getZ(i) + 282);
+    }
+  }
+  geometry.setDrawRange(0, count);
+  pointCloud.visible = count > 0;
+  positions.needsUpdate = colors.needsUpdate = styles.needsUpdate = true;
+}
